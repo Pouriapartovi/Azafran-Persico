@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Expand } from "lucide-react";
 import { useLocale } from "../locale-provider";
 import { Accent } from "../accent";
 import { SaffronScatter } from "./saffron-scatter";
+import { Lightbox, GALLERY } from "./gallery";
 import { extra } from "@/lib/i18n/extra";
 import { localHref } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
@@ -104,10 +105,14 @@ export function House() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const a = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
   const b = useTransform(scrollYProgress, [0, 1], ["-2%", "4%"]);
+  const [open, setOpen] = useState(false);
+  const [start, setStart] = useState(0);
+  const show = (k: number) => { setStart(k); setOpen(true); };
+  // each frame opens the gallery at its own picture
   const frames = [
-    { kind: "video" as const, src: "/video/interior.mp4", poster: "/video/interior-poster.jpg", label: x.houseLabels[0], y: a },
-    { kind: "img" as const, src: "/img/place/terrace-4.jpg", pos: "50% 60%", label: x.houseLabels[1], y: b },
-    { kind: "img" as const, src: "/img/place/interior-3.jpg", pos: "50% 55%", label: x.houseLabels[2], y: a },
+    { kind: "video" as const, src: "/video/interior.mp4", poster: "/video/interior-poster.jpg", label: x.houseLabels[0], y: a, at: 0 },
+    { kind: "video" as const, src: "/video/bar.mp4", poster: "/video/bar-poster.jpg", label: x.houseLabels[1], y: b, at: 1 },
+    { kind: "img" as const, src: "/img/place/terrace-4.jpg", pos: "50% 60%", label: x.houseLabels[2], y: a, at: 2 },
   ];
   return (
     <section className="py-12 md:py-16">
@@ -123,19 +128,37 @@ export function House() {
           {frames.map((f, i) => (
             <motion.figure key={i} style={reduce ? undefined : { y: f.y }} className="w-[72vw] shrink-0 snap-start md:w-auto">
               <Rise delay={i * 0.12}>
-                <div className="relative aspect-[3/4] overflow-hidden bg-mist">
+                <button type="button" onClick={() => show(f.at)} aria-label={`${x.gallery.title}: ${f.label}`} className="group relative block aspect-[3/4] w-full overflow-hidden bg-mist">
                   {f.kind === "video" ? (
                     <video className="absolute inset-0 h-full w-full object-cover" src={f.src} poster={f.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
                   ) : (
-                    <Image src={f.src} alt="" fill sizes="(min-width:768px) 31vw, 72vw" className="object-cover" style={{ objectPosition: f.pos }} />
+                    <Image src={f.src} alt="" fill sizes="(min-width:768px) 31vw, 72vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" style={{ objectPosition: f.pos }} />
                   )}
-                </div>
+                  <span className="absolute bottom-3 end-3 grid h-10 w-10 place-items-center bg-[#FFFDF9]/90 text-ink opacity-90 transition group-hover:bg-saffron group-hover:text-[#FFFDF9]" aria-hidden="true">
+                    <Expand className="h-4 w-4" />
+                  </span>
+                </button>
                 <figcaption className="mt-4 text-[0.95rem] text-ink-soft">{f.label}</figcaption>
               </Rise>
             </motion.figure>
           ))}
         </div>
+        <div className="mt-10 flex justify-center md:mt-14">
+          <button type="button" onClick={() => show(0)} className="group inline-flex items-center gap-4 bg-saffron px-7 py-4 text-[1rem] text-[#FFFDF9] transition">
+            <span className="flex -space-x-2 rtl:space-x-reverse" aria-hidden="true">
+              {GALLERY.slice(3, 6).map((g, k) => (
+                <span key={k} className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-[#FFFDF9]">
+                  <Image src={g.kind === "video" ? g.poster : g.src} alt="" fill sizes="32px" className="object-cover" />
+                </span>
+              ))}
+            </span>
+            {x.gallery.cta}
+            <span className="tabular-nums opacity-75" dir="ltr">({GALLERY.length})</span>
+            <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+          </button>
+        </div>
       </div>
+      <Lightbox open={open} start={start} onClose={() => setOpen(false)} labels={x.gallery} />
     </section>
   );
 }
@@ -151,11 +174,11 @@ export function Events() {
         <div className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
           <Rise className="relative md:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-mist">
-              <Image src="/img/place/terrace-people.jpg" alt="" fill sizes="(min-width:768px) 48vw, 92vw" className="object-cover" style={{ objectPosition: "40% 45%" }} />
+              <Image src="/img/place/celebracion.jpg" alt="" fill sizes="(min-width:768px) 48vw, 92vw" className="object-cover" style={{ objectPosition: "50% 40%" }} />
             </div>
-            <div className="absolute -bottom-6 right-4 hidden w-[38%] overflow-hidden rounded-[14px] border-4 border-[#FFFDF9] shadow-xl sm:block md:-right-6">
-              <div className="relative aspect-square">
-                <Image src="/img/place/terrace-3.jpg" alt="" fill sizes="20vw" className="object-cover" />
+            <div className="absolute -bottom-8 left-3 w-[34%] overflow-hidden rounded-[14px] border-4 border-[#FFFDF9] shadow-xl md:-left-6 md:w-[36%]">
+              <div className="relative aspect-[4/5] bg-mist">
+                <video className="absolute inset-0 h-full w-full object-cover" src="/video/celebracion.mp4" poster="/video/celebracion-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
               </div>
             </div>
           </Rise>

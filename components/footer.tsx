@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { useLocale } from "./locale-provider";
 import { localHref } from "@/lib/i18n/config";
 import { extra } from "@/lib/i18n/extra";
+import { Logo } from "./logo";
 
 export function Footer() {
   const { locale, t } = useLocale();
@@ -21,8 +22,7 @@ export function Footer() {
       <h2 id="footer-title" className="sr-only">{t.footer.title}</h2>
       <div className="container pt-24 md:pt-28">
         <div className="flex flex-col items-center text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element -- vector logo */}
-          <img src="/img/logo-badge.png" alt={site.name} width={1400} height={571} className="h-auto w-[min(420px,80vw)]" />
+          <Logo title={site.name} className="h-auto w-[min(380px,78vw)] text-ink" />
           <p className="mt-10 max-w-2xl font-display text-[clamp(1.6rem,1rem+2vw,2.6rem)] font-light leading-tight">{x.home.tagline}</p>
         </div>
         <div className="hairline mt-16" />
