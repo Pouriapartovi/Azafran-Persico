@@ -71,7 +71,7 @@ function Sheet({ open, onClose, children, label, full }: { open: boolean; onClos
           <button type="button" aria-hidden="true" tabIndex={-1} className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
           <motion.div
             role="dialog" aria-modal="true" aria-label={label} data-lenis-prevent
-            className={cn("relative max-h-[92svh] w-full overflow-y-auto bg-white text-ink shadow-2xl", full ? "h-[100svh] max-h-none md:h-auto md:max-h-[92svh] md:max-w-2xl" : "md:max-w-xl")}
+            className={cn("relative max-h-[92svh] w-full overflow-y-auto bg-paper text-ink shadow-2xl", full ? "h-[100svh] max-h-none md:h-auto md:max-h-[92svh] md:max-w-2xl" : "md:max-w-xl")}
             initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ duration: 0.5, ease: EASE }}
           >
             {children}
@@ -144,7 +144,7 @@ export function Carta() {
   return (
     <>
       {/* Sticky controls */}
-      <div className="sticky top-16 z-30 border-b border-line bg-white/95 backdrop-blur-xl">
+      <div className="sticky top-16 z-30 border-b border-line bg-paper/95 backdrop-blur-xl">
         <div className="container flex items-center gap-4 pt-3">
           <div className="grid grid-cols-2 border border-ink/15 p-1" role="group">
             {(["food", "drinks"] as const).map((m) => (

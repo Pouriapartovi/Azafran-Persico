@@ -7,7 +7,7 @@
   html { -webkit-text-size-adjust: 100%; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  body { @apply bg-white font-sans text-ink antialiased; font-size: 17px; line-height: 1.6; overflow-x: clip; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-size: 17px; line-height: 1.6; overflow-x: clip; background-image: url("/img/paper-tile.jpg"); background-size: 512px 512px; }
   h1, h2, h3, .font-display { letter-spacing: -0.025em; }
   ::selection { @apply bg-ink text-white; }
   :focus-visible { @apply outline-none ring-2 ring-ink ring-offset-2 ring-offset-white; }

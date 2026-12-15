@@ -68,7 +68,7 @@ export default async function Home({ params }: { params: { locale: string } }) {
       {/* Visit */}
       <section className="py-24 md:py-32" aria-labelledby="visit-title">
         <div className="container grid gap-12 lg:grid-cols-12 lg:items-center">
-          <Rise className="relative border border-rose-tint/70 bg-white/80 p-7 backdrop-blur-[2px] sm:p-10 lg:col-span-5">
+          <Rise className="relative border border-rose-tint/70 bg-[#FFFDF9]/75 p-7 backdrop-blur-[2px] sm:p-10 lg:col-span-5">
             <span className="absolute start-0 top-0 h-px w-24 bg-accent" aria-hidden="true" />
             <p className="eyebrow mb-3">{x.home.visitEyebrow}</p>
             <h2 id="visit-title" className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]"><Accent text={x.home.visitTitle} /></h2>

@@ -56,7 +56,7 @@ export function Nav() {
             <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="hidden shrink-0 underline underline-offset-4 sm:inline">{x.home.announceCta}</a>
           </p>
         </div>
-        <div className={cn("transition-[background-color,color,box-shadow] duration-500", dark ? "bg-white/95 text-ink shadow-[0_1px_0_#E6E3DE] backdrop-blur-xl" : "text-white")}>
+        <div className={cn("transition-[background-color,color,box-shadow] duration-500", dark ? "bg-paper/95 text-ink shadow-[0_1px_0_#E6D9C4] backdrop-blur-xl" : "text-white")}>
           <div className={cn("container flex items-center justify-between gap-6 transition-[height] duration-500 ease-soft", solid ? "h-16" : "h-[84px]")}>
             <Link href={localHref(locale, "/")} aria-label={`${site.name}, ${t.nav.home}`} className="shrink-0">
               <Logo className={cn("w-auto transition-[height] duration-500 ease-soft", solid ? "h-10" : "h-14")} />
@@ -89,7 +89,7 @@ export function Nav() {
           <motion.div
             id="site-menu"
             data-lenis-prevent
-            className="fixed inset-0 z-40 overflow-y-auto bg-white text-ink"
+            className="fixed inset-0 z-40 overflow-y-auto bg-paper text-ink"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}

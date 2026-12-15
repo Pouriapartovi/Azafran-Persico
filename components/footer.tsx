@@ -17,7 +17,7 @@ export function Footer() {
     { href: "/reservations", label: t.footer.reservations },
   ];
   return (
-    <footer className="relative z-[1] border-t border-line bg-white text-ink" aria-labelledby="footer-title">
+    <footer className="relative z-[1] border-t border-line bg-paper/80 text-ink" aria-labelledby="footer-title">
       <h2 id="footer-title" className="sr-only">{t.footer.title}</h2>
       <div className="container pt-24 md:pt-28">
         <div className="flex flex-col items-center text-center">

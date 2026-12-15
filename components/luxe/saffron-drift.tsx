@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 // Saffron threads falling slowly behind the page, like a light rain.
 // They fall on their own (CSS), sway a little, and the whole layer drifts with the scroll.
 // They sit under the content, so they only show on white areas.
-const COUNT = 18;
+const COUNT = 26;
 // Fixed pseudo-random values so the server and the browser draw the same threads.
 const rnd = (i: number, s: number) => {
   const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
@@ -22,7 +22,7 @@ const SHAPES = [
 
 const THREADS = Array.from({ length: COUNT }, (_, i) => ({
   left: ((i * 100) / COUNT + rnd(i, 1) * 9) % 100, // spread across the width
-  size: 56 + rnd(i, 3) * 50, // px tall
+  size: 60 + rnd(i, 3) * 80, // px tall
   tilt: -35 + rnd(i, 4) * 70,
   spin: (rnd(i, 6) < 0.5 ? -1 : 1) * (40 + rnd(i, 6) * 120), // degrees turned on the way down
   dur: 16 + rnd(i, 5) * 16, // seconds to fall one screen

@@ -42,7 +42,7 @@ export function Manifesto() {
   return (
     <section className="py-20 md:py-28">
       <div className="container">
-       <Rise className="relative grid gap-10 border border-rose-tint/70 bg-white/80 p-7 backdrop-blur-[2px] sm:p-10 md:grid-cols-12 md:p-16">
+       <Rise className="relative grid gap-10 border border-rose-tint/70 bg-[#FFFDF9]/75 p-7 backdrop-blur-[2px] sm:p-10 md:grid-cols-12 md:p-16">
         <span className="absolute start-0 top-0 h-px w-24 bg-accent" aria-hidden="true" />
         <p className="eyebrow md:col-span-3 md:pt-4">{x.manifestoEyebrow}</p>
         <div className="md:col-span-9">

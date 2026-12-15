@@ -10,13 +10,15 @@ const config: Config = {
       colors: {
         // Clean and white: black ink, warm greys, and the real saffron thread colour only for the drifting threads.
         noir: { DEFAULT: "#121212", soft: "#1E1E1E", line: "#2E2E2E" },
-        mist: { DEFAULT: "#F4F3F1", deep: "#EAE8E4" },
-        line: "#E6E3DE",
-        cream: { DEFAULT: "#F4F3F1", soft: "#FFFFFF", deep: "#EAE8E4" },
+        mist: { DEFAULT: "#F5ECDD", deep: "#EDE0CB" },
+        line: "#E6D9C4",
+        cream: { DEFAULT: "#F5ECDD", soft: "#FFFDF9", deep: "#EDE0CB" },
         saffron: { DEFAULT: "#121212", deep: "#121212", light: "#FFFFFF" },
         thread: { DEFAULT: "#C8371A", deep: "#7A1408", tip: "#E8761F" },
         // Accents, used sparingly: saffron red and the pomegranate pink of the dining room walls.
         accent: { DEFAULT: "#B8261A", soft: "#FBEDE9" },
+        // Warm paper, like the flyer.
+        paper: { DEFAULT: "#FBF6EE", deep: "#F3E7D3", edge: "#D9774A" },
         rose: { DEFAULT: "#C2456A", soft: "#FBEEF1", tint: "#F4D9E0" },
         pomegranate: { DEFAULT: "#6B2B2B", deep: "#4E1E22" },
         plum: { DEFAULT: "#7A3046", deep: "#5A2234" },

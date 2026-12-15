@@ -12,17 +12,13 @@ import { DISHES, SECTIONS, tr } from "@/lib/carta";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// One cut-out plate for each category, sitting on a saffron red or pomegranate pink disc.
+// One cut-out plate for each category, laid on warm paper inside a rounded square.
 const COVER: Record<string, string | undefined> = {
   tapas: "bravas", entrantes: "berenjena", ensaladas: "ens-verde-casa", pollo: "pollo-azafran", carnes: "solomillo-pimienta",
   especiales: "soltani", pescados: "tartar-salmon", mariscos: "paella", postres: undefined,
 };
-// Round plates sit a little smaller so the coloured disc shows around them; long plates can spill over.
-const ROUND = new Set(["bravas", "ens-verde-casa", "pollo-azafran", "soltani", "paella"]);
-const DISC = [
-  "radial-gradient(circle at 35% 30%, #E0533A 0%, #B8261A 62%, #8E1B12 100%)",
-  "radial-gradient(circle at 35% 30%, #F2B7C5 0%, #DB7F97 60%, #C2456A 100%)",
-];
+// Long plates can use more of the square than round ones.
+const WIDE = new Set(["berenjena", "solomillo-pimienta", "tartar-salmon"]);
 
 export function MenuExplorer() {
   const { locale } = useLocale();
@@ -44,44 +40,40 @@ export function MenuExplorer() {
           </div>
         </div>
 
-        {/* Each circle opens the full menu at that section. */}
-        <ul className="mt-16 grid grid-cols-3 gap-x-3 gap-y-10 sm:grid-cols-4 sm:gap-x-6 md:grid-cols-5 md:gap-y-14 lg:grid-cols-9 lg:gap-x-4">
+        {/* Each tile opens the full menu at that section. */}
+        <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:mt-16 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
           {SECTIONS.map((s, i) => {
             const cover = COVER[s.id];
             const count = DISHES.filter((d) => d.section === s.id).length;
-            const disc = DISC[i % 2];
-            const round = cover ? ROUND.has(cover) : false;
             return (
               <motion.li
                 key={s.id}
-                initial={reduce ? false : { opacity: 0, y: 40, scale: 0.8 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.9, ease: EASE, delay: i * 0.06 }}
+                initial={reduce ? false : { opacity: 0, y: 48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 1, ease: EASE, delay: (i % 3) * 0.1 }}
               >
-                <Link href={`${menu}#${s.id}`} className="group flex flex-col items-center text-center">
-                  <span className="relative block aspect-square w-full max-w-[9.5rem]">
-                    <span className="absolute inset-0 rounded-full transition-transform duration-500 ease-soft group-hover:scale-[1.06]" style={{ background: disc }} />
-                    <motion.span
-                      className={`absolute block ${round ? "inset-[13%] translate-x-[6%] translate-y-[5%]" : "inset-[-4%]"}`}
-                      animate={reduce ? undefined : { y: [0, -5, 0], rotate: [0, 2, 0] }}
-                      transition={{ duration: 5 + (i % 3), repeat: Infinity, ease: "easeInOut", delay: i * 0.35 }}
-                    >
-                      {cover ? (
+                <Link href={`${menu}#${s.id}`} className="group block text-center">
+                  <span
+                    className="relative block aspect-square overflow-hidden rounded-[18px] bg-paper-deep bg-cover bg-center ring-1 ring-[#E9DCC6] transition-[box-shadow] duration-500 group-hover:ring-2 group-hover:ring-paper-edge group-focus-visible:ring-2 group-focus-visible:ring-paper-edge md:rounded-[22px]"
+                    style={{ backgroundImage: "url(/img/paper-card.jpg)" }}
+                  >
+                    {cover ? (
+                      <span className={`absolute ${cover && WIDE.has(cover) ? "inset-[5%]" : "inset-[9%]"}`}>
                         <Image
                           src={`/img/cut/${cover}.webp`}
                           alt=""
                           fill
-                          sizes="(min-width:1024px) 9.5rem, 30vw"
-                          className="object-contain p-[2%] drop-shadow-[0_14px_14px_rgba(80,10,10,0.28)] transition-transform duration-700 ease-soft group-hover:-rotate-6 group-hover:scale-[1.08]"
+                          sizes="(min-width:768px) 30vw, 46vw"
+                          className="object-contain drop-shadow-[0_18px_18px_rgba(90,50,20,0.22)] transition-transform duration-[1.2s] ease-soft group-hover:-rotate-3 group-hover:scale-[1.06]"
                         />
-                      ) : (
-                        <span className={`flex h-full items-center justify-center font-display text-4xl text-white`}>◆</span>
-                      )}
-                    </motion.span>
+                      </span>
+                    ) : (
+                      <span className="flex h-full items-center justify-center font-display text-5xl text-accent/70">◆</span>
+                    )}
                   </span>
-                  <span className="mt-4 text-[0.98rem] leading-tight text-ink transition-colors group-hover:text-accent md:text-[1.05rem]">{tr(s.name, locale)}</span>
-                  <span className="mt-1 text-[0.78rem] text-ink-soft">{fill(x.dishes, { n: count })}</span>
+                  <span className="mt-5 block text-[0.85rem] font-medium uppercase tracking-[0.14em] text-ink transition-colors group-hover:text-accent md:text-[1.05rem]">{tr(s.name, locale)}</span>
+                  <span className="mt-1 block text-[0.8rem] text-ink-soft">{fill(x.dishes, { n: count })}</span>
                 </Link>
               </motion.li>
             );
