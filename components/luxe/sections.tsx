@@ -144,17 +144,8 @@ export function House() {
           ))}
         </div>
         <div className="mt-10 flex justify-center md:mt-14">
-          <button type="button" onClick={() => show(0)} className="group inline-flex items-center gap-4 bg-saffron px-7 py-4 text-[1rem] text-[#FFFDF9] transition">
-            <span className="flex -space-x-2 rtl:space-x-reverse" aria-hidden="true">
-              {GALLERY.slice(3, 6).map((g, k) => (
-                <span key={k} className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-[#FFFDF9]">
-                  <Image src={g.kind === "video" ? g.poster : g.src} alt="" fill sizes="32px" className="object-cover" />
-                </span>
-              ))}
-            </span>
-            {x.gallery.cta}
-            <span className="tabular-nums opacity-75" dir="ltr">({GALLERY.length})</span>
-            <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+          <button type="button" onClick={() => show(0)} className="ulink text-[1.05rem]">
+            {x.gallery.cta} <span className="tabular-nums text-ink-soft" dir="ltr">({GALLERY.length})</span> <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
           </button>
         </div>
       </div>
