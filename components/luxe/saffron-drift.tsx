@@ -3,13 +3,11 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-// Saffron rain over the page (under the header bar) for about 15 to 20 seconds. Each thread falls a few times,
-// then on its last fall it comes to rest along the bottom of the screen, so a small pile builds
-// up while the rain goes on. Once everything has landed the pile stays a moment and fades out.
-// It never loops forever, so it doesn't distract while someone reads the menu.
+// Saffron rain in the background, behind the text. Each thread falls slowly a few times,
+// then makes one last fall and comes to rest along the bottom edge of the screen.
+// They land one after another, first to last, and the little pile stays there as a thin
+// line at the very bottom of the screen, small enough not to get in the way.
 const COUNT = 14;
-const STAY = 3; // seconds the pile stays before fading
-const FADE = 1.5;
 
 // Fixed pseudo-random values so every visit looks the same.
 const rnd = (i: number, s: number) => {
@@ -25,81 +23,97 @@ export const SHAPES = [
   "M10 100 C 8.8 82, 9.6 66, 9 50 C 8.4 36, 6.6 24, 6.8 14 C 6.8 9, 4.6 5, 3.6 1.2 C 6.6 3.2, 8.4 2, 10.4 3.8 C 12.2 2, 14.6 3, 17 1 C 15.6 6.6, 12 10.6, 11.4 15 C 11 25, 12.4 37, 12.2 50 C 12 66, 11.4 82, 10.8 100 Z",
 ];
 
+// The order the threads come to rest in, so the pile grows one thread at a time.
+const ORDER = [6, 1, 11, 3, 9, 0, 13, 5, 8, 2, 12, 4, 10, 7];
+
 const THREADS = Array.from({ length: COUNT }, (_, i) => {
-  const size = 60 + rnd(i, 3) * 80; // px tall
+  const size = 60 + rnd(i, 3) * 70; // px tall
   const dur = 9 + rnd(i, 5) * 4; // seconds for one fall through the screen, slow and calm
-  // Rain until somewhere between 6 and 12 seconds, then make the last, landing fall.
-  const rainEnd = 6 + rnd(i, 10) * 6;
+  // Rain first, then the last fall: one thread starts it about every second.
+  const rainEnd = 4 + ORDER.indexOf(i) * 1.05;
   const loops = Math.ceil(rainEnd / dur);
   const phase = loops * dur - rainEnd; // start part-way through a fall so the loops end right on time
-  const landDur = dur * 0.75;
+  const landDur = 8;
   return {
     left: ((i * 100) / COUNT + rnd(i, 1) * 5) % 96,
     size,
     tilt: -35 + rnd(i, 4) * 70,
     spin: (rnd(i, 6) < 0.5 ? -1 : 1) * (40 + rnd(i, 6) * 120),
-    // lying almost flat once it lands, some leaning left, some right
-    land: (rnd(i, 6) < 0.5 ? -1 : 1) * (62 + rnd(i, 7) * 40),
-    // the thread's centre ends a little above the bottom edge, so some overlap like a small pile
-    rest: `calc(100vh - ${Math.round(size / 2 + 4 + rnd(i, 9) * 22)}px)`,
+    // lying nearly flat on the bottom edge
+    land: (rnd(i, 6) < 0.5 ? -1 : 1) * (80 + rnd(i, 7) * 22),
+    // the thread's centre rests just above the bottom edge, so only a thin line shows
+    rest: `calc(100vh - ${Math.round(size / 2 + 3 + rnd(i, 9) * 8)}px)`,
     dur, phase, loops, rainEnd, landDur,
+    landed: rainEnd + landDur,
     sway: 14 + rnd(i, 8) * 26,
     shape: i % 3,
   };
 });
-const LAND_BY = Math.max(...THREADS.map((t) => t.rainEnd + t.landDur));
+
+function Thread({ t }: { t: (typeof THREADS)[number] }) {
+  return (
+    <svg width={t.size * 0.22} height={t.size} viewBox="0 0 20 100" className="drop-shadow-[0_2px_1.5px_rgba(90,20,8,0.2)]">
+      <path d={SHAPES[t.shape]} fill="url(#saffron-thread)" />
+    </svg>
+  );
+}
 
 export function SaffronDrift() {
   const reduce = useReducedMotion();
-  const [phase, setPhase] = useState<"off" | "fall" | "fade">("off");
-
-  useEffect(() => {
-    if (reduce) return;
-    setPhase("fall");
-    const a = setTimeout(() => setPhase("fade"), (LAND_BY + STAY) * 1000);
-    const b = setTimeout(() => setPhase("off"), (LAND_BY + STAY + FADE) * 1000);
-    return () => { clearTimeout(a); clearTimeout(b); };
-  }, [reduce]);
-
-  if (phase === "off") return null;
-  const fade = { opacity: phase === "fade" ? 0 : 1, transitionDuration: `${FADE}s` };
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(!reduce), [reduce]);
+  if (!on) return null;
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-30 overflow-hidden transition-opacity ease-out"
-      style={fade}
-      aria-hidden="true"
-    >
-      <svg width="0" height="0" className="absolute">
-        <defs>
-          <linearGradient id="saffron-thread" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor="#F3D9A0" />
-            <stop offset="0.16" stopColor="#E89A4A" />
-            <stop offset="0.3" stopColor="#B8261A" />
-            <stop offset="0.85" stopColor="#A3170F" />
-            <stop offset="1" stopColor="#D2401E" />
-          </linearGradient>
-        </defs>
-      </svg>
-      {THREADS.map((t, i) => (
-        <span
-          key={i}
-          className="absolute top-0 block will-change-transform"
-          style={{
-            left: `${t.left}%`,
-            // rain first, then one last fall that ends lying at the bottom
-            animation: `saffron-fall ${t.dur}s linear ${-t.phase}s ${t.loops}, saffron-land ${t.landDur}s cubic-bezier(0.3, 0.1, 0.55, 1) ${t.rainEnd}s 1 forwards`,
-            ["--sway" as string]: `${t.sway}px`,
-            ["--spin" as string]: `${t.spin}deg`,
-            ["--tilt" as string]: `${t.tilt}deg`,
-            ["--land" as string]: `${t.land}deg`,
-            ["--rest" as string]: t.rest,
-          }}
-        >
-          <svg width={t.size * 0.22} height={t.size} viewBox="0 0 20 100" className="drop-shadow-[0_2px_1.5px_rgba(90,20,8,0.2)]">
-            <path d={SHAPES[t.shape]} fill="url(#saffron-thread)" />
-          </svg>
-        </span>
-      ))}
-    </div>
+    <>
+      {/* The rain itself, behind all the text and photos. */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <svg width="0" height="0" className="absolute">
+          <defs>
+            <linearGradient id="saffron-thread" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stopColor="#F3D9A0" />
+              <stop offset="0.16" stopColor="#E89A4A" />
+              <stop offset="0.3" stopColor="#B8261A" />
+              <stop offset="0.85" stopColor="#A3170F" />
+              <stop offset="1" stopColor="#D2401E" />
+            </linearGradient>
+          </defs>
+        </svg>
+        {THREADS.map((t, i) => (
+          <span
+            key={i}
+            className="absolute top-0 block will-change-transform"
+            style={{
+              left: `${t.left}%`,
+              // rain first, then one last fall that ends lying at the bottom
+              animation: `saffron-fall ${t.dur}s linear ${-t.phase}s ${t.loops}, saffron-land ${t.landDur}s cubic-bezier(0.3, 0.1, 0.55, 1) ${t.rainEnd}s 1 forwards`,
+              ["--sway" as string]: `${t.sway}px`,
+              ["--spin" as string]: `${t.spin}deg`,
+              ["--tilt" as string]: `${t.tilt}deg`,
+              ["--land" as string]: `${t.land}deg`,
+              ["--rest" as string]: t.rest,
+            }}
+          >
+            <Thread t={t} />
+          </span>
+        ))}
+      </div>
+      {/* The pile: each thread that lands stays on the bottom edge of the screen for good,
+          as a thin line that never reaches the text. */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 top-0 z-30 overflow-hidden" aria-hidden="true">
+        {THREADS.map((t, i) => (
+          <span
+            key={i}
+            className="absolute top-0 block"
+            style={{
+              left: `${t.left}%`,
+              transform: `translate3d(0, ${t.rest}, 0) rotate(${t.land}deg)`,
+              animation: `saffron-settle 0.4s ease-out ${t.landed - 0.2}s 1 both`,
+            }}
+          >
+            <Thread t={t} />
+          </span>
+        ))}
+      </div>
+    </>
   );
 }
