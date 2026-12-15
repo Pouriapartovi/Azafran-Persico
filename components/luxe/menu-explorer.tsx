@@ -26,7 +26,7 @@ export function MenuExplorer() {
   const menu = localHref(locale, "/menu");
 
   return (
-    <section id="carta" className="relative scroll-mt-16 pb-12 pt-28 md:pb-16 md:pt-32" aria-labelledby="carta-title">
+    <section id="carta" className="relative scroll-mt-16 pb-12 pt-32 md:pb-16 md:pt-36" aria-labelledby="carta-title">
       <SaffronFlowers />
       <div className="container">
         <div>
