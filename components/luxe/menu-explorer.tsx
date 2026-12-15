@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale } from "../locale-provider";
 import { Accent } from "../accent";
+import { SaffronFlowers } from "./saffron-flowers";
 import { extra } from "@/lib/i18n/extra";
 import { fill, localHref } from "@/lib/i18n/config";
 import { DISHES, SECTIONS, tr } from "@/lib/carta";
@@ -25,7 +26,8 @@ export function MenuExplorer() {
   const menu = localHref(locale, "/menu");
 
   return (
-    <section id="carta" className="scroll-mt-16 pb-12 pt-16 md:pb-16 md:pt-24" aria-labelledby="carta-title">
+    <section id="carta" className="relative scroll-mt-16 pb-12 pt-28 md:pb-16 md:pt-32" aria-labelledby="carta-title">
+      <SaffronFlowers />
       <div className="container">
         <div>
           <p className="eyebrow mb-3">{x.menuEyebrow}</p>

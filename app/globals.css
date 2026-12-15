@@ -40,22 +40,9 @@
   33% { border-radius: 46% 54% 44% 56% / 56% 52% 48% 44%; }
   66% { border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%; }
 }
-/* One fall through the screen during the rain. */
-@keyframes saffron-fall {
-  0% { transform: translate3d(0, -14vh, 0) rotate(var(--tilt)); }
-  25% { transform: translate3d(var(--sway), 18vh, 0) rotate(calc(var(--tilt) + var(--spin) * 0.25)); }
-  50% { transform: translate3d(0, 50vh, 0) rotate(calc(var(--tilt) + var(--spin) * 0.5)); }
-  75% { transform: translate3d(calc(var(--sway) * -1), 82vh, 0) rotate(calc(var(--tilt) + var(--spin) * 0.75)); }
-  100% { transform: translate3d(0, calc(100vh + 200px), 0) rotate(calc(var(--tilt) + var(--spin))); }
-}
-/* The last fall: it slows down and comes to rest lying at the bottom of the screen. */
-@keyframes saffron-land {
-  0% { transform: translate3d(0, -14vh, 0) rotate(var(--tilt)); }
-  40% { transform: translate3d(var(--sway), 32vh, 0) rotate(calc(var(--tilt) + (var(--land) - var(--tilt)) * 0.4)); }
-  75% { transform: translate3d(calc(var(--sway) * -0.5), 72vh, 0) rotate(calc(var(--tilt) + (var(--land) - var(--tilt)) * 0.8)); }
-  100% { transform: translate3d(0, var(--rest), 0) rotate(var(--land)); }
-}
-@keyframes saffron-settle { from { opacity: 0; } to { opacity: 1; } }
+/* Hanging saffron flowers swing a little, like in a breeze. */
+.crocus-hang { transform-origin: 50% 0; animation: crocus-hang 5s ease-in-out infinite; }
+@keyframes crocus-hang { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
 
 @media (prefers-reduced-motion: reduce) {

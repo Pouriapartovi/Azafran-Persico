@@ -37,10 +37,15 @@ function Word({ word, progress, range }: { word: string; progress: MotionValue<n
 export function Manifesto() {
   const { locale } = useLocale();
   const x = extra(locale).home;
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 50%"] });
+  // One scroll timeline for the whole block: the title fills in word by word, then the text under it.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 60%"] });
   const words = x.manifesto.split(" ");
+  const body = x.manifestoText.split(" ");
+  const total = words.length + body.length + 2;
+  const at = (i: number): [number, number] => [i / total, (i + 1) / total];
+  const linkOpacity = useTransform(scrollYProgress, at(total - 2), [0.15, 1]);
   return (
     <section className="py-10 md:py-14">
       <div className="container">
@@ -50,12 +55,16 @@ export function Manifesto() {
           <p className="eyebrow md:pt-4">{x.manifestoEyebrow}</p>
           <SaffronScatter className="pointer-events-none absolute inset-x-0 bottom-0 top-16 hidden md:block" />
         </div>
-        <div className="md:col-span-9">
-          <p ref={ref} className="font-display text-[clamp(1.8rem,1.1rem+2.4vw,3.4rem)] font-light leading-[1.15]">
-            {reduce ? <Accent text={x.manifesto} /> : words.map((w, i) => <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />)}
+        <div ref={ref} className="md:col-span-9">
+          <p className="font-display text-[clamp(1.8rem,1.1rem+2.4vw,3.4rem)] font-light leading-[1.15]">
+            {reduce ? <Accent text={x.manifesto} /> : words.map((w, i) => <Word key={i} word={w} progress={scrollYProgress} range={at(i)} />)}
           </p>
-          <p className="mt-10 max-w-2xl text-[1.1rem] leading-relaxed text-ink-soft">{x.manifestoText}</p>
-          <Link href={localHref(locale, "/our-story")} className="ulink mt-8 text-[1.05rem]">{x.storyLink}<ArrowUpRight className="h-4 w-4" /></Link>
+          <p className="mt-10 max-w-2xl text-[1.1rem] leading-relaxed text-ink-soft">
+            {reduce ? x.manifestoText : body.map((w, i) => <Word key={i} word={w} progress={scrollYProgress} range={at(words.length + 1 + i)} />)}
+          </p>
+          <motion.div style={reduce ? undefined : { opacity: linkOpacity }}>
+            <Link href={localHref(locale, "/our-story")} className="ulink mt-8 text-[1.05rem]">{x.storyLink}<ArrowUpRight className="h-4 w-4" /></Link>
+          </motion.div>
         </div>
        </Rise>
       </div>
@@ -72,7 +81,7 @@ export function SaffronNote() {
       <Rise className="container">
         <Link href={localHref(locale, "/journal/azafran")} className="group relative grid items-center gap-6 border border-rose-tint/70 bg-rose-soft/70 p-6 backdrop-blur-[2px] sm:grid-cols-[9rem_1fr_auto] sm:p-8 md:gap-10">
           <div className="relative aspect-square w-28 overflow-hidden rounded-[14px] sm:w-36">
-            <Image src="/img/dishes/pollo-azafran.jpg" alt="" fill sizes="144px" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-110" />
+            <Image src="/img/saffron-flower.jpg" alt="" fill sizes="144px" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-110" />
           </div>
           <div>
             <p className="eyebrow mb-2">{x.saffronEyebrow}</p>

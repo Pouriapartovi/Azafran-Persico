@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { SHAPES } from "./saffron-drift";
+import { SHAPES } from "./saffron-shapes";
 
 // Loose saffron threads lying on the page, like the ones scattered on the flyer.
 // Positions are in % of the box they sit in. As you scroll up or down each thread

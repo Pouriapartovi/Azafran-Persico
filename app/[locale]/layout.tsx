@@ -6,7 +6,6 @@ import "../globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { SaffronDrift } from "@/components/luxe/saffron-drift";
 import { LocaleProvider } from "@/components/locale-provider";
 import { alternates, dirOf, getDictionary, isLocale, locales, ogLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -61,7 +60,6 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
             {t.nav.skip}
           </a>
           <SmoothScroll />
-          <SaffronDrift />
           <Nav />
           <main id="main" className="relative z-[1]">{children}</main>
           <Footer />
