@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-// Saffron rain behind the page for about 15 to 20 seconds. Each thread falls a few times,
+// Saffron rain over the page (under the header bar) for about 15 to 20 seconds. Each thread falls a few times,
 // then on its last fall it comes to rest along the bottom of the screen, so a small pile builds
 // up while the rain goes on. Once everything has landed the pile stays a moment and fades out.
 // It never loops forever, so it doesn't distract while someone reads the menu.
-const COUNT = 26;
+const COUNT = 14;
 const STAY = 3; // seconds the pile stays before fading
 const FADE = 1.5;
 
@@ -27,14 +27,14 @@ export const SHAPES = [
 
 const THREADS = Array.from({ length: COUNT }, (_, i) => {
   const size = 60 + rnd(i, 3) * 80; // px tall
-  const dur = 5 + rnd(i, 5) * 2.5; // seconds for one fall through the screen
-  // Rain until somewhere between 8 and 13 seconds, then make the last, landing fall.
-  const rainEnd = 8 + rnd(i, 10) * 5;
+  const dur = 9 + rnd(i, 5) * 4; // seconds for one fall through the screen, slow and calm
+  // Rain until somewhere between 6 and 12 seconds, then make the last, landing fall.
+  const rainEnd = 6 + rnd(i, 10) * 6;
   const loops = Math.ceil(rainEnd / dur);
   const phase = loops * dur - rainEnd; // start part-way through a fall so the loops end right on time
-  const landDur = dur * 0.85;
+  const landDur = dur * 0.75;
   return {
-    left: ((i * 100) / COUNT + rnd(i, 1) * 6) % 97,
+    left: ((i * 100) / COUNT + rnd(i, 1) * 5) % 96,
     size,
     tilt: -35 + rnd(i, 4) * 70,
     spin: (rnd(i, 6) < 0.5 ? -1 : 1) * (40 + rnd(i, 6) * 120),
@@ -64,9 +64,8 @@ export function SaffronDrift() {
   if (phase === "off") return null;
   const fade = { opacity: phase === "fade" ? 0 : 1, transitionDuration: `${FADE}s` };
   return (
-    <>
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity ease-out"
+      className="pointer-events-none fixed inset-0 z-30 overflow-hidden transition-opacity ease-out"
       style={fade}
       aria-hidden="true"
     >
@@ -102,25 +101,5 @@ export function SaffronDrift() {
         </span>
       ))}
     </div>
-    {/* The pile: once a thread has landed, it shows on top of everything along the bottom edge,
-        so the little heap is visible even over photos. */}
-    <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden transition-opacity ease-out" style={fade} aria-hidden="true">
-      {THREADS.map((t, i) => (
-        <span
-          key={i}
-          className="absolute top-0 block"
-          style={{
-            left: `${t.left}%`,
-            transform: `translate3d(0, ${t.rest}, 0) rotate(${t.land}deg)`,
-            animation: `saffron-settle 0.35s ease-out ${t.rainEnd + t.landDur - 0.15}s 1 both`,
-          }}
-        >
-          <svg width={t.size * 0.22} height={t.size} viewBox="0 0 20 100" className="drop-shadow-[0_2px_1.5px_rgba(90,20,8,0.2)]">
-            <path d={SHAPES[t.shape]} fill="url(#saffron-thread)" />
-          </svg>
-        </span>
-      ))}
-    </div>
-    </>
   );
 }
