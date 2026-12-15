@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
 import { site } from "@/lib/site";
+import { STORIES } from "@/lib/journal";
 
-const pages = ["", "/menu", "/our-story", "/reservations", "/contact"];
+const pages = ["", "/menu", "/journal", ...STORIES.map((s) => `/journal/${s.slug}`), "/our-story", "/reservations", "/contact"];
 
 // Every page in every language, each listing its translations.
 export default function sitemap(): MetadataRoute.Sitemap {

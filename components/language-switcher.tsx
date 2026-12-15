@@ -48,7 +48,7 @@ export function LanguageSwitcher({ className, onDark = false }: { className?: st
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className={cn("absolute end-0 top-full z-50 mt-2 min-w-[160px] py-2 shadow-[0_12px_40px_rgba(43,28,22,0.25)]", onDark ? "bg-earth-deep text-cream" : "bg-cream-soft text-ink")}
+            className={cn("absolute end-0 top-full z-50 mt-2 min-w-[160px] py-2 shadow-[0_12px_40px_rgba(43,28,22,0.25)]", onDark ? "bg-noir-soft text-cream ring-1 ring-gold-line/30" : "bg-cream-soft text-ink")}
           >
             {locales.map((l) => (
               <li key={l}>

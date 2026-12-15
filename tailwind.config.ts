@@ -8,12 +8,15 @@ const config: Config = {
     container: { center: true, padding: { DEFAULT: "1.25rem", md: "2rem", xl: "3rem" }, screens: { "2xl": "1440px" } },
     extend: {
       colors: {
-        cream: { DEFAULT: "#F6EFE3", soft: "#FBF7F0", deep: "#EDE2CF" },
-        saffron: { DEFAULT: "#E1952B", deep: "#B8711A", light: "#F3C27A" },
-        pomegranate: { DEFAULT: "#8E1B1E", deep: "#6E1316" },
-        earth: { DEFAULT: "#6B4A36", deep: "#4A3226" },
-        ink: { DEFAULT: "#372A28", soft: "#5E4D47" },
-        gold: { DEFAULT: "#A67C3E", line: "#C9A46A" },
+        // Saffron noir: the black badge and saffron lotus of the logo, the burgundy of the dining room, cream menu paper.
+        noir: { DEFAULT: "#120E0C", soft: "#1C1613", line: "#3A2E27" },
+        cream: { DEFAULT: "#F3E9DA", soft: "#FAF5EC", deep: "#E8DAC4" },
+        saffron: { DEFAULT: "#D98B2E", deep: "#A8661C", light: "#EDBB72" },
+        pomegranate: { DEFAULT: "#6B2B2B", deep: "#4E1E22" },
+        plum: { DEFAULT: "#7A3046", deep: "#5A2234" },
+        earth: { DEFAULT: "#3A2A21", deep: "#211915" },
+        ink: { DEFAULT: "#231C18", soft: "#6A5B52" },
+        gold: { DEFAULT: "#B8893F", line: "#C9A46A" },
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
@@ -31,10 +34,14 @@ const config: Config = {
       keyframes: {
         kenburns: { "0%": { transform: "scale(1.04)" }, "100%": { transform: "scale(1)" } },
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
+        shimmer: { "0%": { backgroundPosition: "200% 0" }, "100%": { backgroundPosition: "-200% 0" } },
+        drift: { "0%,100%": { transform: "translate3d(0,0,0) rotate(0deg)" }, "50%": { transform: "translate3d(0,-14px,0) rotate(6deg)" } },
       },
       animation: {
         kenburns: "kenburns 9s cubic-bezier(0.22, 1, 0.36, 1) forwards",
         marquee: "marquee 60s linear infinite",
+        shimmer: "shimmer 6s linear infinite",
+        drift: "drift 9s ease-in-out infinite",
       },
     },
   },
