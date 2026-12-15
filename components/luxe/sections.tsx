@@ -163,7 +163,7 @@ export function Events() {
                   </li>
                 ))}
               </ul>
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 bg-ink px-6 py-4 text-[0.95rem] text-white transition-colors hover:bg-accent">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="ulink mt-7 text-[1.05rem]">
                 {x.eventsCta} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
               </a>
             </div>

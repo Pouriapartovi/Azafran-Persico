@@ -65,7 +65,7 @@ export const DISHES: Dish[] = [
   { id: "cordero", section: "especiales", photo: "cordero", persian: true, price: 38, badge: "pop",
     name: ["Cordero aromático y arroz al azafrán", "Aromatic lamb with saffron rice", "Xai aromàtic amb arròs al safrà", "Agneau parfumé, riz au safran", "گوشت بره‌ی معطر با چلو زعفرانی"],
     desc: ["600 g. Cordero marinado en azafrán.", "600 g of saffron-marinated lamb.", "600 g de xai marinat al safrà.", "600 g d'agneau mariné au safran.", "۶۰۰ گرم گوشت بره‌ی خوابانده در زعفران."] },
-  { id: "chuleton", section: "carnes", photo: "chuleton", price: 32.5,
+  { id: "chuleton", section: "carnes", photo: "chuleton-plato", price: 32.5,
     name: ["Chuletón", "Rib steak (chuletón)", "Costella de vedella (chuletón)", "Côte de bœuf (chuletón)", "استیک دنده (چولتون)"],
     desc: ["520 g. Con patatas fritas o ensalada.", "520 g. With fries or salad.", "520 g. Amb patates fregides o amanida.", "520 g. Avec frites ou salade.", "۵۲۰ گرم. با سیب‌زمینی سرخ‌کرده یا سالاد."] },
   // Chicken
@@ -75,7 +75,7 @@ export const DISHES: Dish[] = [
   { id: "p-pin", section: "pollo", photo: "pincho-pollo", persian: true, price: 19, badge: "pop", note: "srv",
     name: ["Pincho de pollo al azafrán y arroz con azafrán", "Saffron chicken skewer with saffron rice", "Pinxo de pollastre al safrà amb arròs al safrà", "Brochette de poulet au safran, riz au safran", "جوجه‌کباب زعفرانی با چلو زعفرانی"],
     desc: ["250 g de pollo marinado en azafrán, con arroz al azafrán y tomate asado.", "250 g of saffron-marinated chicken with saffron rice and roasted tomato.", "250 g de pollastre marinat al safrà amb arròs al safrà i tomàquet rostit.", "250 g de poulet mariné au safran, riz au safran et tomate grillée.", "۲۵۰ گرم جوجه‌ی زعفرانی با چلو زعفرانی و گوجه‌ی کبابی."] },
-  { id: "p-cat", section: "pollo", photo: "pollo-catalana", price: 18.9,
+  { id: "p-cat", section: "pollo", photo: "pollo-catalana-plato", price: 18.9,
     name: ["Pollo a la catalana", "Catalan-style chicken", "Pollastre a la catalana", "Poulet à la catalane", "مرغ به سبک کاتالان"],
     desc: ["Muslo de pollo guisado al estilo catalán con ciruelas, piñones y salsa de vino, con puré de patata.", "Chicken thigh stewed the Catalan way with prunes, pine nuts and wine sauce, with mashed potato.", "Cuixa de pollastre guisada a la catalana amb prunes, pinyons i salsa de vi, amb puré de patata.", "Cuisse de poulet mijotée à la catalane, pruneaux, pignons et sauce au vin, purée de pommes de terre.", "ران مرغ پخته به سبک کاتالان با آلو، چلغوزه و سس شراب، همراه پوره‌ی سیب‌زمینی."] },
   // Tapas
@@ -134,7 +134,7 @@ export const DISHES: Dish[] = [
     desc: ["180 g de solomillo de ternera.", "180 g of beef sirloin.", "180 g de filet de vedella.", "180 g de filet de bœuf.", "۱۸۰ گرم فیله‌ی گوساله."] },
   { id: "tartar", section: "carnes", photo: "tartar-tuetano", price: 25, name: ["Steak tartar sobre tuétano", "Steak tartare on bone marrow", "Steak tàrtar sobre moll d'os", "Tartare de bœuf sur os à moelle", "استیک تارتار روی مغز استخوان"],
     desc: ["Tartar de ternera sobre tuétano asado.", "Beef tartare on roasted bone marrow.", "Tàrtar de vedella sobre moll d'os rostit.", "Tartare de bœuf sur os à moelle rôti.", "تارتار گوساله روی مغز استخوان برشته."] },
-  { id: "solom", section: "carnes", photo: "solomillo-pimienta", price: 27, badge: "meat", name: ["Solomillo con salsa de pimienta", "Beef sirloin with pepper sauce", "Filet amb salsa de pebre", "Filet de bœuf, sauce au poivre", "فیله‌ی گوساله با سس فلفل"],
+  { id: "solom", section: "carnes", photo: "solomillo-plato", price: 27, badge: "meat", name: ["Solomillo con salsa de pimienta", "Beef sirloin with pepper sauce", "Filet amb salsa de pebre", "Filet de bœuf, sauce au poivre", "فیله‌ی گوساله با سس فلفل"],
     desc: ["Con patatas fritas o ensalada.", "With fries or salad.", "Amb patates fregides o amanida.", "Avec frites ou salade.", "با سیب‌زمینی سرخ‌کرده یا سالاد."] },
   // Fish
   { id: "salmon", section: "pescados", photo: "tartar-salmon", price: 15.9, badge: "try", name: ["Tartar de salmón con aguacate", "Salmon tartare with avocado", "Tàrtar de salmó amb alvocat", "Tartare de saumon à l'avocat", "تارتار سالمون با آووکادو"],
