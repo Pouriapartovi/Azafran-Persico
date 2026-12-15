@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-// A short shower of saffron threads when the page opens. They fall once, pile up along
-// the bottom of the screen, stay for a moment and then fade away. It plays once per visit,
-// so it never starts again while someone is reading the menu.
+// Saffron rain behind the page for about 15 to 20 seconds. Each thread falls a few times,
+// then on its last fall it comes to rest along the bottom of the screen, so a small pile builds
+// up while the rain goes on. Once everything has landed the pile stays a moment and fades out.
+// It never loops forever, so it doesn't distract while someone reads the menu.
 const COUNT = 26;
-const SEEN_KEY = "saffron-shower-seen";
-const LAND_BY = 5.6; // seconds until the last thread lands
-const STAY = 2.2; // seconds the pile stays before fading
-const FADE = 1.2;
+const STAY = 3; // seconds the pile stays before fading
+const FADE = 1.5;
 
 // Fixed pseudo-random values so every visit looks the same.
 const rnd = (i: number, s: number) => {
@@ -27,21 +26,28 @@ export const SHAPES = [
 ];
 
 const THREADS = Array.from({ length: COUNT }, (_, i) => {
-  const size = 60 + rnd(i, 3) * 70; // px tall
+  const size = 60 + rnd(i, 3) * 80; // px tall
+  const dur = 5 + rnd(i, 5) * 2.5; // seconds for one fall through the screen
+  // Rain until somewhere between 8 and 13 seconds, then make the last, landing fall.
+  const rainEnd = 8 + rnd(i, 10) * 5;
+  const loops = Math.ceil(rainEnd / dur);
+  const phase = loops * dur - rainEnd; // start part-way through a fall so the loops end right on time
+  const landDur = dur * 0.85;
   return {
     left: ((i * 100) / COUNT + rnd(i, 1) * 6) % 97,
     size,
     tilt: -35 + rnd(i, 4) * 70,
+    spin: (rnd(i, 6) < 0.5 ? -1 : 1) * (40 + rnd(i, 6) * 120),
     // lying almost flat once it lands, some leaning left, some right
     land: (rnd(i, 6) < 0.5 ? -1 : 1) * (62 + rnd(i, 7) * 40),
-    // the thread's centre ends a little above the bottom edge, so a few overlap like a small pile
+    // the thread's centre ends a little above the bottom edge, so some overlap like a small pile
     rest: `calc(100vh - ${Math.round(size / 2 + 4 + rnd(i, 9) * 22)}px)`,
-    dur: 2.4 + rnd(i, 5) * 1.4,
-    delay: rnd(i, 2) * 1.6,
+    dur, phase, loops, rainEnd, landDur,
     sway: 14 + rnd(i, 8) * 26,
     shape: i % 3,
   };
 });
+const LAND_BY = Math.max(...THREADS.map((t) => t.rainEnd + t.landDur));
 
 export function SaffronDrift() {
   const reduce = useReducedMotion();
@@ -49,12 +55,6 @@ export function SaffronDrift() {
 
   useEffect(() => {
     if (reduce) return;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {}
-    if (seen) return;
     setPhase("fall");
     const a = setTimeout(() => setPhase("fade"), (LAND_BY + STAY) * 1000);
     const b = setTimeout(() => setPhase("off"), (LAND_BY + STAY + FADE) * 1000);
@@ -62,10 +62,12 @@ export function SaffronDrift() {
   }, [reduce]);
 
   if (phase === "off") return null;
+  const fade = { opacity: phase === "fade" ? 0 : 1, transitionDuration: `${FADE}s` };
   return (
+    <>
     <div
-      className="pointer-events-none fixed inset-0 z-[60] overflow-hidden transition-opacity ease-out"
-      style={{ opacity: phase === "fade" ? 0 : 1, transitionDuration: `${FADE}s` }}
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity ease-out"
+      style={fade}
       aria-hidden="true"
     >
       <svg width="0" height="0" className="absolute">
@@ -82,12 +84,13 @@ export function SaffronDrift() {
       {THREADS.map((t, i) => (
         <span
           key={i}
-          className="saffron-fall absolute top-0 block"
+          className="absolute top-0 block will-change-transform"
           style={{
             left: `${t.left}%`,
-            animationDuration: `${t.dur}s`,
-            animationDelay: `${t.delay}s`,
+            // rain first, then one last fall that ends lying at the bottom
+            animation: `saffron-fall ${t.dur}s linear ${-t.phase}s ${t.loops}, saffron-land ${t.landDur}s cubic-bezier(0.3, 0.1, 0.55, 1) ${t.rainEnd}s 1 forwards`,
             ["--sway" as string]: `${t.sway}px`,
+            ["--spin" as string]: `${t.spin}deg`,
             ["--tilt" as string]: `${t.tilt}deg`,
             ["--land" as string]: `${t.land}deg`,
             ["--rest" as string]: t.rest,
@@ -99,5 +102,25 @@ export function SaffronDrift() {
         </span>
       ))}
     </div>
+    {/* The pile: once a thread has landed, it shows on top of everything along the bottom edge,
+        so the little heap is visible even over photos. */}
+    <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden transition-opacity ease-out" style={fade} aria-hidden="true">
+      {THREADS.map((t, i) => (
+        <span
+          key={i}
+          className="absolute top-0 block"
+          style={{
+            left: `${t.left}%`,
+            transform: `translate3d(0, ${t.rest}, 0) rotate(${t.land}deg)`,
+            animation: `saffron-settle 0.35s ease-out ${t.rainEnd + t.landDur - 0.15}s 1 both`,
+          }}
+        >
+          <svg width={t.size * 0.22} height={t.size} viewBox="0 0 20 100" className="drop-shadow-[0_2px_1.5px_rgba(90,20,8,0.2)]">
+            <path d={SHAPES[t.shape]} fill="url(#saffron-thread)" />
+          </svg>
+        </span>
+      ))}
+    </div>
+    </>
   );
 }
