@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   meta: {
     siteTitle: "Azafrán Pérsico · Restaurant persan et méditerranéen à Barcelone",
-    description: "Restaurant persan et méditerranéen dans l'Eixample de Barcelone. Kebabs au safran, ragoûts persans, tapas et paella, avec du vrai safran d'Iran.",
+    description: "Restaurant persan et méditerranéen dans l'Eixample de Barcelone. Kebabs au safran, tapas, salades et paella aux fruits de mer, avec du vrai safran d'Iran.",
     menu: "Carte",
     menuDescription: "La carte complète d'Azafrán Pérsico : recettes persanes au safran d'Iran, tapas, poissons, paella, viandes et desserts. Prix TTC.",
     story: "Notre histoire",
@@ -28,7 +28,7 @@ export const fr: Dictionary = {
   hero: {
     eyebrow: "Persan & méditerranéen · Eixample, Barcelone",
     lines: ["Âme persane", "& table", "méditerranéenne."],
-    sub: "Kebabs au safran et ragoûts persans à côté des tapas et de la paella. Du vrai safran d'Iran, cuisiné par une famille de Téhéran.",
+    sub: "Kebabs au safran à côté des tapas, des salades et de la paella. Du vrai safran d'Iran, cuisiné par une famille de Téhéran.",
     seeMenu: "Voir la carte",
   },
   welcome: {

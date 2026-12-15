@@ -34,7 +34,9 @@ export function LuxeHero({ rating }: { rating: string }) {
           <Image src="/img/place/exterior.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover object-[50%_62%] md:object-[50%_58%]" />
         </motion.div>
       </motion.div>
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.25)_30%,rgba(0,0,0,0.35)_60%,rgba(0,0,0,0.7)_100%)]" />
+      <div className="absolute inset-0 bg-black/35" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.2)_30%,rgba(0,0,0,0.3)_60%,rgba(0,0,0,0.7)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_52%,rgba(0,0,0,0.35),transparent_75%)]" />
 
       <motion.div style={reduce ? undefined : { opacity: fade }} className="container relative flex h-full flex-col items-center justify-center pt-24 text-center">
         <motion.p

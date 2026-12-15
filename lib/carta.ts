@@ -24,13 +24,12 @@ export type Dish = {
 };
 
 export const SECTIONS: { id: string; name: L }[] = [
-  { id: "kebabs", name: ["Kebabs especiales de Persia", "Persian special kebabs", "Kebabs especials de Pèrsia", "Kebabs persans", "کباب‌های ویژه ایرانی"] },
-  { id: "especiales", name: ["Platos especiales", "Special dishes", "Plats especials", "Plats signature", "غذاهای ویژه"] },
-  { id: "pollo", name: ["Pollo", "Chicken", "Pollastre", "Poulet", "مرغ"] },
   { id: "tapas", name: ["Tapas", "Tapas", "Tapes", "Tapas", "تاپاس"] },
   { id: "entrantes", name: ["Entrantes", "Starters", "Entrants", "Entrées", "پیش‌غذا"] },
   { id: "ensaladas", name: ["Ensaladas", "Salads", "Amanides", "Salades", "سالاد"] },
+  { id: "pollo", name: ["Pollo", "Chicken", "Pollastre", "Poulet", "مرغ"] },
   { id: "carnes", name: ["Carnes", "Meat", "Carns", "Viandes", "گوشت"] },
+  { id: "especiales", name: ["Platos especiales", "Special dishes", "Plats especials", "Plats signature", "غذاهای ویژه"] },
   { id: "pescados", name: ["Pescados", "Fish", "Peixos", "Poissons", "ماهی"] },
   { id: "mariscos", name: ["Mariscos", "Seafood", "Marisc", "Fruits de mer", "غذاهای دریایی"] },
   { id: "postres", name: ["Postres", "Desserts", "Postres", "Desserts", "دسر"] },
@@ -50,13 +49,13 @@ const FILL_CROQ: Option[] = [
 
 export const DISHES: Dish[] = [
   // Kebabs
-  { id: "kubideh", section: "kebabs", photo: "kubideh", persian: true, price: 23, badge: "top", note: "srv",
+  { id: "kubideh", section: "especiales", photo: "kubideh", persian: true, price: 23, badge: "top", note: "srv",
     name: ["Pincho de carne picada y arroz con azafrán (Kebab Kubideh)", "Kubideh kebab: minced beef skewer with saffron rice", "Pinxo de vedella picada amb arròs al safrà (Kebab Kubideh)", "Kebab koubideh : brochette de bœuf haché, riz au safran", "کباب کوبیده با چلو زعفرانی"],
     desc: ["250 g de ternera picada especiada, con arroz al azafrán y tomate asado.", "250 g of spiced minced beef with saffron rice and roasted tomato.", "250 g de vedella picada especiada, amb arròs al safrà i tomàquet rostit.", "250 g de bœuf haché épicé, riz au safran et tomate grillée.", "۲۵۰ گرم گوشت چرخ‌کرده‌ی گوساله با ادویه، چلو زعفرانی و گوجه‌ی کبابی."] },
-  { id: "k-solom", section: "kebabs", photo: "pincho-solomillo", persian: true, price: 21, note: "srv",
+  { id: "k-solom", section: "especiales", photo: "pincho-solomillo", persian: true, price: 21, note: "srv",
     name: ["Pincho de solomillo y arroz con azafrán", "Beef sirloin skewer with saffron rice (Chenjeh)", "Pinxo de filet amb arròs al safrà", "Brochette de filet de bœuf, riz au safran", "کباب چنجه‌ی فیله با چلو زعفرانی"],
     desc: ["250 g de solomillo de ternera marinado y a la brasa, con arroz al azafrán y tomate asado.", "250 g of marinated beef sirloin from the grill, with saffron rice and roasted tomato.", "250 g de filet de vedella marinat a la brasa, amb arròs al safrà i tomàquet rostit.", "250 g de filet de bœuf mariné, grillé, avec riz au safran et tomate grillée.", "۲۵۰ گرم فیله‌ی گوساله‌ی مزه‌دار شده روی آتش، با چلو زعفرانی و گوجه‌ی کبابی."] },
-  { id: "k-mix", section: "kebabs", photo: "carne-pollo", persian: true, price: 26, badge: "try", note: "srv",
+  { id: "k-mix", section: "especiales", photo: "carne-pollo", persian: true, price: 26, badge: "try", note: "srv",
     name: ["Pincho de carne y pollo y arroz con azafrán", "Beef and chicken skewers with saffron rice", "Pinxo de carn i pollastre amb arròs al safrà", "Brochettes bœuf et poulet, riz au safran", "کباب مخلوط گوشت و جوجه با چلو زعفرانی"],
     desc: ["200 g de pollo marinado al azafrán y 125 g de ternera picada, con arroz al azafrán y tomate asado.", "200 g of saffron-marinated chicken and 125 g of minced beef, with saffron rice and roasted tomato.", "200 g de pollastre marinat al safrà i 125 g de vedella picada, amb arròs al safrà i tomàquet rostit.", "200 g de poulet mariné au safran et 125 g de bœuf haché, riz au safran et tomate grillée.", "۲۰۰ گرم جوجه‌ی زعفرانی و ۱۲۵ گرم کوبیده، با چلو زعفرانی و گوجه‌ی کبابی."] },
   // Specials

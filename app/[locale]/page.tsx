@@ -1,3 +1,4 @@
+import { Accent } from "@/components/accent";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,7 +38,7 @@ export default async function Home({ params }: { params: { locale: string } }) {
           <Rise className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow mb-3">{x.home.journalEyebrow}</p>
-              <h2 id="journal-title" className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]">{x.home.journalTitle}</h2>
+              <h2 id="journal-title" className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]"><Accent text={x.home.journalTitle} /></h2>
             </div>
             <Link href={localHref(locale, "/journal")} className="ulink self-start text-[1.05rem] md:self-end">{x.home.journalCta}<ArrowUpRight className="h-4 w-4" /></Link>
           </Rise>
@@ -67,13 +68,14 @@ export default async function Home({ params }: { params: { locale: string } }) {
       {/* Visit */}
       <section className="py-24 md:py-32" aria-labelledby="visit-title">
         <div className="container grid gap-12 lg:grid-cols-12 lg:items-center">
-          <Rise className="lg:col-span-5">
+          <Rise className="relative border border-rose-tint/70 bg-white/80 p-7 backdrop-blur-[2px] sm:p-10 lg:col-span-5">
+            <span className="absolute start-0 top-0 h-px w-24 bg-accent" aria-hidden="true" />
             <p className="eyebrow mb-3">{x.home.visitEyebrow}</p>
-            <h2 id="visit-title" className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]">{x.home.visitTitle}</h2>
+            <h2 id="visit-title" className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]"><Accent text={x.home.visitTitle} /></h2>
             <address className="mt-8 not-italic text-[1.15rem] leading-relaxed">
               {site.address.street}
               <br />
-              <span className="text-ink-soft">{site.address.corner}, {site.address.city}</span>
+              <span className="text-ink-soft">{site.address.cornerBy[locale] ?? site.address.corner}, {site.address.city}</span>
             </address>
             <p className="mt-6 text-[1.15rem]">{x.home.announce}</p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">

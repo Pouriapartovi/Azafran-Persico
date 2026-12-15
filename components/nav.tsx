@@ -111,7 +111,7 @@ export function Nav() {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="space-y-6 text-ink-soft md:col-span-4 md:pt-4">
                 <div>
                   <p className="eyebrow mb-2">{t.footer.findUs}</p>
-                  <p className="text-ink">{site.address.street}<br />{site.address.corner}<br />{site.address.city}</p>
+                  <p className="text-ink">{site.address.street}<br />{site.address.cornerBy[locale] ?? site.address.corner}<br />{site.address.city}</p>
                 </div>
                 <div>
                   <p className="eyebrow mb-2">{t.footer.hours}</p>

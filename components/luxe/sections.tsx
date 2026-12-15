@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "../locale-provider";
+import { Accent } from "../accent";
 import { extra } from "@/lib/i18n/extra";
 import { localHref } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
@@ -24,7 +25,12 @@ export function Rise({ children, className, delay = 0 }: { children: React.React
 /* ---------- Our story, in one sentence that lights up as you read ---------- */
 function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.15, 1]);
-  return <motion.span style={{ opacity }}>{word} </motion.span>;
+  const m = word.match(/^([*~])(.+)\1(.*)$/);
+  return (
+    <motion.span style={{ opacity }}>
+      {m ? <><span className={m[1] === "*" ? "text-accent" : "text-rose"}>{m[2]}</span>{m[3]}</> : word}{" "}
+    </motion.span>
+  );
 }
 export function Manifesto() {
   const { locale } = useLocale();
@@ -34,16 +40,19 @@ export function Manifesto() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 50%"] });
   const words = x.manifesto.split(" ");
   return (
-    <section className="py-24 md:py-36">
-      <div className="container grid gap-10 md:grid-cols-12">
+    <section className="py-20 md:py-28">
+      <div className="container">
+       <Rise className="relative grid gap-10 border border-rose-tint/70 bg-white/80 p-7 backdrop-blur-[2px] sm:p-10 md:grid-cols-12 md:p-16">
+        <span className="absolute start-0 top-0 h-px w-24 bg-accent" aria-hidden="true" />
         <p className="eyebrow md:col-span-3 md:pt-4">{x.manifestoEyebrow}</p>
         <div className="md:col-span-9">
           <p ref={ref} className="font-display text-[clamp(1.8rem,1.1rem+2.4vw,3.4rem)] font-light leading-[1.15]">
-            {reduce ? x.manifesto : words.map((w, i) => <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />)}
+            {reduce ? <Accent text={x.manifesto} /> : words.map((w, i) => <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />)}
           </p>
           <p className="mt-10 max-w-2xl text-[1.1rem] leading-relaxed text-ink-soft">{x.manifestoText}</p>
           <Link href={localHref(locale, "/our-story")} className="ulink mt-8 text-[1.05rem]">{x.storyLink}<ArrowUpRight className="h-4 w-4" /></Link>
         </div>
+       </Rise>
       </div>
     </section>
   );
@@ -56,13 +65,13 @@ export function SaffronNote() {
   return (
     <section className="py-12 md:py-16">
       <Rise className="container">
-        <Link href={localHref(locale, "/journal/azafran")} className="group grid items-center gap-6 border-y border-line py-8 sm:grid-cols-[9rem_1fr_auto] md:gap-10">
+        <Link href={localHref(locale, "/journal/azafran")} className="group relative grid items-center gap-6 border border-rose-tint/70 bg-rose-soft/70 p-6 backdrop-blur-[2px] sm:grid-cols-[9rem_1fr_auto] sm:p-8 md:gap-10">
           <div className="relative aspect-square w-28 overflow-hidden rounded-full sm:w-36">
             <Image src="/img/dishes/pollo-azafran.jpg" alt="" fill sizes="144px" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-110" />
           </div>
           <div>
             <p className="eyebrow mb-2">{x.saffronEyebrow}</p>
-            <p className="font-display text-[1.6rem] font-light leading-snug">{x.saffronTitle}</p>
+            <p className="font-display text-[1.6rem] font-light leading-snug"><Accent text={x.saffronTitle} /></p>
             <p className="mt-2 max-w-2xl text-ink-soft">{x.saffronShort}</p>
           </div>
           <span className="ulink self-center text-[1.05rem]">{x.readMore}<ArrowUpRight className="h-4 w-4" /></span>
@@ -92,7 +101,7 @@ export function House() {
         <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="eyebrow mb-3">{x.houseEyebrow}</p>
-            <h2 className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]">{x.houseTitle}</h2>
+            <h2 className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]"><Accent text={x.houseTitle} /></h2>
           </div>
           <p className="text-[1.1rem] leading-relaxed text-ink-soft md:col-span-4 md:col-start-9">{x.houseText}</p>
         </div>

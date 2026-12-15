@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 export const ca: Dictionary = {
   meta: {
     siteTitle: "Azafrán Pérsico · Restaurant persa i mediterrani a Barcelona",
-    description: "Restaurant persa i mediterrani a l'Eixample de Barcelona. Kebabs amb safrà, guisats perses, tapes i paella, amb safrà autèntic de l'Iran.",
+    description: "Restaurant persa i mediterrani a l'Eixample de Barcelona. Kebabs amb safrà, tapes, amanides i paella de marisc, amb safrà autèntic de l'Iran.",
     menu: "Carta",
     menuDescription: "La carta completa d'Azafrán Pérsico: receptes perses amb safrà de l'Iran, tapes, peix, paella, carns i postres. Preus amb IVA.",
     story: "La nostra història",
@@ -28,7 +28,7 @@ export const ca: Dictionary = {
   hero: {
     eyebrow: "Persa i mediterrani · Eixample, Barcelona",
     lines: ["Ànima persa", "& taula", "mediterrània."],
-    sub: "Kebabs amb safrà i guisats perses al costat de tapes i paella. Safrà autèntic de l'Iran, cuinat per una família de Teheran.",
+    sub: "Kebabs amb safrà al costat de tapes, amanides i paella. Safrà autèntic de l'Iran, cuinat per una família de Teheran.",
     seeMenu: "Veure la carta",
   },
   welcome: {

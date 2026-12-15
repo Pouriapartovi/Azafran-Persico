@@ -105,7 +105,7 @@ export function Carta() {
     if (m) setTable(`${m[1].toLowerCase() === "terraza" ? c.terrace : c.table} ${m[2]}`);
     else if (h) {
       const el = document.getElementById(h);
-      if (el) setTimeout(() => { const l = lenis(); if (l) l.scrollTo(el, { offset: -150 }); else el.scrollIntoView(); el.classList.add("ring-1", "ring-ink"); setTimeout(() => el.classList.remove("ring-1", "ring-ink"), 2400); }, 400);
+      if (el) setTimeout(() => { const l = lenis(); if (l) l.scrollTo(el, { offset: -150 }); else el.scrollIntoView(); if (el.tagName !== "SECTION") { el.classList.add("ring-1", "ring-ink"); setTimeout(() => el.classList.remove("ring-1", "ring-ink"), 2400); } }, 400);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

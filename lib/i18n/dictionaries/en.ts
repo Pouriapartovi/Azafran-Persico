@@ -2,7 +2,7 @@
 export const en = {
   meta: {
     siteTitle: "Azafrán Pérsico · Persian & Mediterranean restaurant in Barcelona",
-    description: "Persian and Mediterranean restaurant in Barcelona's Eixample. Saffron kebabs, Persian stews, tapas and paella, cooked with real saffron from Iran.",
+    description: "Persian and Mediterranean restaurant in Barcelona's Eixample. Saffron kebabs, tapas, salads and seafood paella, cooked with real saffron from Iran.",
     menu: "Menu",
     menuDescription: "The full carta at Azafrán Pérsico: Persian recipes with saffron from Iran, tapas, fish, paella, meat and desserts. Prices include VAT.",
     story: "Our Story",
@@ -27,7 +27,7 @@ export const en = {
   hero: {
     eyebrow: "Persian & Mediterranean · Eixample, Barcelona",
     lines: ["Persian soul", "& Mediterranean", "table."],
-    sub: "Saffron kebabs and Persian stews beside tapas and paella. Real saffron from Iran, cooked by a family from Tehran.",
+    sub: "Saffron kebabs beside tapas, salads and paella. Real saffron from Iran, cooked by a family from Tehran.",
     seeMenu: "See the menu",
   },
   welcome: {

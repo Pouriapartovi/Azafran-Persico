@@ -40,6 +40,19 @@
   33% { border-radius: 46% 54% 44% 56% / 56% 52% 48% 44%; }
   66% { border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%; }
 }
+.saffron-fall {
+  animation-name: saffron-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes saffron-fall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(var(--tilt)); }
+  25% { transform: translate3d(var(--sway), 22vh, 0) rotate(calc(var(--tilt) + var(--spin) * 0.25)); }
+  50% { transform: translate3d(0, 56vh, 0) rotate(calc(var(--tilt) + var(--spin) * 0.5)); }
+  75% { transform: translate3d(calc(var(--sway) * -1), 90vh, 0) rotate(calc(var(--tilt) + var(--spin) * 0.75)); }
+  100% { transform: translate3d(0, calc(100vh + 400px), 0) rotate(calc(var(--tilt) + var(--spin))); }
+}
 @keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
 
 @media (prefers-reduced-motion: reduce) {

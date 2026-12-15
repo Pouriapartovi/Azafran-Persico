@@ -32,7 +32,7 @@ export function Footer() {
             <address className="mt-5 not-italic leading-relaxed text-ink">
               {site.address.street}
               <br />
-              {site.address.corner}
+              {site.address.cornerBy[locale] ?? site.address.corner}
               <br />
               {site.address.city}
             </address>
