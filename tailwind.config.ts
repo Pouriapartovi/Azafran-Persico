@@ -8,15 +8,18 @@ const config: Config = {
     container: { center: true, padding: { DEFAULT: "1.25rem", md: "2rem", xl: "3rem" }, screens: { "2xl": "1440px" } },
     extend: {
       colors: {
-        // Saffron noir: the black badge and saffron lotus of the logo, the burgundy of the dining room, cream menu paper.
-        noir: { DEFAULT: "#120E0C", soft: "#1C1613", line: "#3A2E27" },
-        cream: { DEFAULT: "#F3E9DA", soft: "#FAF5EC", deep: "#E8DAC4" },
-        saffron: { DEFAULT: "#D98B2E", deep: "#A8661C", light: "#EDBB72" },
+        // Clean and white: black ink, warm greys, and the real saffron thread colour only for the drifting threads.
+        noir: { DEFAULT: "#121212", soft: "#1E1E1E", line: "#2E2E2E" },
+        mist: { DEFAULT: "#F4F3F1", deep: "#EAE8E4" },
+        line: "#E6E3DE",
+        cream: { DEFAULT: "#F4F3F1", soft: "#FFFFFF", deep: "#EAE8E4" },
+        saffron: { DEFAULT: "#121212", deep: "#121212", light: "#FFFFFF" },
+        thread: { DEFAULT: "#C8371A", deep: "#7A1408", tip: "#E8761F" },
         pomegranate: { DEFAULT: "#6B2B2B", deep: "#4E1E22" },
         plum: { DEFAULT: "#7A3046", deep: "#5A2234" },
-        earth: { DEFAULT: "#3A2A21", deep: "#211915" },
-        ink: { DEFAULT: "#231C18", soft: "#6A5B52" },
-        gold: { DEFAULT: "#B8893F", line: "#C9A46A" },
+        earth: { DEFAULT: "#3A3A3A", deep: "#1E1E1E" },
+        ink: { DEFAULT: "#121212", soft: "#6B6966" },
+        gold: { DEFAULT: "#121212", line: "#E0DDD8" },
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

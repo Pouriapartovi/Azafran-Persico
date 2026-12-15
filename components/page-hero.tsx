@@ -15,22 +15,22 @@ export function PageHero({ title, eyebrow, image, alt, position = "50% 50%", chi
   const parts = title.split(/(&|\.)/);
 
   return (
-    <section ref={ref} className="relative h-[58svh] min-h-[420px] overflow-hidden bg-noir text-cream md:h-[72svh] md:min-h-[460px]">
+    <section ref={ref} className="relative h-[58svh] min-h-[420px] overflow-hidden bg-ink text-white md:h-[72svh] md:min-h-[460px]">
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y }}>
         <Image src={image} alt={alt} fill priority sizes="100vw" className="animate-kenburns object-cover" style={{ objectPosition: position }} />
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(18,14,12,0.6)_0%,rgba(18,14,12,0.15)_35%,rgba(18,14,12,0.88)_100%)]" />
       <div className="container relative flex h-full flex-col justify-end pb-12 md:pb-16">
-        <motion.p className="eyebrow mb-5 !text-saffron-light" initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}>
+        <motion.p className="eyebrow mb-5 !text-white/75" initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.15 }}>
           {eyebrow}
         </motion.p>
-        <h1 className="overflow-hidden pb-[0.06em] font-display text-display-lg font-medium">
+        <h1 className="overflow-hidden pb-[0.06em] font-display text-display-lg font-light">
           <motion.span className="block" initial={reduce ? false : { y: "105%" }} animate={{ y: "0%" }} transition={{ duration: 1.1, ease: EASE, delay: 0.25 }}>
-            {parts.map((p, i) => (p === "&" || p === "." ? <span key={i} className="soft-mark !text-saffron-light">{p}</span> : p))}
+            {parts.map((p, i) => (p === "&" || p === "." ? <span key={i} className="soft-mark">{p}</span> : p))}
           </motion.span>
         </h1>
         {children && (
-          <motion.div className="mt-6 max-w-xl text-lg text-cream/90" initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.55 }}>
+          <motion.div className="mt-6 max-w-xl text-lg text-white/85" initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.55 }}>
             {children}
           </motion.div>
         )}

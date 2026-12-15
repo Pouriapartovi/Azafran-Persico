@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Display({ as: Tag = "h2", text, className }: { as?: ElementType; text: string; className?: string }) {
   const parts = text.split(/(&|\.)/);
   return (
-    <Tag className={cn("font-display font-medium text-balance", className)}>
+    <Tag className={cn("font-display font-light text-balance", className)}>
       {parts.map((p, i) =>
         p === "&" || p === "." ? (
           <span key={i} className="soft-mark" aria-hidden={false}>
@@ -23,8 +23,8 @@ export function SectionIntro({ eyebrow, title, children, className, dark }: { ey
   return (
     <div className={cn("max-w-3xl", dark && "on-dark", className)}>
       {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
-      <Display text={title} className={cn("text-display-lg", dark ? "text-cream" : "text-ink")} />
-      {children && <div className={cn("mt-6 max-w-xl text-lg", dark ? "text-cream/85" : "text-ink-soft")}>{children}</div>}
+      <Display text={title} className={cn("text-display-lg", dark ? "text-white" : "text-ink")} />
+      {children && <div className={cn("mt-6 max-w-xl text-lg", dark ? "text-white/80" : "text-ink-soft")}>{children}</div>}
     </div>
   );
 }

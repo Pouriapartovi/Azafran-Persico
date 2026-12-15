@@ -6,33 +6,37 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@/lib/site";
 import { Logo } from "./logo";
-import { Button } from "./ui/button";
 import { LanguageSwitcher } from "./language-switcher";
 import { useLocale } from "./locale-provider";
 import { localHref } from "@/lib/i18n/config";
-import { cn } from "@/lib/utils";
 import { extra } from "@/lib/i18n/extra";
+import { cn } from "@/lib/utils";
 
-// Starts clear over the hero photo (with a soft dark band so links stay readable) and turns solid cream on scroll.
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Black info bar on top, then logo, an underlined "Book a table" link and the menu button.
+// Clear over the hero photo; turns white once you scroll.
 export function Nav() {
   const { locale, t } = useLocale();
+  const x = extra(locale);
   const pathname = usePathname();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const links = [
+    { href: "/", label: t.nav.home },
     { href: "/menu", label: t.nav.menu },
-    { href: "/journal", label: extra(locale).nav.journal },
+    { href: "/journal", label: x.nav.journal },
     { href: "/our-story", label: t.nav.story },
+    { href: "/reservations", label: t.nav.book },
     { href: "/contact", label: t.nav.contact },
   ];
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 48);
+    const onScroll = () => setSolid(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -41,54 +45,41 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const light = !solid || open;
-  const isCurrent = (href: string) => pathname === localHref(locale, href) || (href !== "/" && pathname.startsWith(localHref(locale, href) + "/"));
+  const dark = solid || open; // dark text on white
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow] duration-500 ease-soft",
-          solid && !open ? "bg-noir/95 text-cream shadow-[0_1px_0_rgba(201,164,106,0.18)] backdrop-blur-xl" : "text-cream"
-        )}
-      >
-        {/* Readability band: only while the bar floats over a photo */}
-        <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 top-0 h-[150%] bg-[linear-gradient(180deg,rgba(30,19,14,0.7)_0%,rgba(30,19,14,0.35)_55%,transparent_100%)] transition-opacity duration-500", solid || open ? "opacity-0" : "opacity-100")} />
-        <div className={cn("container relative flex items-center justify-between gap-4 transition-[height] duration-500 ease-soft", solid ? "h-[72px]" : "h-[88px]")}>
-          <Link href={localHref(locale, "/")} aria-label={`${site.name}, ${t.nav.home}`} className="shrink-0">
-            <Logo className={cn("w-auto text-cream transition-[height] duration-500 ease-soft", solid ? "h-10" : "h-14")} />
-          </Link>
-          <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-            {links.map((item) => (
-              <Link
-                key={item.href}
-                href={localHref(locale, item.href)}
-                aria-current={isCurrent(item.href) ? "page" : undefined}
-                className="group relative py-1 text-[0.78rem] font-medium uppercase tracking-[0.24em] text-cream/90 transition-colors hover:text-saffron-light [text-shadow:0_1px_12px_rgba(0,0,0,0.25)]"
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className={cn("overflow-hidden bg-ink text-white transition-[height] duration-500 ease-soft", solid ? "h-0" : "h-10")}>
+          <p className="container flex h-10 items-center justify-center gap-4 text-[0.82rem] tracking-[-0.005em]">
+            <span className="truncate">{x.home.announce}</span>
+            <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="hidden shrink-0 underline underline-offset-4 sm:inline">{x.home.announceCta}</a>
+          </p>
+        </div>
+        <div className={cn("transition-[background-color,color,box-shadow] duration-500", dark ? "bg-white/95 text-ink shadow-[0_1px_0_#E6E3DE] backdrop-blur-xl" : "text-white")}>
+          <div className={cn("container flex items-center justify-between gap-6 transition-[height] duration-500 ease-soft", solid ? "h-16" : "h-[84px]")}>
+            <Link href={localHref(locale, "/")} aria-label={`${site.name}, ${t.nav.home}`} className="shrink-0">
+              <Logo className={cn("w-auto transition-[height] duration-500 ease-soft", solid ? "h-10" : "h-14")} />
+            </Link>
+            <div className="flex items-center gap-5 sm:gap-8">
+              <Link href={localHref(locale, "/menu")} className="ulink hidden text-[1.05rem] md:inline-flex">{t.nav.menu}</Link>
+              <Link href={localHref(locale, "/reservations")} className="ulink hidden text-[1.05rem] sm:inline-flex">{t.nav.book}</Link>
+              <LanguageSwitcher onDark={!dark} />
+              <button
+                type="button"
+                className="flex h-11 w-11 items-center justify-center"
+                aria-expanded={open}
+                aria-controls="site-menu"
+                aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+                onClick={() => setOpen((v) => !v)}
               >
-                {item.label}
-                <span className={cn("absolute inset-x-0 -bottom-0.5 h-px origin-[inline-end] scale-x-0 bg-current transition-transform duration-500 ease-soft group-hover:origin-[inline-start] group-hover:scale-x-100", isCurrent(item.href) && "scale-x-100")} />
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageSwitcher onDark={light} />
-            <Button asChild size="sm" variant="saffron" className="hidden sm:inline-flex">
-              <Link href={localHref(locale, "/reservations")}>{t.nav.book}</Link>
-            </Button>
-            <button
-              type="button"
-              className="flex h-11 w-11 items-center justify-center lg:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span className="relative block h-3 w-6">
-                <span className={cn("absolute start-0 top-0 h-[1.5px] w-full bg-current transition-transform duration-500 ease-soft", open && "translate-y-[5px] rotate-45")} />
-                <span className={cn("absolute bottom-0 start-0 h-[1.5px] w-full bg-current transition-transform duration-500 ease-soft", open && "-translate-y-[5px] -rotate-45")} />
-              </span>
-            </button>
+                <span className="relative block h-3.5 w-7">
+                  <span className={cn("absolute start-0 top-0 h-[1.5px] w-full bg-current transition-transform duration-500 ease-soft", open && "translate-y-[6px] rotate-45")} />
+                  <span className={cn("absolute start-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 bg-current transition-opacity duration-300", open && "opacity-0")} />
+                  <span className={cn("absolute bottom-0 start-0 h-[1.5px] w-full bg-current transition-transform duration-500 ease-soft", open && "-translate-y-[6px] -rotate-45")} />
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -96,27 +87,42 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            id="mobile-menu"
-            className="grain fixed inset-0 z-40 flex flex-col justify-between bg-noir px-5 pb-10 pt-32 text-cream lg:hidden"
+            id="site-menu"
+            data-lenis-prevent
+            className="fixed inset-0 z-40 overflow-y-auto bg-white text-ink"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.7, ease: [0.65, 0, 0.35, 1] }}
           >
-            <nav aria-label="Mobile">
-              <ul className="space-y-2">
-                {[{ href: "/", label: t.nav.home }, ...links, { href: "/reservations", label: t.nav.book }].map((item, i) => (
-                  <motion.li key={item.href} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
-                    <Link href={localHref(locale, item.href)} className={cn("font-display text-5xl", item.href === "/reservations" && "text-saffron")}>
-                      {item.label}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </nav>
-            <div className="space-y-1 text-cream/80">
-              <p>{site.address.street}, Barcelona</p>
-              <p dir="ltr" className="text-start">{site.phone.display}</p>
+            <div className="container grid min-h-full gap-12 pb-12 pt-32 md:grid-cols-12 md:pt-40">
+              <nav aria-label="Main" className="md:col-span-8">
+                <ul>
+                  {links.map((item, i) => (
+                    <motion.li key={item.href} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.05, duration: 0.7, ease: EASE }} className="border-b border-line">
+                      <Link href={localHref(locale, item.href)} className="group flex items-center justify-between py-4 font-display text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] font-light leading-none">
+                        {item.label}
+                        <span className="text-2xl opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100 rtl:rotate-180">→</span>
+                      </Link>
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="space-y-6 text-ink-soft md:col-span-4 md:pt-4">
+                <div>
+                  <p className="eyebrow mb-2">{t.footer.findUs}</p>
+                  <p className="text-ink">{site.address.street}<br />{site.address.corner}<br />{site.address.city}</p>
+                </div>
+                <div>
+                  <p className="eyebrow mb-2">{t.footer.hours}</p>
+                  <p className="text-ink">{x.home.announce}</p>
+                </div>
+                <div>
+                  <p className="eyebrow mb-2">{t.footer.talk}</p>
+                  <a href={`tel:${site.phone.tel}`} dir="ltr" className="block text-2xl text-ink">{site.phone.display}</a>
+                  <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="ulink mt-2 text-ink">{site.instagram.handle}</a>
+                </div>
+              </motion.div>
             </div>
           </motion.div>
         )}

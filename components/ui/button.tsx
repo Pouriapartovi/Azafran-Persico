@@ -4,23 +4,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 // shadcn/ui button, restyled with the Azafrán palette: square corners, a fill that rises on hover.
+// Flat, square buttons: one solid action at a time.
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-sans text-sm font-semibold uppercase tracking-[0.14em] transition-colors duration-500 ease-soft isolate disabled:pointer-events-none disabled:opacity-50 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:transition-transform before:duration-500 before:ease-soft hover:before:translate-y-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-sans text-[0.95rem] font-normal tracking-[-0.01em] transition-[background-color,color,opacity] duration-300 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        saffron: "bg-saffron text-ink before:bg-ink hover:text-cream",
-        dark: "bg-ink text-cream before:bg-saffron hover:text-ink",
-        light: "border border-cream/80 text-cream before:bg-cream hover:text-ink",
-        outline: "border border-ink text-ink before:bg-ink hover:text-cream",
+        saffron: "bg-ink text-white hover:bg-ink/85",
+        dark: "bg-ink text-white hover:bg-ink/85",
+        light: "bg-white text-ink hover:bg-white/85",
+        outline: "border border-ink text-ink hover:bg-ink hover:text-white",
       },
       size: {
-        default: "h-14 px-8",
-        sm: "h-11 px-5 text-xs",
-        lg: "h-16 px-10",
+        default: "h-14 px-9",
+        sm: "h-11 px-5 text-sm",
+        lg: "h-[4.25rem] px-12 text-[1.15rem]",
       },
     },
-    defaultVariants: { variant: "saffron", size: "default" },
+    defaultVariants: { variant: "dark", size: "default" },
   }
 );
 

@@ -5,54 +5,50 @@
 @layer base {
   :root { color-scheme: light; }
   html { -webkit-text-size-adjust: 100%; }
-  /* Lenis handles smooth scrolling; native smooth scroll would fight it. */
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
-  body { @apply bg-cream-soft font-sans text-ink antialiased; font-size: 17px; line-height: 1.65; overflow-x: clip; }
-  ::selection { @apply bg-saffron text-noir; }
-  :focus-visible { @apply outline-none ring-2 ring-saffron ring-offset-2 ring-offset-noir; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 17px; line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3, .font-display { letter-spacing: -0.025em; }
+  ::selection { @apply bg-ink text-white; }
+  :focus-visible { @apply outline-none ring-2 ring-ink ring-offset-2 ring-offset-white; }
 }
 
 @layer components {
-  .soft-mark { @apply font-display italic text-saffron; font-weight: 400; }
-  .eyebrow { @apply font-sans text-[0.75rem] font-medium uppercase tracking-[0.32em] text-saffron-deep; }
-  .on-dark .eyebrow { @apply text-saffron-light; }
-  /* Saffron foil: a slow light passing over gold type. */
-  .foil {
-    background: linear-gradient(100deg, #A8661C 0%, #EDBB72 22%, #F7DDA8 30%, #D98B2E 42%, #A8661C 60%, #EDBB72 80%, #A8661C 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    @apply animate-shimmer;
-  }
-  .hairline { @apply h-px w-full bg-gradient-to-r from-transparent via-gold-line/70 to-transparent; }
-  /* A fine film grain over dark sections, so flat colour feels like paper and velvet. */
-  .grain { position: relative; isolation: isolate; }
-  .grain::after {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .paper { @apply bg-cream-soft text-ink; }
-  .prose-journal p { @apply mb-6 text-[1.125rem] leading-[1.85] text-ink/90; }
-  .prose-journal h2 { @apply mb-5 mt-14 font-display text-[1.9rem] leading-tight text-ink; }
-  .prose-journal blockquote { @apply my-12 border-s-2 border-saffron ps-6 font-display text-[1.6rem] italic leading-snug text-ink; }
+  .soft-mark { @apply font-display; }
+  .eyebrow { @apply font-sans text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink-soft; }
+  .on-dark .eyebrow { @apply text-white/70; }
+  .hairline { @apply h-px w-full bg-line; }
+  .paper { @apply text-ink; }
+  /* Underlined text link, the way the header books a table. */
+  .ulink { @apply relative inline-flex items-center gap-2 pb-1 font-medium; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .5s cubic-bezier(.22,1,.36,1); }
+  .ulink:hover { background-size: 0% 1px; background-position: 100% 100%; }
+  /* Organic plate shape for the menu circles. */
+  .blob { border-radius: 58% 42% 52% 48% / 52% 46% 54% 48%; animation: blob 12s ease-in-out infinite; }
+  .prose-journal p { @apply mb-6 text-[1.125rem] leading-[1.8] text-ink/85; }
+  .prose-journal h2 { @apply mb-5 mt-14 font-display text-[2rem] font-light leading-tight text-ink; }
+  .prose-journal blockquote { @apply my-12 border-s border-ink ps-6 font-display text-[1.7rem] font-light leading-snug text-ink; }
   .prose-journal blockquote p { font-size: inherit; line-height: inherit; color: inherit; margin: 0; }
-  .prose-journal ul { @apply mb-6 space-y-2 ps-5 text-[1.0625rem] text-ink/90; list-style: none; }
+  .prose-journal ul { @apply mb-6 space-y-2 ps-5 text-[1.0625rem] text-ink/85; list-style: none; }
   .prose-journal li { position: relative; }
-  .prose-journal li::before { content: "◆"; @apply absolute -start-5 top-[0.2em] text-[0.6rem] text-saffron; }
+  .prose-journal li::before { content: "◆"; @apply absolute -start-5 top-[0.25em] text-[0.55rem] text-ink; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
+
+@keyframes blob {
+  0%, 100% { border-radius: 58% 42% 52% 48% / 52% 46% 54% 48%; }
+  33% { border-radius: 46% 54% 44% 56% / 56% 52% 48% 44%; }
+  66% { border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%; }
+}
+@keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
 
-/* Persian: Vazirmatn for every role, no italics (they don't suit Persian script). */
 html:lang(fa) {
   --font-display: var(--font-farsi), Tahoma, sans-serif;
   --font-sans: var(--font-farsi), Tahoma, sans-serif;
 }
-html:lang(fa) .soft-mark, html:lang(fa) .italic { font-style: normal; }
-html:lang(fa) .eyebrow, html:lang(fa) [class*="tracking-"] { letter-spacing: 0 !important; }
-
-@keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+html:lang(fa) .italic { font-style: normal; }
+html:lang(fa) .eyebrow, html:lang(fa) [class*="tracking-"], html:lang(fa) h1, html:lang(fa) h2, html:lang(fa) h3 { letter-spacing: 0 !important; }

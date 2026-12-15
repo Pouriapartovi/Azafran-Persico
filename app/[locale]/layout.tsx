@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SaffronDrift } from "@/components/luxe/saffron-drift";
 import { LocaleProvider } from "@/components/locale-provider";
 import { alternates, dirOf, getDictionary, isLocale, locales, ogLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-const display = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+const display = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const farsi = localFont({ src: "../fonts/vazirmatn-arabic.woff2", weight: "100 900", variable: "--font-farsi", display: "swap" });
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   };
 }
 
-export const viewport: Viewport = { themeColor: "#120E0C" };
+export const viewport: Viewport = { themeColor: "#121212" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -56,12 +57,13 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
     <html lang={locale} dir={dirOf(locale)} className={`${display.variable} ${sans.variable} ${farsi.variable}`}>
       <body>
         <LocaleProvider locale={locale} t={t}>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:bg-saffron focus:px-4 focus:py-3 focus:text-noir">
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-3 focus:text-noir">
             {t.nav.skip}
           </a>
           <SmoothScroll />
+          <SaffronDrift />
           <Nav />
-          <main id="main">{children}</main>
+          <main id="main" className="relative z-[1]">{children}</main>
           <Footer />
         </LocaleProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

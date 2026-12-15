@@ -4,100 +4,76 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Star } from "lucide-react";
 import { useLocale } from "../locale-provider";
 import { extra } from "@/lib/i18n/extra";
-import { localHref } from "@/lib/i18n/config";
-import { site } from "@/lib/site";
-import { Button } from "../ui/button";
+import { fill, localHref } from "@/lib/i18n/config";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// Opening scene: the real logo on black velvet, framed by three photos that drift apart as you scroll.
-export function LuxeHero() {
+// Full-bleed photo of the restaurant, rating line, big headline, one action.
+export function LuxeHero({ rating }: { rating: string }) {
   const { locale } = useLocale();
   const x = extra(locale).home;
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const left = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
-  const right = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const low = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const words = x.tagline.split(" ");
-
-  const photo = (delay: number) => ({
-    initial: reduce ? false : { clipPath: "inset(100% 0 0 0)" },
-    animate: { clipPath: "inset(0% 0 0 0)" },
-    transition: { duration: 1.6, ease: EASE, delay },
-  });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const words = x.heroTitle.split(" ");
 
   return (
-    <section ref={ref} className="grain relative min-h-[100svh] overflow-hidden bg-noir text-cream" aria-label={site.name}>
-      {/* Mobile: one photo, dimmed, behind the logo */}
-      <div className="absolute inset-0 md:hidden">
-        <Image src="/img/place/terrace-2.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-45" style={{ objectPosition: "50% 40%" }} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(18,14,12,0.35)_0%,rgba(18,14,12,0.92)_75%)]" />
-      </div>
-
-      {/* Desktop: editorial collage */}
-      <motion.div style={reduce ? undefined : { y: left }} className="absolute start-[3vw] top-[14vh] hidden h-[62vh] w-[22vw] md:block">
-        <motion.div {...photo(0.2)} className="relative h-full w-full overflow-hidden">
-          <Image src="/img/place/terrace-2.jpg" alt="" fill priority sizes="22vw" className="object-cover" />
-        </motion.div>
-      </motion.div>
-      <motion.div style={reduce ? undefined : { y: right }} className="absolute end-[3vw] top-[22vh] hidden h-[48vh] w-[24vw] md:block">
-        <motion.div {...photo(0.45)} className="relative h-full w-full overflow-hidden">
-          <Image src="/img/place/paella-close.jpg" alt="" fill priority sizes="24vw" className="object-cover" />
-        </motion.div>
-      </motion.div>
-      <motion.div style={reduce ? undefined : { y: low }} className="absolute bottom-[-6vh] end-[30vw] hidden h-[26vh] w-[15vw] md:block">
-        <motion.div {...photo(0.7)} className="relative h-full w-full overflow-hidden">
-          <Image src="/img/dishes/kubideh.jpg" alt="" fill sizes="15vw" className="object-cover" />
-        </motion.div>
-      </motion.div>
-
-      <motion.div style={reduce ? undefined : { opacity: fade }} className="relative z-[2] flex min-h-[100svh] flex-col items-center justify-center px-5 pb-20 pt-28 text-center">
+    <section ref={ref} className="relative h-[100svh] min-h-[620px] overflow-hidden bg-ink text-white">
+      <motion.div className="absolute inset-0" style={reduce ? undefined : { y }}>
         <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.94, filter: "blur(10px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          transition={{ duration: 1.8, ease: EASE, delay: 0.1 }}
-          className="w-[min(560px,86vw)]"
+          className="absolute inset-0"
+          initial={reduce ? false : { scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.6, ease: EASE }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- vector logo */}
-          <img src="/img/logo-badge.png" alt={site.name} width={1400} height={571} className="h-auto w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
+          <Image src="/img/place/exterior.jpg" alt="" fill priority quality={90} sizes="100vw" className="object-cover object-[50%_62%] md:object-[50%_58%]" />
         </motion.div>
+      </motion.div>
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.25)_30%,rgba(0,0,0,0.35)_60%,rgba(0,0,0,0.7)_100%)]" />
 
-        <h1 className="mt-10 max-w-3xl font-display text-[clamp(1.5rem,0.9rem+2.4vw,2.9rem)] md:max-w-[44vw] italic leading-[1.15] text-cream">
+      <motion.div style={reduce ? undefined : { opacity: fade }} className="container relative flex h-full flex-col items-center justify-center pt-24 text-center">
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
+          className="mb-6 flex items-center gap-2 text-[1.05rem] text-white/90"
+        >
+          <Star className="h-5 w-5 fill-[#F2C14E] text-[#F2C14E]" aria-hidden="true" />
+          {fill(x.rating, { r: rating })}
+        </motion.p>
+        <h1 className="max-w-[16ch] font-display text-[clamp(2.6rem,1rem+6vw,6.4rem)] font-light leading-[1.02] tracking-[-0.035em]">
           {words.map((w, i) => (
-            <motion.span
-              key={i}
-              className="inline-block"
-              initial={reduce ? false : { opacity: 0, y: "0.6em" }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: EASE, delay: 0.9 + i * 0.07 }}
-            >
-              {w}&nbsp;
-            </motion.span>
+            <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <motion.span
+                className="inline-block"
+                initial={reduce ? false : { y: "105%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1.1, ease: EASE, delay: 0.6 + i * 0.06 }}
+              >
+                {w}&nbsp;
+              </motion.span>
+            </span>
           ))}
         </h1>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 1.6 }}
-          className="mt-12 flex flex-col items-center gap-3 sm:flex-row"
+          transition={{ duration: 0.9, ease: EASE, delay: 1.3 }}
+          className="mt-7 max-w-2xl text-[1.15rem] leading-relaxed text-white/90 md:text-[1.3rem]"
         >
-          <Button asChild size="lg" variant="saffron"><Link href={localHref(locale, "/menu")}>{x.seeMenu}</Link></Button>
-          <Button asChild size="lg" variant="light"><Link href={localHref(locale, "/reservations")}>{x.book}</Link></Button>
+          {x.heroSub}
+        </motion.p>
+        <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 1.5 }} className="mt-12">
+          <Link href={`${localHref(locale, "/")}#carta`} className="inline-flex h-[4.25rem] items-center bg-white px-14 text-[1.2rem] text-ink transition-colors duration-300 hover:bg-white/85">
+            {x.heroCta}
+          </Link>
         </motion.div>
       </motion.div>
-
-      <div className="absolute inset-x-0 bottom-8 z-[2] flex flex-col items-center gap-3 text-[0.68rem] uppercase tracking-[0.4em] text-cream/50" aria-hidden="true">
-        {x.scroll}
-        <span className="relative h-12 w-px overflow-hidden bg-cream/15">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.4s_ease-in-out_infinite] bg-saffron" />
-        </span>
-      </div>
     </section>
   );
 }

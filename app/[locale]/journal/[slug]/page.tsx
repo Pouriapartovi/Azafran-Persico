@@ -72,21 +72,21 @@ export default function StoryPage({ params }: { params: { locale: string; slug: 
   return (
     <article>
       <ReadingProgress />
-      <header className="on-dark grain relative min-h-[88svh] overflow-hidden bg-noir text-cream">
-        <Image src={s.cover} alt={s.coverAlt[locale]} fill priority sizes="100vw" className="animate-kenburns object-cover opacity-60" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,14,12,0.55)_0%,rgba(18,14,12,0.2)_40%,rgba(18,14,12,0.95)_100%)]" />
-        <div className="container relative z-[2] flex min-h-[88svh] max-w-4xl flex-col justify-end pb-16 pt-40">
-          <Link href={localHref(locale, "/journal")} className="mb-10 text-[0.72rem] uppercase tracking-[0.28em] text-cream/60 hover:text-saffron-light">← {j.back}</Link>
-          <p className="eyebrow mb-5">{s.tag[locale]}</p>
-          <h1 className="font-display text-[clamp(2.4rem,1.2rem+4.4vw,5.4rem)] leading-[1.02]">{t.title}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/75">{t.excerpt}</p>
-          <p className="mt-8 text-sm text-cream/50">
+      <header className="relative min-h-[88svh] overflow-hidden bg-ink text-white">
+        <Image src={s.cover} alt={s.coverAlt[locale]} fill priority sizes="100vw" className="animate-kenburns object-cover opacity-75" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.5)_0%,rgba(0,0,0,0.15)_40%,rgba(0,0,0,0.85)_100%)]" />
+        <div className="container relative flex min-h-[88svh] max-w-4xl flex-col justify-end pb-16 pt-40">
+          <Link href={localHref(locale, "/journal")} className="mb-10 text-[0.72rem] uppercase tracking-[0.28em] text-white/70 hover:text-white">← {j.back}</Link>
+          <p className="eyebrow mb-5 !text-white/70">{s.tag[locale]}</p>
+          <h1 className="font-display font-light text-[clamp(2.4rem,1.2rem+4.4vw,5.4rem)] leading-[1.02]">{t.title}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{t.excerpt}</p>
+          <p className="mt-8 text-sm text-white/60">
             {j.updated} <time dateTime={s.date}>{dateFmt.format(new Date(s.date))}</time> · {fill(j.minutes, { n: s.minutes })}
           </p>
         </div>
       </header>
 
-      <div className="paper py-20 md:py-28">
+      <div className="py-20 md:py-28">
         <div className="prose-journal container max-w-[42rem]">
           {blocks.map((b, i) =>
             Array.isArray(b) ? <ul key={i}>{b.map((li) => <li key={li}>{li}</li>)}</ul> : <Block key={i} b={b} />
@@ -96,17 +96,17 @@ export default function StoryPage({ params }: { params: { locale: string; slug: 
         {dishes.length > 0 && (
           <div className="container mt-24 max-w-5xl">
             <div className="mb-8 flex items-end gap-5">
-              <h2 className="font-display text-3xl text-ink">{j.dishes}</h2>
-              <span className="mb-2 h-px flex-1 bg-gold-line/50" />
+              <h2 className="font-display text-3xl font-light text-ink">{j.dishes}</h2>
+              <span className="mb-2 h-px flex-1 bg-line" />
             </div>
             <ul className="grid grid-cols-2 gap-5 md:grid-cols-4">
               {dishes.map((d) => (
                 <li key={d.id}>
                   <Link href={`${localHref(locale, "/menu")}#${d.id}`} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-cream-deep">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-mist">
                       {d.photo && <Image src={dishPhoto(d.photo)!} alt="" fill sizes="(min-width:768px) 240px, 50vw" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105" />}
                     </div>
-                    <p className="mt-3 font-display leading-snug text-ink">{d.persian && <span className="me-1 text-xs text-saffron">◆</span>}{tr(d.name, locale).split(" (")[0]}</p>
+                    <p className="mt-3 font-display leading-snug text-ink">{d.persian && <span className="me-1 text-xs text-ink">◆</span>}{tr(d.name, locale).split(" (")[0]}</p>
                     <p className="text-sm text-ink-soft">{price(d.price, locale)}</p>
                   </Link>
                 </li>
@@ -119,11 +119,11 @@ export default function StoryPage({ params }: { params: { locale: string; slug: 
         )}
       </div>
 
-      <Link href={localHref(locale, `/journal/${next.slug}`)} className="on-dark grain group relative block overflow-hidden bg-noir text-cream">
+      <Link href={localHref(locale, `/journal/${next.slug}`)} className="group relative block overflow-hidden bg-ink text-white">
         <Image src={next.cover} alt="" fill sizes="100vw" className="object-cover opacity-30 transition-transform duration-[1.6s] ease-soft group-hover:scale-105" />
-        <Rise className="container relative z-[2] py-28 text-center md:py-36">
-          <p className="eyebrow mb-5">{j.next}</p>
-          <p className="mx-auto max-w-3xl font-display text-[clamp(2rem,1.2rem+3vw,4rem)] leading-[1.05] transition-colors group-hover:text-saffron-light">{next.text[locale].title}</p>
+        <Rise className="container relative py-28 text-center md:py-36">
+          <p className="eyebrow mb-5 !text-white/70">{j.next}</p>
+          <p className="mx-auto max-w-3xl font-display font-light text-[clamp(2rem,1.2rem+3vw,4rem)] leading-[1.05] transition-colors group-hover:text-ink-light">{next.text[locale].title}</p>
         </Rise>
       </Link>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
