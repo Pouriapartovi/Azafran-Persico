@@ -12,13 +12,13 @@ import { DISHES, SECTIONS, tr } from "@/lib/carta";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// One cut-out plate for each category, laid on warm paper inside a rounded square.
+// One cut-out plate for each category, set on a dark wood table inside a rounded square.
 const COVER: Record<string, string | undefined> = {
-  tapas: "bravas", entrantes: "berenjena", ensaladas: "ens-verde-casa", pollo: "pollo-azafran", carnes: "solomillo-pimienta",
+  tapas: "bravas", entrantes: "berenjena", ensaladas: "ens-verde-casa", pollo: "pollo-azafran", carnes: "solomillo-fries",
   especiales: "soltani", pescados: "tartar-salmon", mariscos: "paella", postres: undefined,
 };
 // Long plates can use more of the square than round ones.
-const WIDE = new Set(["berenjena", "solomillo-pimienta", "tartar-salmon"]);
+const WIDE = new Set(["berenjena", "solomillo-fries", "tartar-salmon"]);
 
 export function MenuExplorer() {
   const { locale } = useLocale();
@@ -55,8 +55,8 @@ export function MenuExplorer() {
               >
                 <Link href={`${menu}#${s.id}`} className="group block text-center">
                   <span
-                    className="relative block aspect-square overflow-hidden rounded-[18px] bg-paper-deep bg-cover bg-center ring-1 ring-[#E9DCC6] transition-[box-shadow] duration-500 group-hover:ring-2 group-hover:ring-paper-edge group-focus-visible:ring-2 group-focus-visible:ring-paper-edge md:rounded-[22px]"
-                    style={{ backgroundImage: "url(/img/paper-card.jpg)" }}
+                    className="relative block aspect-square overflow-hidden rounded-[18px] bg-[#2a2a2c] bg-cover bg-center ring-1 ring-black/10 shadow-[0_18px_40px_-22px_rgba(0,0,0,0.6)] transition-[box-shadow] duration-500 group-hover:ring-2 group-hover:ring-paper-edge group-focus-visible:ring-2 group-focus-visible:ring-paper-edge md:rounded-[22px]"
+                    style={{ backgroundImage: "url(/img/wood-dark.jpg)" }}
                   >
                     {cover ? (
                       <span className={`absolute ${cover && WIDE.has(cover) ? "inset-[5%]" : "inset-[9%]"}`}>
@@ -65,11 +65,11 @@ export function MenuExplorer() {
                           alt=""
                           fill
                           sizes="(min-width:768px) 30vw, 46vw"
-                          className="object-contain drop-shadow-[0_18px_18px_rgba(90,50,20,0.22)] transition-transform duration-[1.2s] ease-soft group-hover:-rotate-3 group-hover:scale-[1.06]"
+                          className="object-contain [filter:drop-shadow(0_3px_3px_rgba(0,0,0,0.65))_drop-shadow(0_16px_18px_rgba(0,0,0,0.55))_drop-shadow(0_30px_40px_rgba(0,0,0,0.35))] transition-transform duration-[1.2s] ease-soft group-hover:-rotate-3 group-hover:scale-[1.06]"
                         />
                       </span>
                     ) : (
-                      <span className="flex h-full items-center justify-center font-display text-5xl text-accent/70">◆</span>
+                      <span className="flex h-full items-center justify-center font-display text-5xl text-white/70">◆</span>
                     )}
                   </span>
                   <span className="mt-5 block text-[0.85rem] font-medium uppercase tracking-[0.14em] text-ink transition-colors group-hover:text-accent md:text-[1.05rem]">{tr(s.name, locale)}</span>
