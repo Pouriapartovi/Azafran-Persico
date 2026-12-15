@@ -40,7 +40,7 @@ export function Manifesto() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 50%"] });
   const words = x.manifesto.split(" ");
   return (
-    <section className="py-20 md:py-28">
+    <section className="py-10 md:py-14">
       <div className="container">
        <Rise className="relative grid gap-10 border border-rose-tint/70 bg-[#FFFDF9]/75 p-7 backdrop-blur-[2px] sm:p-10 md:grid-cols-12 md:p-16">
         <span className="absolute start-0 top-0 h-px w-24 bg-accent" aria-hidden="true" />
@@ -63,10 +63,10 @@ export function SaffronNote() {
   const { locale } = useLocale();
   const x = extra(locale).home;
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-8 md:py-10">
       <Rise className="container">
         <Link href={localHref(locale, "/journal/azafran")} className="group relative grid items-center gap-6 border border-rose-tint/70 bg-rose-soft/70 p-6 backdrop-blur-[2px] sm:grid-cols-[9rem_1fr_auto] sm:p-8 md:gap-10">
-          <div className="relative aspect-square w-28 overflow-hidden rounded-full sm:w-36">
+          <div className="relative aspect-square w-28 overflow-hidden rounded-[14px] sm:w-36">
             <Image src="/img/dishes/pollo-azafran.jpg" alt="" fill sizes="144px" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-110" />
           </div>
           <div>
@@ -96,9 +96,9 @@ export function House() {
     { kind: "img" as const, src: "/img/place/interior-3.jpg", pos: "50% 55%", label: x.houseLabels[2], y: a },
   ];
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-12 md:py-16">
       <div className="container">
-        <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
+        <div className="mb-10 grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <p className="eyebrow mb-3">{x.houseEyebrow}</p>
             <h2 className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03]"><Accent text={x.houseTitle} /></h2>

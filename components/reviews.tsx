@@ -22,7 +22,7 @@ export function Reviews({ data, t }: { data: GoogleReviews | null; t: Dictionary
   const reviewsUrl = data?.mapsUrl || site.mapsLink;
 
   return (
-    <section className="py-24 md:py-32" aria-labelledby="reviews-title">
+    <section className="py-12 md:py-16" aria-labelledby="reviews-title">
       <div className="container">
         <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>

@@ -26,7 +26,7 @@ export function MenuExplorer() {
   const menu = localHref(locale, "/menu");
 
   return (
-    <section id="carta" className="scroll-mt-16 py-24 md:py-32" aria-labelledby="carta-title">
+    <section id="carta" className="scroll-mt-16 pb-12 pt-16 md:pb-16 md:pt-24" aria-labelledby="carta-title">
       <div className="container">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -40,7 +40,7 @@ export function MenuExplorer() {
         </div>
 
         {/* Each tile opens the full menu at that section. */}
-        <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:mt-16 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
           {SECTIONS.map((s, i) => {
             const cover = COVER[s.id];
             const count = DISHES.filter((d) => d.section === s.id).length;

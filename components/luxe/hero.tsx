@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Star } from "lucide-react";
 import { useLocale } from "../locale-provider";
 import { extra } from "@/lib/i18n/extra";
-import { fill, localHref } from "@/lib/i18n/config";
+import { fill } from "@/lib/i18n/config";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -70,11 +69,6 @@ export function LuxeHero({ rating }: { rating: string }) {
         >
           {x.heroSub}
         </motion.p>
-        <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 1.5 }} className="mt-12">
-          <Link href={`${localHref(locale, "/")}#carta`} className="inline-flex h-[4.25rem] items-center bg-white px-14 text-[1.2rem] text-ink transition-colors duration-300 hover:bg-white/85">
-            {x.heroCta}
-          </Link>
-        </motion.div>
       </motion.div>
     </section>
   );
