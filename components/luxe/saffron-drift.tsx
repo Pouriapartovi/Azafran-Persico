@@ -1,12 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
-// Saffron threads falling slowly behind the page, like a light rain.
-// They fall on their own (CSS), sway a little, and the whole layer drifts with the scroll.
-// They sit under the content, so they only show on white areas.
+// A short shower of saffron threads when the page opens. They fall once, pile up along
+// the bottom of the screen, stay for a moment and then fade away. It plays once per visit,
+// so it never starts again while someone is reading the menu.
 const COUNT = 26;
-// Fixed pseudo-random values so the server and the browser draw the same threads.
+const SEEN_KEY = "saffron-shower-seen";
+const LAND_BY = 5.6; // seconds until the last thread lands
+const STAY = 2.2; // seconds the pile stays before fading
+const FADE = 1.2;
+
+// Fixed pseudo-random values so every visit looks the same.
 const rnd = (i: number, s: number) => {
   const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
   return x - Math.floor(x);
@@ -20,27 +26,48 @@ export const SHAPES = [
   "M10 100 C 8.8 82, 9.6 66, 9 50 C 8.4 36, 6.6 24, 6.8 14 C 6.8 9, 4.6 5, 3.6 1.2 C 6.6 3.2, 8.4 2, 10.4 3.8 C 12.2 2, 14.6 3, 17 1 C 15.6 6.6, 12 10.6, 11.4 15 C 11 25, 12.4 37, 12.2 50 C 12 66, 11.4 82, 10.8 100 Z",
 ];
 
-const THREADS = Array.from({ length: COUNT }, (_, i) => ({
-  left: ((i * 100) / COUNT + rnd(i, 1) * 9) % 100, // spread across the width
-  size: 60 + rnd(i, 3) * 80, // px tall
-  tilt: -35 + rnd(i, 4) * 70,
-  spin: (rnd(i, 6) < 0.5 ? -1 : 1) * (40 + rnd(i, 6) * 120), // degrees turned on the way down
-  dur: 16 + rnd(i, 5) * 16, // seconds to fall one screen
-  delay: -rnd(i, 2) * 32, // negative, so the rain is already falling on load
-  sway: 14 + rnd(i, 7) * 26,
-  opacity: 0.8 + rnd(i, 8) * 0.2,
-  shape: i % 3,
-}));
+const THREADS = Array.from({ length: COUNT }, (_, i) => {
+  const size = 60 + rnd(i, 3) * 70; // px tall
+  return {
+    left: ((i * 100) / COUNT + rnd(i, 1) * 6) % 97,
+    size,
+    tilt: -35 + rnd(i, 4) * 70,
+    // lying almost flat once it lands, some leaning left, some right
+    land: (rnd(i, 6) < 0.5 ? -1 : 1) * (62 + rnd(i, 7) * 40),
+    // the thread's centre ends a little above the bottom edge, so a few overlap like a small pile
+    rest: `calc(100vh - ${Math.round(size / 2 + 4 + rnd(i, 9) * 22)}px)`,
+    dur: 2.4 + rnd(i, 5) * 1.4,
+    delay: rnd(i, 2) * 1.6,
+    sway: 14 + rnd(i, 8) * 26,
+    shape: i % 3,
+  };
+});
 
 export function SaffronDrift() {
   const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const smooth = useSpring(scrollY, { stiffness: 50, damping: 18, mass: 0.6 });
-  // Scrolling pushes the rain a little, so it feels like part of the page.
-  const y = useTransform(smooth, (v) => -((v * 0.15) % 400));
-  if (reduce) return null;
+  const [phase, setPhase] = useState<"off" | "fall" | "fade">("off");
+
+  useEffect(() => {
+    if (reduce) return;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {}
+    if (seen) return;
+    setPhase("fall");
+    const a = setTimeout(() => setPhase("fade"), (LAND_BY + STAY) * 1000);
+    const b = setTimeout(() => setPhase("off"), (LAND_BY + STAY + FADE) * 1000);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [reduce]);
+
+  if (phase === "off") return null;
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div
+      className="pointer-events-none fixed inset-0 z-[60] overflow-hidden transition-opacity ease-out"
+      style={{ opacity: phase === "fade" ? 0 : 1, transitionDuration: `${FADE}s` }}
+      aria-hidden="true"
+    >
       <svg width="0" height="0" className="absolute">
         <defs>
           <linearGradient id="saffron-thread" x1="0" y1="1" x2="0" y2="0">
@@ -52,27 +79,25 @@ export function SaffronDrift() {
           </linearGradient>
         </defs>
       </svg>
-      <motion.div className="absolute inset-x-0 -top-[400px] bottom-0" style={{ y }}>
-        {THREADS.map((t, i) => (
-          <span
-            key={i}
-            className="saffron-fall absolute top-0 block"
-            style={{
-              left: `${t.left}%`,
-              opacity: t.opacity,
-              animationDuration: `${t.dur}s`,
-              animationDelay: `${t.delay}s`,
-              ["--sway" as string]: `${t.sway}px`,
-              ["--tilt" as string]: `${t.tilt}deg`,
-              ["--spin" as string]: `${t.spin}deg`,
-            }}
-          >
-            <svg width={t.size * 0.22} height={t.size} viewBox="0 0 20 100">
-              <path d={SHAPES[t.shape]} fill="url(#saffron-thread)" />
-            </svg>
-          </span>
-        ))}
-      </motion.div>
+      {THREADS.map((t, i) => (
+        <span
+          key={i}
+          className="saffron-fall absolute top-0 block"
+          style={{
+            left: `${t.left}%`,
+            animationDuration: `${t.dur}s`,
+            animationDelay: `${t.delay}s`,
+            ["--sway" as string]: `${t.sway}px`,
+            ["--tilt" as string]: `${t.tilt}deg`,
+            ["--land" as string]: `${t.land}deg`,
+            ["--rest" as string]: t.rest,
+          }}
+        >
+          <svg width={t.size * 0.22} height={t.size} viewBox="0 0 20 100" className="drop-shadow-[0_2px_1.5px_rgba(90,20,8,0.2)]">
+            <path d={SHAPES[t.shape]} fill="url(#saffron-thread)" />
+          </svg>
+        </span>
+      ))}
     </div>
   );
 }
