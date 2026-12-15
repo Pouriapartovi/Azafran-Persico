@@ -23,7 +23,7 @@ export const en = {
     language: "Language",
     skip: "Skip to content",
   },
-  hours: { monday: "Monday", closed: "Closed", tueSun: "Tuesday to Sunday", time: "11:30 to 00:00", short: "Tue to Sun · 11:30 to 00:00" },
+  hours: { monday: "Monday", closed: "18:00 to 00:00", tueSun: "Tuesday to Sunday", time: "11:30 to 00:00", short: "Mon 18:00 to 00:00 · Tue to Sun 11:30 to 00:00" },
   hero: {
     eyebrow: "Persian & Mediterranean · Eixample, Barcelona",
     lines: ["Persian soul", "& Mediterranean", "table."],
@@ -159,7 +159,7 @@ export const en = {
       name: "Please tell us your name.",
       people: "Please choose how many people.",
       date: "Please choose a date.",
-      monday: "We are closed on Mondays. Please choose another day.",
+      monday: "On Mondays we open at 18:00. Please pick a time from then on.",
       past: "Please choose today or a later date.",
       time: "Please choose a time.",
       phone: "Please add a phone number so we can confirm.",

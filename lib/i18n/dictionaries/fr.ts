@@ -24,7 +24,7 @@ export const fr: Dictionary = {
     language: "Langue",
     skip: "Aller au contenu",
   },
-  hours: { monday: "Lundi", closed: "Fermé", tueSun: "Du mardi au dimanche", time: "11h30 à 00h00", short: "Mar à dim · 11h30 à 00h00" },
+  hours: { monday: "Lundi", closed: "18h00 à 00h00", tueSun: "Du mardi au dimanche", time: "11h30 à 00h00", short: "Lun 18h00 à 00h00 · Mar à dim 11h30 à 00h00" },
   hero: {
     eyebrow: "Persan & méditerranéen · Eixample, Barcelone",
     lines: ["Âme persane", "& table", "méditerranéenne."],
@@ -160,7 +160,7 @@ export const fr: Dictionary = {
       name: "Indiquez votre nom, s'il vous plaît.",
       people: "Choisissez le nombre de personnes.",
       date: "Choisissez une date.",
-      monday: "Nous sommes fermés le lundi. Choisissez un autre jour.",
+      monday: "Le lundi, nous ouvrons à 18h00. Choisissez une heure à partir de là.",
       past: "Choisissez aujourd'hui ou une date ultérieure.",
       time: "Choisissez une heure.",
       phone: "Ajoutez un numéro de téléphone pour que nous puissions confirmer.",

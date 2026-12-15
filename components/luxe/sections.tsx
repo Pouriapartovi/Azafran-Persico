@@ -10,6 +10,7 @@ import { Accent } from "../accent";
 import { extra } from "@/lib/i18n/extra";
 import { localHref } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -120,6 +121,49 @@ export function House() {
               </Rise>
             </motion.figure>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Parties, celebrations and company events: two photos and a WhatsApp CTA.
+export function Events() {
+  const { locale } = useLocale();
+  const x = extra(locale).home;
+  const wa = `${site.phone.whatsapp}?text=${encodeURIComponent(x.eventsMessage)}`;
+  return (
+    <section id="eventos" className="scroll-mt-20 py-12 md:py-16">
+      <div className="container">
+        <div className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
+          <Rise className="relative md:col-span-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-mist">
+              <Image src="/img/place/interior-1.jpg" alt="" fill sizes="(min-width:768px) 48vw, 92vw" className="object-cover" />
+            </div>
+            <div className="absolute -bottom-6 right-4 hidden w-[38%] overflow-hidden rounded-[14px] border-4 border-[#FFFDF9] shadow-xl sm:block md:-right-6">
+              <div className="relative aspect-square">
+                <Image src="/img/place/terrace-3.jpg" alt="" fill sizes="20vw" className="object-cover" />
+              </div>
+            </div>
+          </Rise>
+          <Rise delay={0.1} className="md:col-span-6">
+            <div className="border border-rose-tint/70 bg-[#FFFDF9]/75 p-6 md:p-10">
+              <p className="eyebrow mb-3">{x.eventsEyebrow}</p>
+              <h2 className="font-display text-[clamp(2rem,1.3rem+2.4vw,3.6rem)] font-light leading-[1.05]"><Accent text={x.eventsTitle} /></h2>
+              <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">{x.eventsText}</p>
+              <ul className="mt-7 divide-y divide-line border-y border-line">
+                {x.eventsItems.map(([title, text]) => (
+                  <li key={title} className="flex gap-4 py-4">
+                    <span className="mt-[0.45rem] h-2 w-2 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
+                    <span><span className="block font-display text-[1.2rem]">{title}</span><span className="text-[0.95rem] text-ink-soft">{text}</span></span>
+                  </li>
+                ))}
+              </ul>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 bg-ink px-6 py-4 text-[0.95rem] text-white transition-colors hover:bg-accent">
+                {x.eventsCta} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+              </a>
+            </div>
+          </Rise>
         </div>
       </div>
     </section>

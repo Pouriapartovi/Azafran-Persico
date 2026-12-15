@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { LuxeHero } from "@/components/luxe/hero";
 import { MenuExplorer } from "@/components/luxe/menu-explorer";
-import { House, Manifesto, Rise, SaffronNote } from "@/components/luxe/sections";
+import { Events, House, Manifesto, Rise, SaffronNote } from "@/components/luxe/sections";
 import { Reviews } from "@/components/reviews";
 import { fill, getDictionary, isLocale, localHref } from "@/lib/i18n";
 import { extra } from "@/lib/i18n/extra";
@@ -30,6 +30,7 @@ export default async function Home({ params }: { params: { locale: string } }) {
       <MenuExplorer />
       <Manifesto />
       <House />
+      <Events />
       <SaffronNote />
 
       {/* Journal */}

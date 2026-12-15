@@ -24,7 +24,7 @@ export const ca: Dictionary = {
     language: "Idioma",
     skip: "Anar al contingut",
   },
-  hours: { monday: "Dilluns", closed: "Tancat", tueSun: "Dimarts a diumenge", time: "11:30 a 00:00", short: "Dt a dg · 11:30 a 00:00" },
+  hours: { monday: "Dilluns", closed: "18:00 a 00:00", tueSun: "Dimarts a diumenge", time: "11:30 a 00:00", short: "Dl 18:00 a 00:00 · Dt a dg 11:30 a 00:00" },
   hero: {
     eyebrow: "Persa i mediterrani · Eixample, Barcelona",
     lines: ["Ànima persa", "& taula", "mediterrània."],
@@ -160,7 +160,7 @@ export const ca: Dictionary = {
       name: "Digues-nos el teu nom, si us plau.",
       people: "Tria quantes persones sereu.",
       date: "Tria una data.",
-      monday: "Els dilluns tanquem. Tria un altre dia.",
+      monday: "Els dilluns obrim a les 18:00. Tria una hora a partir d'aleshores.",
       past: "Tria avui o una data posterior.",
       time: "Tria una hora.",
       phone: "Afegeix un telèfon perquè et puguem confirmar.",

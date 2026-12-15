@@ -12,14 +12,14 @@ export const reservationSchema = z.object({
   date: z
     .string({ required_error: "date" })
     .regex(/^\d{4}-\d{2}-\d{2}$/, "date")
-    .refine((d) => d >= todayInBarcelona(), "past")
-    .refine((d) => new Date(`${d}T12:00:00`).getDay() !== 1, "monday"),
+    .refine((d) => d >= todayInBarcelona(), "past"),
   time: z.string({ required_error: "time" }).regex(/^\d{2}:\d{2}$/, "time"),
   phone: z.string({ required_error: "phone" }).trim().min(6, "phone"),
   notes: z.string().trim().max(500).optional().default(""),
   locale: z.string().max(5).optional(),
   website: z.string().max(0).optional(), // honeypot: real people leave it empty
-});
+}).refine((r) => new Date(`${r.date}T12:00:00`).getDay() !== 1 || r.time >= "18:00", { message: "monday", path: ["time"] });
+// Mondays we open at 18:00, so earlier Monday times are refused.
 
 export type Reservation = z.infer<typeof reservationSchema>;
 

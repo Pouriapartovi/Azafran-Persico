@@ -26,6 +26,7 @@ export function Nav() {
     { href: "/", label: t.nav.home },
     { href: "/menu", label: t.nav.menu },
     { href: "/journal", label: x.nav.journal },
+    { href: "/#eventos", label: x.home.eventsEyebrow },
     { href: "/our-story", label: t.nav.story },
     { href: "/reservations", label: t.nav.book },
     { href: "/contact", label: t.nav.contact },
@@ -100,7 +101,7 @@ export function Nav() {
                 <ul>
                   {links.map((item, i) => (
                     <motion.li key={item.href} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.05, duration: 0.7, ease: EASE }} className="border-b border-line">
-                      <Link href={localHref(locale, item.href)} className="group flex items-center justify-between py-4 font-display text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] font-light leading-none">
+                      <Link href={localHref(locale, item.href).replace("/#", "#")} className="group flex items-center justify-between py-4 font-display text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] font-light leading-none">
                         {item.label}
                         <span className="text-2xl opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100 rtl:rotate-180">→</span>
                       </Link>
