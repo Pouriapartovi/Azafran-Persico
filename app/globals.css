@@ -65,3 +65,8 @@ html:lang(fa) {
 }
 html:lang(fa) .italic { font-style: normal; }
 html:lang(fa) .eyebrow, html:lang(fa) [class*="tracking-"], html:lang(fa) h1, html:lang(fa) h2, html:lang(fa) h3 { letter-spacing: 0 !important; }
+
+/* The saffron crocus in the "House of saffron" box sways a little in the breeze. */
+.crocus-sway { transform-origin: 50% 100%; animation: crocus-sway 6s ease-in-out infinite; }
+@keyframes crocus-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@media (prefers-reduced-motion: reduce) { .crocus-sway { animation: none; } }

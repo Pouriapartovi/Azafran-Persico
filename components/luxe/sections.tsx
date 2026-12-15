@@ -142,7 +142,7 @@ export function Events() {
         <div className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
           <Rise className="relative md:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-mist">
-              <Image src="/img/place/interior-1.jpg" alt="" fill sizes="(min-width:768px) 48vw, 92vw" className="object-cover" />
+              <Image src="/img/place/terrace-people.jpg" alt="" fill sizes="(min-width:768px) 48vw, 92vw" className="object-cover" style={{ objectPosition: "40% 45%" }} />
             </div>
             <div className="absolute -bottom-6 right-4 hidden w-[38%] overflow-hidden rounded-[14px] border-4 border-[#FFFDF9] shadow-xl sm:block md:-right-6">
               <div className="relative aspect-square">
