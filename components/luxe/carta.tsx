@@ -9,6 +9,14 @@ import { extra } from "@/lib/i18n/extra";
 import { DISHES, DRINKS, DRINK_GROUPS, DRINK_SECTIONS, NOTES, SECTIONS, dishPhoto, price, tr, type Dish, type Drink, type Option } from "@/lib/carta";
 import { cn } from "@/lib/utils";
 
+// Badges sit next to the dish name, each kind in its own colour.
+const BADGE_STYLE: Record<string, string> = {
+  top: "bg-accent text-white",
+  pop: "bg-rose-soft text-rose",
+  try: "bg-accent-soft text-accent",
+  meat: "bg-paper-deep text-ink",
+};
+
 type Lenis = { stop: () => void; start: () => void; scrollTo: (t: Element | number, o?: { offset?: number; immediate?: boolean }) => void };
 const lenis = () => (typeof window !== "undefined" ? (window as unknown as { __lenis?: Lenis }).__lenis : undefined);
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -187,11 +195,10 @@ export function Carta() {
                           {photo && (
                             <button type="button" onClick={() => setDetail(d)} className="group relative aspect-[4/3] self-start overflow-hidden bg-mist" aria-label={name}>
                               <Image src={photo} alt="" fill sizes="(min-width:640px) 176px, 128px" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-110" />
-                              {d.badge && <span className="absolute start-1.5 top-1.5 inline-flex items-center gap-1 bg-white/90 px-2 py-1 text-[0.68rem] leading-none text-ink backdrop-blur">{d.badge === "top" && <Star className="h-3 w-3 fill-[#F2C14E] text-[#F2C14E]" />}{c[d.badge]}</span>}
                             </button>
                           )}
                           <div className="min-w-0">
-                            {d.badge && !photo && <span className="mb-2 inline-flex items-center gap-1 text-[0.78rem] text-ink-soft">{c[d.badge]}</span>}
+                            {d.badge && <span className={cn("mb-2 inline-flex items-center gap-1 rounded-[4px] px-2 py-[0.3rem] text-[0.72rem] font-medium leading-none tracking-[0.01em]", BADGE_STYLE[d.badge])}>{d.badge === "top" && <Star className="h-3 w-3 fill-current" />}{c[d.badge]}</span>}
                             <button type="button" onClick={() => setDetail(d)} className="block text-start">
                               <h3 className="font-display text-[1.3rem] font-light leading-snug text-ink">
                                 {d.persian && <span className="me-1.5 text-[0.7rem] text-ink" title={c.persian}>◆</span>}

@@ -7,6 +7,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "../locale-provider";
 import { Accent } from "../accent";
+import { SaffronScatter } from "./saffron-scatter";
 import { extra } from "@/lib/i18n/extra";
 import { localHref } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
@@ -43,9 +44,12 @@ export function Manifesto() {
   return (
     <section className="py-10 md:py-14">
       <div className="container">
-       <Rise className="relative grid gap-10 border border-rose-tint/70 bg-[#FFFDF9]/75 p-7 backdrop-blur-[2px] sm:p-10 md:grid-cols-12 md:p-16">
+       <Rise className="relative grid gap-10 overflow-hidden border border-rose-tint/70 bg-[#FFFDF9]/75 p-7 backdrop-blur-[2px] sm:p-10 md:grid-cols-12 md:p-16">
         <span className="absolute start-0 top-0 h-px w-24 bg-accent" aria-hidden="true" />
-        <p className="eyebrow md:col-span-3 md:pt-4">{x.manifestoEyebrow}</p>
+        <div className="relative md:col-span-3">
+          <p className="eyebrow md:pt-4">{x.manifestoEyebrow}</p>
+          <SaffronScatter className="pointer-events-none absolute inset-x-0 bottom-0 top-16 hidden md:block" />
+        </div>
         <div className="md:col-span-9">
           <p ref={ref} className="font-display text-[clamp(1.8rem,1.1rem+2.4vw,3.4rem)] font-light leading-[1.15]">
             {reduce ? <Accent text={x.manifesto} /> : words.map((w, i) => <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />)}

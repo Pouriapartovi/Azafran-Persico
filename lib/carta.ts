@@ -26,7 +26,7 @@ export type Dish = {
 export const SECTIONS: { id: string; name: L }[] = [
   { id: "tapas", name: ["Tapas", "Tapas", "Tapes", "Tapas", "تاپاس"] },
   { id: "entrantes", name: ["Entrantes", "Starters", "Entrants", "Entrées", "پیش‌غذا"] },
-  { id: "ensaladas", name: ["Ensaladas", "Salads", "Amanides", "Salades", "سالاد"] },
+  { id: "ensaladas", name: ["Ensaladas healthy", "Healthy salads", "Amanides healthy", "Salades healthy", "سالادهای سالم"] },
   { id: "pollo", name: ["Pollo", "Chicken", "Pollastre", "Poulet", "مرغ"] },
   { id: "carnes", name: ["Carnes", "Meat", "Carns", "Viandes", "گوشت"] },
   { id: "especiales", name: ["Platos especiales", "Special dishes", "Plats especials", "Plats signature", "غذاهای ویژه"] },
