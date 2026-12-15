@@ -10,7 +10,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        saffron: "bg-ink text-white hover:bg-ink/85",
+        saffron: "bg-saffron text-white",
         dark: "bg-ink text-white hover:bg-ink/85",
         light: "bg-white text-ink hover:bg-white/85",
         outline: "border border-ink text-ink hover:bg-ink hover:text-white",

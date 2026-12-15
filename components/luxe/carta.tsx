@@ -49,13 +49,13 @@ function Stepper({ qty, onAdd, onRemove, label, compact }: { qty: number; onAdd:
   const c = extra(locale).carta;
   if (!qty) {
     return (
-      <button type="button" onClick={onAdd} className={cn("inline-flex items-center gap-2 border border-ink/80 font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-white", compact ? "h-10 px-3 text-[0.7rem]" : "h-11 px-4 text-[0.72rem]")} aria-label={`${c.add}: ${label}`}>
+      <button type="button" onClick={onAdd} className={cn("inline-flex items-center gap-2 border border-ink/80 font-medium uppercase tracking-[0.14em] text-ink transition-colors hover:border-transparent hover:bg-saffron hover:text-white", compact ? "h-10 px-3 text-[0.7rem]" : "h-11 px-4 text-[0.72rem]")} aria-label={`${c.add}: ${label}`}>
         <Plus className="h-3.5 w-3.5" /> {c.add}
       </button>
     );
   }
   return (
-    <div className={cn("inline-flex items-center bg-ink text-white", compact ? "h-10" : "h-11")}>
+    <div className={cn("inline-flex items-center bg-saffron text-white", compact ? "h-10" : "h-11")}>
       <button type="button" onClick={onRemove} className="flex h-full w-10 items-center justify-center hover:text-white/70" aria-label={`${c.remove}: ${label}`}><Minus className="h-4 w-4" /></button>
       <span className="min-w-[1.5rem] text-center font-semibold tabular-nums" aria-live="polite">{qty}</span>
       <button type="button" onClick={onAdd} className="flex h-full w-10 items-center justify-center hover:text-white/70" aria-label={`${c.more}: ${label}`}><Plus className="h-4 w-4" /></button>
@@ -157,19 +157,19 @@ export function Carta() {
           <div className="grid grid-cols-2 border border-ink/15 p-1" role="group">
             {(["food", "drinks"] as const).map((m) => (
               <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setActive(m === "food" ? SECTIONS[0].id : `d-${DRINK_SECTIONS[0].id}`); window.scrollTo({ top: (document.getElementById("carta-top")?.offsetTop ?? 0) - 72 }); }}
-                className={cn("h-9 px-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-colors", mode === m ? "bg-ink text-white" : "text-ink-soft hover:text-ink")}>
+                className={cn("h-9 px-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-colors", mode === m ? "bg-saffron text-white" : "text-ink-soft hover:text-ink")}>
                 {m === "food" ? c.food : c.drinks}
               </button>
             ))}
           </div>
-          {table && <span className="ms-auto bg-ink px-3 py-1.5 text-sm text-white">{table}</span>}
+          {table && <span className="ms-auto bg-saffron px-3 py-1.5 text-sm text-white">{table}</span>}
         </div>
         <div ref={chips} className="no-scrollbar container flex gap-1 overflow-x-auto py-3">
           {(mode === "food" ? SECTIONS.map((s) => ({ id: s.id, name: s.name })) : DRINK_SECTIONS.map((s) => ({ id: `d-${s.id}`, name: s.name }))).map((s) => (
             <button key={s.id} type="button" data-chip={s.id} onClick={() => jump(s.id)}
               className={cn("relative shrink-0 whitespace-nowrap px-3 py-2 text-[0.95rem] transition-colors", active === s.id ? "text-ink" : "text-ink-soft hover:text-ink")}>
               {tr(s.name, locale)}
-              {active === s.id && <motion.span layoutId="chip-line" className="absolute inset-x-3 -bottom-px h-[2px] bg-ink" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+              {active === s.id && <motion.span layoutId="chip-line" className="absolute inset-x-3 -bottom-px h-[2px] bg-accent" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
             </button>
           ))}
         </div>
@@ -209,7 +209,7 @@ export function Carta() {
                             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                               <p className="font-display text-lg text-ink">{d.options?.ask === "size" ? `${c.from} ` : ""}{price(d.price, locale)}</p>
                               {d.options ? (
-                                <button type="button" onClick={() => setPicker(d)} className={cn("inline-flex h-11 items-center gap-2 border px-4 text-[0.72rem] font-medium uppercase tracking-[0.14em] transition-colors", qtyOf(d.id) ? "border-ink bg-ink text-white" : "border-ink/80 text-ink hover:bg-ink hover:text-white")}>
+                                <button type="button" onClick={() => setPicker(d)} className={cn("inline-flex h-11 items-center gap-2 border px-4 text-[0.72rem] font-medium uppercase tracking-[0.14em] transition-colors", qtyOf(d.id) ? "border-transparent bg-saffron text-white" : "border-ink/80 text-ink hover:border-transparent hover:bg-saffron hover:text-white")}>
                                   {qtyOf(d.id) ? `${c.choose} · ${qtyOf(d.id)}` : c.choose}
                                 </button>
                               ) : (
@@ -262,7 +262,7 @@ export function Carta() {
                                     const n = order[key] || 0;
                                     return (
                                       <button key={z.key} type="button" onClick={() => add(key)} onContextMenu={(e) => { e.preventDefault(); remove(key); }}
-                                        className={cn("inline-flex h-10 items-center gap-2 border px-3 text-sm transition-colors", n ? "border-ink bg-ink text-white" : "border-ink/40 text-ink hover:border-ink")}
+                                        className={cn("inline-flex h-10 items-center gap-2 border px-3 text-sm transition-colors", n ? "border-transparent bg-saffron text-white" : "border-ink/40 text-ink hover:border-ink")}
                                         aria-label={`${c.add}: ${name}, ${tr(z.label, locale)}`}>
                                         {tr(z.label, locale)} <b className="font-semibold">{price(z.price!, locale)}</b>{n ? <span className="text-white/70">×{n}</span> : null}
                                       </button>
@@ -297,7 +297,7 @@ export function Carta() {
       <AnimatePresence>
         {count > 0 && !cart && !waiter && (
           <motion.div className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))]" initial={{ y: 120 }} animate={{ y: 0 }} exit={{ y: 120 }} transition={{ duration: 0.5, ease: EASE }}>
-            <button type="button" onClick={() => setCart(true)} className="mx-auto flex h-16 w-full max-w-lg items-center justify-between bg-ink px-6 text-white shadow-[0_20px_50px_rgba(18,14,12,0.45)] ring-1 ring-white/10">
+            <button type="button" onClick={() => setCart(true)} className="mx-auto flex h-16 w-full max-w-lg items-center justify-between bg-saffron px-6 text-white shadow-[0_20px_50px_rgba(18,14,12,0.45)] ring-1 ring-white/10">
               <span className="flex items-center gap-3">
                 <span className="flex h-7 min-w-[1.75rem] items-center justify-center bg-white px-1.5 text-sm font-semibold text-noir">{count}</span>
                 <span className="text-[0.78rem] font-medium uppercase tracking-[0.2em]">{c.order}</span>
@@ -326,7 +326,7 @@ export function Carta() {
               <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-6">
                 <p className="font-display text-2xl">{detail.options?.ask === "size" ? `${c.from} ` : ""}{price(detail.price, locale)}</p>
                 {detail.options ? (
-                  <button type="button" onClick={() => { const d = detail; setDetail(null); setPicker(d); }} className="h-12 bg-ink px-6 text-[0.75rem] font-medium uppercase tracking-[0.18em] text-white">{c.choose}</button>
+                  <button type="button" onClick={() => { const d = detail; setDetail(null); setPicker(d); }} className="h-12 bg-saffron px-6 text-[0.75rem] font-medium uppercase tracking-[0.18em] text-white">{c.choose}</button>
                 ) : (
                   <Stepper qty={order[detail.id] || 0} onAdd={() => dishAdd(detail)} onRemove={() => remove(detail.id)} label={tr(detail.name, locale)} />
                 )}
@@ -354,7 +354,7 @@ export function Carta() {
                 );
               })}
             </ul>
-            <button type="button" onClick={() => setPicker(null)} className="mt-8 h-14 w-full bg-ink text-[0.78rem] font-medium uppercase tracking-[0.2em] text-white">{c.done}</button>
+            <button type="button" onClick={() => setPicker(null)} className="mt-8 h-14 w-full bg-saffron text-[0.78rem] font-medium uppercase tracking-[0.2em] text-white">{c.done}</button>
           </div>
         )}
       </Sheet>
@@ -386,7 +386,7 @@ export function Carta() {
           <div className="mt-6 flex items-center justify-between font-display text-2xl"><span>{c.total}</span><span>{price(total, locale)}</span></div>
           <p className="mt-3 text-sm text-ink-soft">{c.note}</p>
           <div className="mt-8 grid gap-3">
-            <button type="button" disabled={!lines.length} onClick={() => { setCart(false); setWaiter(true); }} className="h-14 bg-ink text-[0.78rem] font-medium uppercase tracking-[0.2em] text-white disabled:opacity-40">{c.show}</button>
+            <button type="button" disabled={!lines.length} onClick={() => { setCart(false); setWaiter(true); }} className="h-14 bg-saffron text-[0.78rem] font-medium uppercase tracking-[0.2em] text-white disabled:opacity-40">{c.show}</button>
             <button type="button" onClick={() => setOrder({})} className="h-12 border border-ink/20 text-[0.72rem] uppercase tracking-[0.2em] text-ink-soft">{c.clear}</button>
           </div>
         </div>

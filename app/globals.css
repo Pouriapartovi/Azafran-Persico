@@ -41,8 +41,11 @@
   66% { border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%; }
 }
 /* Hanging saffron flowers swing a little, like in a breeze. */
-.crocus-hang { transform-origin: 50% 0; animation: crocus-hang 5s ease-in-out infinite; }
+.crocus-hang { animation: crocus-hang 5s ease-in-out infinite; }
 @keyframes crocus-hang { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+/* A tapped flower shakes. */
+.crocus-shake { animation: crocus-shake 0.7s ease-in-out; }
+@keyframes crocus-shake { 0% { transform: rotate(0); } 15% { transform: rotate(-16deg); } 35% { transform: rotate(13deg); } 55% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); } 100% { transform: rotate(0); } }
 @keyframes scrollcue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,3 +59,8 @@ html:lang(fa) {
 html:lang(fa) .italic { font-style: normal; }
 html:lang(fa) .eyebrow, html:lang(fa) [class*="tracking-"], html:lang(fa) h1, html:lang(fa) h2, html:lang(fa) h3 { letter-spacing: 0 !important; }
 
+@layer utilities {
+  /* Saffron-coloured fill for buttons and small boxes, instead of black. */
+  .bg-saffron { background-image: linear-gradient(120deg, #8F1A10 0%, #B8261A 45%, #D2481E 100%); }
+  .bg-saffron:hover { background-image: linear-gradient(120deg, #7A1408 0%, #A3170F 45%, #C23A18 100%); }
+}

@@ -23,6 +23,8 @@ const STIGMAS = [-12, 3, 15]; // angles of the three threads hanging out of each
 const FLOWER_W = 46;
 const FLOWER_H = 64;
 const MOUTH = { x: 25, y: 44 }; // where the threads come out, between the petals
+const STEM_X = 28.8; // where the photo's own stem sits, so the drawn stem joins it
+const REGROW = 7000; // ms before an emptied flower grows new threads
 const THREAD_H = 30; // real proportion next to a 64px flower
 const THREAD_W = THREAD_H * 0.2;
 const EVERY = 800; // ms between one thread coming loose and the next
@@ -52,9 +54,10 @@ function Flower() {
   return <img src="/img/crocus-hang.png" alt="" width={FLOWER_W} height={FLOWER_H} className="block select-none" draggable={false} />;
 }
 
-export function SaffronFlowers() {
+export function SaffronFlowers({ className = "absolute inset-x-0 top-0 h-[110px]" }: { className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const dropRef = useRef<((el: HTMLElement, i: number) => void) | null>(null);
 
   useEffect(() => {
     if (reduce || !box.current) return;
@@ -66,7 +69,18 @@ export function SaffronFlowers() {
     const timers: number[] = [];
     let started = false;
 
+    const regrow = (el: HTMLElement) => {
+      const flower = el.closest<HTMLElement>("[data-flower]");
+      if (!flower) return;
+      const left = flower.querySelectorAll('[data-stigma]:not([data-dropped="1"])').length;
+      if (left > 0) return;
+      timers.push(window.setTimeout(() => {
+        flower.querySelectorAll<HTMLElement>("[data-stigma]").forEach((s) => { delete s.dataset.dropped; s.style.transition = "opacity 0.8s"; s.style.opacity = "1"; });
+      }, REGROW));
+    };
+
     const drop = (el: HTMLElement, i: number) => {
+      if (el.dataset.dropped === "1") return;
       const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return; // only when you can see it happen
       const cx = r.left + r.width / 2;
@@ -79,7 +93,10 @@ export function SaffronFlowers() {
       svg.querySelector("path")!.setAttribute("fill", "url(#saffron-air-g)");
       t.appendChild(svg);
       air.appendChild(t);
+      el.style.transition = "none";
       el.style.opacity = "0";
+      el.dataset.dropped = "1";
+      regrow(el);
 
       const dy = innerHeight - cy + 10; // down to the bottom of the screen
       const sway = (rnd(i, 5) < 0.5 ? -1 : 1) * (18 + rnd(i, 6) * 30);
@@ -98,6 +115,8 @@ export function SaffronFlowers() {
       anim.onfinish = () => t.remove();
     };
 
+    dropRef.current = drop;
+
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting || started) return;
@@ -108,13 +127,14 @@ export function SaffronFlowers() {
     );
     io.observe(root);
     return () => {
+      dropRef.current = null;
       io.disconnect();
       timers.forEach(clearTimeout);
     };
   }, [reduce]);
 
   return (
-    <div ref={box} className="pointer-events-none absolute inset-x-0 top-0 h-[110px]" aria-hidden="true">
+    <div ref={box} className={`pointer-events-none ${className}`} aria-hidden="true">
       <svg width="0" height="0" className="absolute">
         <defs>
           {/* thread colour: pale stem, deep red body, brighter frilled tip */}
@@ -131,28 +151,44 @@ export function SaffronFlowers() {
         <div
           key={fi}
           className={`absolute top-0 ${f.phone ? "" : "hidden md:block"}`}
-          style={{ left: `clamp(2px, calc(${f.x}% - ${FLOWER_W / 2}px), calc(100% - ${FLOWER_W + 2}px))`, transform: `rotate(${f.lean}deg) scale(${f.size})`, transformOrigin: "50% 0" }}
+          style={{ left: `clamp(2px, calc(${f.x}% - ${STEM_X}px), calc(100% - ${FLOWER_W + 2}px))`, transform: `rotate(${f.lean}deg) scale(${f.size})`, transformOrigin: `${STEM_X}px 0` }}
         >
-          <div className="crocus-hang" style={{ animationDelay: `${-rnd(fi, 2) * 5}s` }}>
-            {/* stem */}
-            <div className="mx-auto w-[3px] rounded-full bg-gradient-to-b from-[#B9C79A] to-[#E9EBD9]" style={{ height: f.stem + 2, marginBottom: -2 }} />
-            <div className="relative">
-              <Flower />
-              {/* the three threads hanging out of the cup; these are the ones that drop */}
-              {STIGMAS.map((a, si) => (
-                <span
-                  key={si}
-                  data-stigma
-                  data-angle={180 + a}
-                  data-lean={f.lean}
-                  className="absolute block transition-opacity duration-150"
-                  style={{ left: MOUTH.x - THREAD_W / 2, top: MOUTH.y, width: THREAD_W, height: THREAD_H, transform: `rotate(${a}deg)`, transformOrigin: "50% 0" }}
-                >
-                  <svg width={THREAD_W} height={THREAD_H} viewBox="0 0 20 100" className="block" style={{ transform: "rotate(180deg)" }}>
-                    <path d={SHAPES[(fi + si) % SHAPES.length]} fill="url(#saffron-thread)" />
-                  </svg>
-                </span>
-              ))}
+          {/* Tap a flower: it shakes and lets go of its threads straight away. */}
+          <div
+            data-flower
+            className="pointer-events-auto cursor-pointer"
+            style={{ transformOrigin: `${STEM_X}px 0` }}
+            onClick={(e) => {
+              const f = e.currentTarget;
+              f.classList.remove("crocus-shake");
+              void f.offsetWidth; // restart the shake if tapped again
+              f.classList.add("crocus-shake");
+              f.querySelectorAll<HTMLElement>('[data-stigma]:not([data-dropped="1"])').forEach((el, k) =>
+                window.setTimeout(() => dropRef.current?.(el, fi * 3 + k), 120 + k * 140),
+              );
+            }}
+          >
+            <div className="crocus-hang" style={{ transformOrigin: `${STEM_X}px 0`, animationDelay: `${-rnd(fi, 2) * 5}s` }}>
+              {/* stem, joined to the photo's own pale stem */}
+              <div className="rounded-full bg-gradient-to-b from-[#B7C49A] to-[#CFCDB4]" style={{ marginLeft: STEM_X - 1.5, width: 3, height: f.stem + 4, marginBottom: -4 }} />
+              <div className="relative">
+                <Flower />
+                {/* the three threads hanging out of the cup; these are the ones that drop */}
+                {STIGMAS.map((a, si) => (
+                  <span
+                    key={si}
+                    data-stigma
+                    data-angle={180 + a}
+                    data-lean={f.lean}
+                    className="absolute block"
+                    style={{ left: MOUTH.x - THREAD_W / 2, top: MOUTH.y, width: THREAD_W, height: THREAD_H, transform: `rotate(${a}deg)`, transformOrigin: "50% 0" }}
+                  >
+                    <svg width={THREAD_W} height={THREAD_H} viewBox="0 0 20 100" className="block" style={{ transform: "rotate(180deg)" }}>
+                      <path d={SHAPES[(fi + si) % SHAPES.length]} fill="url(#saffron-thread)" />
+                    </svg>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
