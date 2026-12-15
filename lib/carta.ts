@@ -65,7 +65,7 @@ export const DISHES: Dish[] = [
   { id: "cordero", section: "especiales", photo: "cordero", persian: true, price: 38, badge: "pop",
     name: ["Cordero aromático y arroz al azafrán", "Aromatic lamb with saffron rice", "Xai aromàtic amb arròs al safrà", "Agneau parfumé, riz au safran", "گوشت بره‌ی معطر با چلو زعفرانی"],
     desc: ["600 g. Cordero marinado en azafrán.", "600 g of saffron-marinated lamb.", "600 g de xai marinat al safrà.", "600 g d'agneau mariné au safran.", "۶۰۰ گرم گوشت بره‌ی خوابانده در زعفران."] },
-  { id: "chuleton", section: "especiales", photo: "chuleton", price: 32.5,
+  { id: "chuleton", section: "carnes", photo: "chuleton", price: 32.5,
     name: ["Chuletón", "Rib steak (chuletón)", "Costella de vedella (chuletón)", "Côte de bœuf (chuletón)", "استیک دنده (چولتون)"],
     desc: ["520 g. Con patatas fritas o ensalada.", "520 g. With fries or salad.", "520 g. Amb patates fregides o amanida.", "520 g. Avec frites ou salade.", "۵۲۰ گرم. با سیب‌زمینی سرخ‌کرده یا سالاد."] },
   // Chicken
@@ -151,7 +151,7 @@ export const DISHES: Dish[] = [
       { key: "1", label: ["1 persona", "1 person", "1 persona", "1 personne", "۱ نفر"], price: 16 },
       { key: "2", label: ["2 personas", "2 people", "2 persones", "2 personnes", "۲ نفر"], price: 28.9 },
     ] } },
-  { id: "fish", section: "mariscos", photo: "fish-chips", price: 18.8, name: same("Fish & chips"),
+  { id: "fish", section: "mariscos", photo: "fish-and-chips", price: 18.8, name: same("Fish & chips"),
     desc: ["Con salsa tártara.", "With tartare sauce.", "Amb salsa tàrtara.", "Avec sauce tartare.", "با سس تارتار."] },
   { id: "gambones", section: "mariscos", photo: "gambones", price: 26.9, name: ["Gambones a la plancha", "Grilled king prawns", "Gambes a la planxa", "Gambas à la plancha", "میگوی درشت کبابی"] },
   // Desserts
