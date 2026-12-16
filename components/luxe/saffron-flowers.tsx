@@ -13,7 +13,6 @@ import { SHAPES } from "./saffron-shapes";
 // and a small size change so the row looks picked, not printed.
 const FLOWERS = Array.from({ length: 14 }, (_, i) => ({
   x: 3.5 + i * 7 + (((i * 37) % 5) - 2) * 0.6,
-  stem: [2, 6, 0, 4, 8, 3, 0, 5, 3, 7, 1, 5, 4, 6][i],
   lean: [4, -5, 3, -2, 6, -6, 2, -4, 5, -3, 1, -5, 4, -2][i],
   size: [1, 0.86, 1.06, 0.92, 1, 0.84, 1.08, 0.9, 1.02, 0.88, 1.06, 0.94, 0.86, 1][i],
   phone: i % 2 === 0,
@@ -21,8 +20,8 @@ const FLOWERS = Array.from({ length: 14 }, (_, i) => ({
 const STIGMAS = [-12, 3, 15]; // angles of the three threads hanging out of each flower
 // The flower is a cut-out photo of a saffron crocus, hung upside down.
 const FLOWER_W = 46;
-const FLOWER_H = 64;
-const MOUTH = { x: 25, y: 44 }; // where the threads come out, between the petals
+const FLOWER_H = 49; // photo cropped just above the petals, so only a short nub of stem shows
+const MOUTH = { x: 25, y: 29 }; // where the threads come out, between the petals
 const STEM_X = 28.8; // where the photo's own stem sits, so the drawn stem joins it
 const REGROW = 7000; // ms before an emptied flower grows new threads
 const THREAD_H = 30; // real proportion next to a 64px flower
@@ -51,7 +50,7 @@ function layer(id: string, z: number) {
 
 function Flower() {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/img/crocus-hang.png" alt="" width={FLOWER_W} height={FLOWER_H} className="block select-none" draggable={false} />;
+  return <img src="/img/crocus-bloom.png" alt="" width={FLOWER_W} height={FLOWER_H} className="block select-none" draggable={false} />;
 }
 
 export function SaffronFlowers({ className = "absolute inset-x-0 top-0 h-[110px]" }: { className?: string }) {
@@ -169,8 +168,6 @@ export function SaffronFlowers({ className = "absolute inset-x-0 top-0 h-[110px]
             }}
           >
             <div className="crocus-hang" style={{ transformOrigin: `${STEM_X}px 0`, animationDelay: `${-rnd(fi, 2) * 5}s` }}>
-              {/* stem, joined to the photo's own pale stem */}
-              <div className="rounded-full bg-gradient-to-b from-[#B7C49A] to-[#CFCDB4]" style={{ marginLeft: STEM_X - 1.5, width: 3, height: f.stem + 4, marginBottom: -4 }} />
               <div className="relative">
                 <Flower />
                 {/* the three threads hanging out of the cup; these are the ones that drop */}
