@@ -2,16 +2,16 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    siteTitle: "Azafrán Pérsico · Restaurant persan et méditerranéen à Barcelone",
-    description: "Restaurant persan et méditerranéen dans l'Eixample de Barcelone. Kebabs au safran, tapas, salades et paella aux fruits de mer, avec du vrai safran d'Iran.",
-    menu: "Carte",
-    menuDescription: "La carte complète d'Azafrán Pérsico : recettes persanes au safran d'Iran, tapas, poissons, paella, viandes et desserts. Prix TTC.",
-    story: "Notre histoire",
+    siteTitle: "Restaurant persan à Barcelone, Eixample · Azafrán Pérsico",
+    description: "Restaurant persan dans l'Eixample de Barcelone, entre le Passeig de Gràcia et la Sagrada Família. Kebabs grillés au riz safrané, tapas et paella.",
+    menu: "Carte : kebabs persans, tapas et paella",
+    menuDescription: "Kebab koubideh, assiette Soltani, poulet au safran, tapas, salades healthy, viandes et paella aux fruits de mer. Toute la carte avec photos et prix TTC.",
+    story: "Cuisine iranienne, de Téhéran à Barcelone",
     storyDescription: "Une famille qui tenait des restaurants à Téhéran cuisine aujourd'hui dans l'Eixample : l'hospitalité persane avec des produits méditerranéens et du safran d'Iran.",
-    reservations: "Réservations",
-    reservationsDescription: "Réservez une table chez Azafrán Pérsico, Carrer de Girona 127, Barcelone. Ouvert tous les jours : lundi de 18h à minuit, du mardi au dimanche de 11h30 à minuit.",
-    contact: "Contact",
-    contactDescription: "Azafrán Pérsico, Carrer de Girona 127, à l'angle de Mallorca, 08037 Barcelone. Téléphone et WhatsApp 665 42 12 88.",
+    reservations: "Réserver : groupes et dîners d'entreprise",
+    reservationsDescription: "Réservez chez Azafrán Pérsico (Girona 127, Eixample). Tables pour groupes, anniversaires et dîners d'entreprise. Ouvert tous les jours, le lundi dès 18h.",
+    contact: "Accès : Girona 127, Eixample",
+    contactDescription: "Carrer de Girona 127, à l'angle de Mallorca, 08037 Barcelone. Entre le Passeig de Gràcia et la Sagrada Família. Téléphone et WhatsApp 665 42 12 88.",
   },
   nav: {
     home: "Accueil",

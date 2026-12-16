@@ -2,16 +2,16 @@ import type { Dictionary } from "./en";
 
 export const es: Dictionary = {
   meta: {
-    siteTitle: "Azafrán Pérsico · Restaurante persa y mediterráneo en Barcelona",
-    description: "Restaurante persa y mediterráneo en el Eixample de Barcelona. Kebabs al azafrán, tapas, ensaladas y paella de marisco, con azafrán auténtico de Irán.",
-    menu: "Carta",
-    menuDescription: "La carta completa de Azafrán Pérsico: recetas persas con azafrán de Irán, tapas, pescado, paella, carnes y postres. Precios con IVA.",
-    story: "Nuestra historia",
+    siteTitle: "Restaurante persa en el Eixample, Barcelona · Azafrán Pérsico",
+    description: "Restaurante persa en el Eixample, entre Passeig de Gràcia y la Sagrada Família. Kebabs a la brasa con arroz al azafrán, tapas y paella. Reserva por WhatsApp.",
+    menu: "Carta: kebabs persas, tapas y paella",
+    menuDescription: "Kebab kubideh, plato Soltani, pollo al azafrán, tapas, ensaladas healthy, carnes y paella de marisco. Toda la carta con fotos y precios con IVA.",
+    story: "Cocina iraní, de Teherán a Barcelona",
     storyDescription: "Una familia que tuvo restaurantes en Teherán y ahora cocina en el Eixample: hospitalidad persa con producto mediterráneo y azafrán de Irán.",
-    reservations: "Reservas",
-    reservationsDescription: "Reserva mesa en Azafrán Pérsico, Carrer de Girona 127, Barcelona. Abierto todos los días: lunes de 18:00 a 00:00, de martes a domingo de 11:30 a 00:00.",
-    contact: "Contacto",
-    contactDescription: "Azafrán Pérsico, Carrer de Girona 127, esquina Mallorca, 08037 Barcelona. Teléfono y WhatsApp 665 42 12 88.",
+    reservations: "Reservar mesa: grupos y cenas de empresa",
+    reservationsDescription: "Reserva mesa en Azafrán Pérsico (Girona 127, Eixample). Mesas para grupos, cumpleaños y cenas de empresa. Abierto todos los días; los lunes desde las 18:00.",
+    contact: "Cómo llegar: Girona 127, Eixample",
+    contactDescription: "Carrer de Girona 127, esquina con Mallorca, 08037 Barcelona. Entre Passeig de Gràcia y la Sagrada Família. Teléfono y WhatsApp 665 42 12 88.",
   },
   nav: {
     home: "Inicio",

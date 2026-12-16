@@ -1,16 +1,16 @@
 // English. Every other language file must have exactly the same keys (TypeScript checks this).
 export const en = {
   meta: {
-    siteTitle: "Azafrán Pérsico · Persian & Mediterranean restaurant in Barcelona",
-    description: "Persian and Mediterranean restaurant in Barcelona's Eixample. Saffron kebabs, tapas, salads and seafood paella, cooked with real saffron from Iran.",
-    menu: "Menu",
-    menuDescription: "The full carta at Azafrán Pérsico: Persian recipes with saffron from Iran, tapas, fish, paella, meat and desserts. Prices include VAT.",
-    story: "Our Story",
+    siteTitle: "Persian Restaurant in Eixample, Barcelona · Azafrán Pérsico",
+    description: "Persian restaurant in Barcelona's Eixample, between Passeig de Gràcia and the Sagrada Família. Charcoal kebabs with saffron rice, tapas and seafood paella.",
+    menu: "Menu & prices: Persian kebabs, tapas, paella",
+    menuDescription: "Kubideh kebab, the Soltani plate, saffron chicken, tapas, healthy salads, steaks and seafood paella. The full menu with photos and prices incl. VAT.",
+    story: "Iranian cooking, from Tehran to Barcelona",
     storyDescription: "A family that ran restaurants in Tehran, now cooking in Barcelona's Eixample: Persian hospitality with Mediterranean ingredients and saffron from Iran.",
-    reservations: "Reservations",
-    reservationsDescription: "Book a table at Azafrán Pérsico, Carrer de Girona 127, Barcelona. Open every day: Monday 18:00 to 00:00, Tuesday to Sunday 11:30 to 00:00.",
-    contact: "Contact",
-    contactDescription: "Azafrán Pérsico, Carrer de Girona 127, corner of Mallorca, 08037 Barcelona. Phone and WhatsApp 665 42 12 88.",
+    reservations: "Book a table: groups & company dinners",
+    reservationsDescription: "Book a table at Azafrán Pérsico (Girona 127, Eixample). Tables for groups, birthdays and company dinners. Open every day, Mondays from 18:00.",
+    contact: "Getting here: Girona 127, Eixample",
+    contactDescription: "Carrer de Girona 127, corner of Mallorca, 08037 Barcelona. Between Passeig de Gràcia and the Sagrada Família. Phone and WhatsApp 665 42 12 88.",
   },
   nav: {
     home: "Home",

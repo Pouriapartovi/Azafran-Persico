@@ -5,6 +5,7 @@ const x = {
   es: {
     nav: { journal: "Diario" },
     home: {
+      heroKicker: "Restaurante persa · Eixample, Barcelona",
       announce: "Martes a domingo de 11:30 a 00:00 · Lunes de 18:00 a 00:00",
       announceCta: "Reservar por WhatsApp",
       heroTitle: "Persia y Mediterráneo, en una mesa del Eixample.",
@@ -88,6 +89,7 @@ const x = {
   en: {
     nav: { journal: "Journal" },
     home: {
+      heroKicker: "Persian restaurant · Eixample, Barcelona",
       announce: "Tuesday to Sunday, 11:30 to 00:00 · Mondays from 18:00",
       announceCta: "Book on WhatsApp",
       heroTitle: "Persia and the Mediterranean, at one table in the Eixample.",
@@ -171,6 +173,7 @@ const x = {
   ca: {
     nav: { journal: "Diari" },
     home: {
+      heroKicker: "Restaurant persa · Eixample, Barcelona",
       announce: "De dimarts a diumenge, d'11:30 a 00:00 · Dilluns des de les 18:00",
       announceCta: "Reservar per WhatsApp",
       heroTitle: "Pèrsia i la Mediterrània, en una taula de l'Eixample.",
@@ -254,6 +257,7 @@ const x = {
   fr: {
     nav: { journal: "Journal" },
     home: {
+      heroKicker: "Restaurant persan · Eixample, Barcelone",
       announce: "Du mardi au dimanche, de 11 h 30 à minuit · Le lundi dès 18 h",
       announceCta: "Réserver sur WhatsApp",
       heroTitle: "La Perse et la Méditerranée, à une même table de l'Eixample.",
@@ -337,6 +341,7 @@ const x = {
   fa: {
     nav: { journal: "مجله" },
     home: {
+      heroKicker: "رستوران ایرانی · اشامپله، بارسلونا",
       announce: "سه‌شنبه تا یکشنبه، ۱۱:۳۰ تا ۰۰:۰۰ · دوشنبه‌ها از ۱۸:۰۰",
       announceCta: "رزرو در واتس‌اپ",
       heroTitle: "ایران و مدیترانه، سر یک میز در اِشامپلِ بارسلونا.",

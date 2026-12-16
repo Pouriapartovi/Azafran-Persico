@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
     title: { default: t.meta.siteTitle, template: `%s · ${site.name}` },
     description: t.meta.description,
     alternates: alternates(params.locale, ""),
-    openGraph: { type: "website", locale: ogLocale[params.locale], siteName: site.name, title: `${site.name} · Barcelona`, description: t.meta.description },
+    openGraph: { type: "website", locale: ogLocale[params.locale], siteName: site.name, title: t.meta.siteTitle, description: t.meta.description },
     twitter: { card: "summary_large_image" },
   };
 }

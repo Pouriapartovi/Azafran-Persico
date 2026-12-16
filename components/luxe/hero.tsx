@@ -48,6 +48,7 @@ export function LuxeHero({ rating }: { rating: string }) {
           {fill(x.rating, { r: rating })}
         </motion.p>
         <h1 className="max-w-[16ch] font-display text-[clamp(2.6rem,1rem+6vw,6.4rem)] font-light leading-[1.02] tracking-[-0.035em]">
+          <span className="mb-5 block font-sans text-[0.8rem] font-medium uppercase tracking-[0.22em] text-white/85 md:text-[0.85rem]">{x.heroKicker}</span>
           {words.map((w, i) => (
             <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
               <motion.span

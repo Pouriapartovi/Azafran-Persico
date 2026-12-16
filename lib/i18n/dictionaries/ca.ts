@@ -2,16 +2,16 @@ import type { Dictionary } from "./en";
 
 export const ca: Dictionary = {
   meta: {
-    siteTitle: "Azafrán Pérsico · Restaurant persa i mediterrani a Barcelona",
-    description: "Restaurant persa i mediterrani a l'Eixample de Barcelona. Kebabs amb safrà, tapes, amanides i paella de marisc, amb safrà autèntic de l'Iran.",
-    menu: "Carta",
-    menuDescription: "La carta completa d'Azafrán Pérsico: receptes perses amb safrà de l'Iran, tapes, peix, paella, carns i postres. Preus amb IVA.",
-    story: "La nostra història",
+    siteTitle: "Restaurant persa a l'Eixample, Barcelona · Azafrán Pérsico",
+    description: "Restaurant persa a l'Eixample, entre el Passeig de Gràcia i la Sagrada Família. Kebabs a la brasa amb arròs de safrà, tapes i paella. Reserva per WhatsApp.",
+    menu: "Carta: kebabs perses, tapes i paella",
+    menuDescription: "Kebab kubideh, plat Soltani, pollastre al safrà, tapes, amanides healthy, carns i paella de marisc. Tota la carta amb fotos i preus amb IVA.",
+    story: "Cuina iraniana, de Teheran a Barcelona",
     storyDescription: "Una família que va tenir restaurants a Teheran i ara cuina a l'Eixample: hospitalitat persa amb producte mediterrani i safrà de l'Iran.",
-    reservations: "Reserves",
-    reservationsDescription: "Reserva taula a Azafrán Pérsico, Carrer de Girona 127, Barcelona. Obert cada dia: dilluns de 18:00 a 00:00, de dimarts a diumenge d'11:30 a 00:00.",
-    contact: "Contacte",
-    contactDescription: "Azafrán Pérsico, Carrer de Girona 127, cantonada Mallorca, 08037 Barcelona. Telèfon i WhatsApp 665 42 12 88.",
+    reservations: "Reservar taula: grups i sopars d'empresa",
+    reservationsDescription: "Reserva taula a Azafrán Pérsico (Girona 127, Eixample). Taules per a grups, aniversaris i sopars d'empresa. Obert cada dia; els dilluns des de les 18:00.",
+    contact: "Com arribar: Girona 127, Eixample",
+    contactDescription: "Carrer de Girona 127, cantonada amb Mallorca, 08037 Barcelona. Entre el Passeig de Gràcia i la Sagrada Família. Telèfon i WhatsApp 665 42 12 88.",
   },
   nav: {
     home: "Inici",
