@@ -9,6 +9,7 @@ import { Textarea } from "./ui/textarea";
 import { useLocale } from "./locale-provider";
 import { bookingTimes, reservationSchema, type ErrorCode } from "@/lib/reservation";
 import { fill } from "@/lib/i18n/config";
+import { extra } from "@/lib/i18n/extra";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,8 @@ const selectClass =
 export function ReservationForm() {
   const { locale, t } = useLocale();
   const f = t.form;
+  const b = extra(locale).book;
+  const [waUrl, setWaUrl] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const min = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
@@ -33,18 +36,20 @@ export function ReservationForm() {
       return;
     }
     setErrors({});
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/reservations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.ok) {
-        if (json.errors) setErrors(json.errors);
-        throw new Error("failed");
-      }
-      setStatus("sent");
-    } catch {
-      setStatus("failed");
-    }
+    // The booking goes out as a ready-written WhatsApp message. Opened right away, inside the click,
+    // so phones don't block it. The server copy is a backup (it can also email it once Resend is set up).
+    const r = parsed.data;
+    const day = new Date(`${r.date}T12:00:00`).toLocaleDateString(locale === "fa" ? "fa-u-ca-gregory" : locale, { weekday: "long", day: "numeric", month: "long" });
+    const text = [
+      fill(b.msg, { name: r.name, people: r.people > 12 ? f.moreThan : String(r.people), date: day, time: r.time, phone: r.phone }),
+      r.notes ? fill(b.notes, { notes: r.notes }) : "",
+    ].filter(Boolean).join("\n");
+    const url = `${site.phone.whatsapp}?text=${encodeURIComponent(text)}`;
+    setWaUrl(url);
+    window.open(url, "_blank", "noopener");
+    setStatus("sent");
+    requestAnimationFrame(() => document.getElementById("booking-sent")?.scrollIntoView({ behavior: "smooth", block: "center" }));
+    fetch("/api/reservations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(() => {});
   }
 
   // Shows the first problem with a field, in the visitor's language.
@@ -57,10 +62,11 @@ export function ReservationForm() {
   return (
     <AnimatePresence mode="wait">
       {status === "sent" ? (
-        <motion.div key="sent" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="py-10" role="status">
-          <p className="eyebrow mb-4">{f.receivedEyebrow}</p>
-          <p className="font-display text-display-md text-ink">{f.thanks}</p>
-          <p className="mt-4 max-w-md text-lg text-ink-soft">{fill(f.receivedText, { phone: site.phone.display })}</p>
+        <motion.div id="booking-sent" key="sent" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="py-10" role="status">
+          <p className="eyebrow mb-4">{b.sentEyebrow}</p>
+          <p className="font-display text-display-md text-ink">{b.sentTitle}</p>
+          <p className="mt-4 max-w-md text-lg text-ink-soft">{fill(b.sentText, { phone: site.phone.display })}</p>
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" className="ulink mt-6 text-[1.05rem]">{b.retry}</a>
         </motion.div>
       ) : (
         <motion.form key="form" onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-8 sm:grid-cols-2" exit={{ opacity: 0, y: -10 }}>
@@ -104,9 +110,9 @@ export function ReservationForm() {
             <input id="website" name="website" tabIndex={-1} autoComplete="off" />
           </div>
           <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-            <Button type="submit" size="lg" disabled={status === "sending"}>{status === "sending" ? f.sending : f.submit}</Button>
+            <Button type="submit" size="lg">{b.submit}</Button>
             <p className={cn("text-sm", status === "failed" ? "text-pomegranate" : "text-ink-soft")} role={status === "failed" ? "alert" : undefined}>
-              {status === "failed" ? fill(f.failed, { phone: site.phone.display }) : f.confirmNote}
+              {status === "failed" ? fill(f.failed, { phone: site.phone.display }) : b.formNote}
             </p>
           </div>
         </motion.form>

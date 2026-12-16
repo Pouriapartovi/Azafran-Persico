@@ -3,6 +3,7 @@ import type { Locale } from "./config";
 
 const x = {
   es: {
+    book: {"waTitle": "Reserva por WhatsApp", "waText": "Lo más rápido: escríbenos y te contestamos enseguida.", "waCta": "Abrir WhatsApp", "waHello": "Hola, quiero reservar una mesa en Azafrán Pérsico.", "orForm": "O déjanos los datos", "formNote": "Al enviar se abre WhatsApp con tu reserva ya escrita. Solo tienes que pulsar enviar.", "submit": "Enviar reserva", "sentEyebrow": "Casi listo", "sentTitle": "Pulsa enviar en WhatsApp.", "sentText": "Te hemos abierto WhatsApp con tu reserva escrita. Envíala y te confirmamos la mesa. Si es para hoy, llámanos al {phone}.", "retry": "¿No se ha abierto? Abre WhatsApp aquí", "msg": "Hola, quiero reservar una mesa.\nNombre: {name}\nPersonas: {people}\nDía: {date}\nHora: {time}\nTeléfono: {phone}", "notes": "Notas: {notes}"},
     nav: { journal: "Diario" },
     home: {
       heroKicker: "Restaurante persa · Eixample, Barcelona",
@@ -87,6 +88,7 @@ const x = {
     },
   },
   en: {
+    book: {"waTitle": "Book on WhatsApp", "waText": "The quickest way: message us and we'll reply right away.", "waCta": "Open WhatsApp", "waHello": "Hi, I'd like to book a table at Azafrán Pérsico.", "orForm": "Or leave us your details", "formNote": "Sending opens WhatsApp with your booking already written. Just press send.", "submit": "Send booking", "sentEyebrow": "Almost done", "sentTitle": "Press send in WhatsApp.", "sentText": "We've opened WhatsApp with your booking written out. Send it and we'll confirm your table. If it's for today, call us on {phone}.", "retry": "Didn't open? Open WhatsApp here", "msg": "Hi, I'd like to book a table.\nName: {name}\nPeople: {people}\nDay: {date}\nTime: {time}\nPhone: {phone}", "notes": "Notes: {notes}"},
     nav: { journal: "Journal" },
     home: {
       heroKicker: "Persian restaurant · Eixample, Barcelona",
@@ -171,6 +173,7 @@ const x = {
     },
   },
   ca: {
+    book: {"waTitle": "Reserva per WhatsApp", "waText": "El més ràpid: escriu-nos i et contestem de seguida.", "waCta": "Obrir WhatsApp", "waHello": "Hola, vull reservar una taula a Azafrán Pérsico.", "orForm": "O deixa'ns les dades", "formNote": "En enviar s'obre WhatsApp amb la reserva ja escrita. Només has de prémer enviar.", "submit": "Enviar reserva", "sentEyebrow": "Gairebé fet", "sentTitle": "Prem enviar a WhatsApp.", "sentText": "T'hem obert WhatsApp amb la reserva escrita. Envia-la i et confirmem la taula. Si és per avui, truca'ns al {phone}.", "retry": "No s'ha obert? Obre WhatsApp aquí", "msg": "Hola, vull reservar una taula.\nNom: {name}\nPersones: {people}\nDia: {date}\nHora: {time}\nTelèfon: {phone}", "notes": "Notes: {notes}"},
     nav: { journal: "Diari" },
     home: {
       heroKicker: "Restaurant persa · Eixample, Barcelona",
@@ -255,6 +258,7 @@ const x = {
     },
   },
   fr: {
+    book: {"waTitle": "Réserver sur WhatsApp", "waText": "Le plus rapide : écrivez-nous, on vous répond tout de suite.", "waCta": "Ouvrir WhatsApp", "waHello": "Bonjour, je voudrais réserver une table chez Azafrán Pérsico.", "orForm": "Ou laissez-nous vos coordonnées", "formNote": "L'envoi ouvre WhatsApp avec votre réservation déjà écrite. Il suffit d'appuyer sur envoyer.", "submit": "Envoyer la réservation", "sentEyebrow": "Presque fini", "sentTitle": "Appuyez sur envoyer dans WhatsApp.", "sentText": "Nous avons ouvert WhatsApp avec votre réservation. Envoyez-la et nous confirmons votre table. Pour aujourd'hui, appelez-nous au {phone}.", "retry": "Rien ne s'est ouvert ? Ouvrez WhatsApp ici", "msg": "Bonjour, je voudrais réserver une table.\nNom : {name}\nPersonnes : {people}\nJour : {date}\nHeure : {time}\nTéléphone : {phone}", "notes": "Remarques : {notes}"},
     nav: { journal: "Journal" },
     home: {
       heroKicker: "Restaurant persan · Eixample, Barcelone",
@@ -339,6 +343,7 @@ const x = {
     },
   },
   fa: {
+    book: {"waTitle": "رزرو با واتس‌اپ", "waText": "سریع‌ترین راه: پیام بدهید، زود جواب می‌دهیم.", "waCta": "باز کردن واتس‌اپ", "waHello": "سلام، می‌خواهم در زعفران پرسیکو میز رزرو کنم.", "orForm": "یا مشخصات را بگذارید", "formNote": "با ارسال، واتس‌اپ با رزرو نوشته‌شده‌ی شما باز می‌شود. فقط دکمه‌ی ارسال را بزنید.", "submit": "ارسال رزرو", "sentEyebrow": "تقریباً تمام", "sentTitle": "در واتس‌اپ ارسال را بزنید.", "sentText": "واتس‌اپ را با رزرو نوشته‌شده‌ی شما باز کردیم. بفرستید تا میز را تأیید کنیم. اگر برای امروز است، با {phone} تماس بگیرید.", "retry": "باز نشد؟ واتس‌اپ را از اینجا باز کنید", "msg": "سلام، می‌خواهم میز رزرو کنم.\nنام: {name}\nتعداد: {people}\nروز: {date}\nساعت: {time}\nتلفن: {phone}", "notes": "توضیحات: {notes}"},
     nav: { journal: "مجله" },
     home: {
       heroKicker: "رستوران ایرانی · اشامپله، بارسلونا",

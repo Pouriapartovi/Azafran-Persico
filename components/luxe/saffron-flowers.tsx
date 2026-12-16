@@ -13,7 +13,7 @@ import { SHAPES } from "./saffron-shapes";
 // and a small size change so the row looks picked, not printed.
 const FLOWERS = Array.from({ length: 14 }, (_, i) => ({
   x: 3.5 + i * 7 + (((i * 37) % 5) - 2) * 0.6,
-  stem: [8, 22, 4, 16, 28, 10, 2, 20, 12, 26, 6, 18, 14, 24][i],
+  stem: [2, 6, 0, 4, 8, 3, 0, 5, 3, 7, 1, 5, 4, 6][i],
   lean: [4, -5, 3, -2, 6, -6, 2, -4, 5, -3, 1, -5, 4, -2][i],
   size: [1, 0.86, 1.06, 0.92, 1, 0.84, 1.08, 0.9, 1.02, 0.88, 1.06, 0.94, 0.86, 1][i],
   phone: i % 2 === 0,

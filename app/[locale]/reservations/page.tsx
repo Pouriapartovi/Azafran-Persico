@@ -5,6 +5,8 @@ import { Reveal } from "@/components/reveal";
 import { ReservationForm } from "@/components/reservation-form";
 import { alternates, getDictionary, isLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { extra } from "@/lib/i18n/extra";
+import { MessageCircle } from "lucide-react";
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   if (!isLocale(params.locale)) return {};
@@ -16,6 +18,7 @@ export default function ReservationsPage({ params }: { params: { locale: string 
   if (!isLocale(params.locale)) notFound();
   const t = getDictionary(params.locale);
   const r = t.reservationsPage;
+  const b = extra(params.locale).book;
   return (
     <>
       <PageHero eyebrow={r.eyebrow} title={r.title} image="/images/bg-kubideh.jpg" alt={r.heroAlt} position="50% 60%" />
@@ -33,6 +36,24 @@ export default function ReservationsPage({ params }: { params: { locale: string 
           </ul>
         </Reveal>
         <Reveal className="md:col-span-7 md:col-start-6" delay={0.1}>
+          <div className="border border-rose-tint/70 bg-[#FFFDF9]/80 p-6 md:p-8">
+            <h2 className="font-display text-[clamp(1.7rem,1.2rem+1.4vw,2.4rem)] font-light leading-tight text-ink">{b.waTitle}</h2>
+            <p className="mt-2 text-[1.05rem] text-ink-soft">{b.waText}</p>
+            <a
+              href={`${site.phone.whatsapp}?text=${encodeURIComponent(b.waHello)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-3 bg-saffron px-6 py-4 text-[1rem] text-[#FFFDF9]"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              {b.waCta} <span dir="ltr" className="opacity-80">{site.phone.whatsappDisplay}</span>
+            </a>
+          </div>
+          <div className="my-10 flex items-center gap-4 text-ink-soft" aria-hidden="true">
+            <span className="h-px flex-1 bg-line" />
+            <span className="eyebrow">{b.orForm}</span>
+            <span className="h-px flex-1 bg-line" />
+          </div>
           <ReservationForm />
         </Reveal>
       </section>
