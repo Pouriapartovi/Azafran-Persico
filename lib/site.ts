@@ -19,7 +19,8 @@ export const site = {
     city: "08037 Barcelona",
     area: "Eixample",
   },
-  phone: { display: "665 42 12 88", tel: "+34665421288", whatsapp: "https://wa.me/34665421288" },
+  // Calls go to the restaurant phone (same as Google Maps); bookings by WhatsApp go to the mobile.
+  phone: { display: "627 99 85 68", tel: "+34627998568", whatsapp: "https://wa.me/34665421288", whatsappDisplay: "665 42 12 88" },
   // TODO: add the restaurant's email address once confirmed.
   email: "",
   instagram: { handle: "@azafran_persico", url: "https://www.instagram.com/azafran_persico/" },

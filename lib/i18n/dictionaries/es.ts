@@ -11,7 +11,7 @@ export const es: Dictionary = {
     reservations: "Reservar mesa: grupos y cenas de empresa",
     reservationsDescription: "Reserva mesa en Azafrán Pérsico (Girona 127, Eixample). Mesas para grupos, cumpleaños y cenas de empresa. Abierto todos los días; los lunes desde las 18:00.",
     contact: "Cómo llegar: Girona 127, Eixample",
-    contactDescription: "Carrer de Girona 127, esquina con Mallorca, 08037 Barcelona. Entre Passeig de Gràcia y la Sagrada Família. Teléfono y WhatsApp 665 42 12 88.",
+    contactDescription: "Carrer de Girona 127, esquina con Mallorca, 08037 Barcelona. Entre Passeig de Gràcia y la Sagrada Família. Teléfono 627 99 85 68, WhatsApp 665 42 12 88.",
   },
   nav: {
     home: "Inicio",

@@ -40,6 +40,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
           <div>
             <h2 className="eyebrow mb-3">{c.phone}</h2>
             <a href={`tel:${site.phone.tel}`} dir="ltr" className="font-display text-3xl text-ink hover:text-ink-soft">{site.phone.display}</a>
+            <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2 block text-lg text-ink-soft hover:text-ink">WhatsApp <span dir="ltr">{site.phone.whatsappDisplay}</span></a>
           </div>
           {site.email && (
             <div>
