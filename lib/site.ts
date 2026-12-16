@@ -4,7 +4,7 @@ export const site = {
   tagline: "Persian kitchen, Mediterranean table",
   description:
     "Persian and Mediterranean restaurant in Barcelona's Eixample. Saffron kebabs, tapas, salads and seafood paella, cooked with real saffron from Iran.",
-  url: "https://azafranpersico.com",
+  url: "https://www.azafranpersico.com",
   address: {
     street: "Carrer de Girona, 127",
     corner: "corner of Carrer de Mallorca, 317",
