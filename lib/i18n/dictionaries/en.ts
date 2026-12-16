@@ -8,7 +8,7 @@ export const en = {
     story: "Our Story",
     storyDescription: "A family that ran restaurants in Tehran, now cooking in Barcelona's Eixample: Persian hospitality with Mediterranean ingredients and saffron from Iran.",
     reservations: "Reservations",
-    reservationsDescription: "Book a table at Azafrán Pérsico, Carrer de Girona 127, Barcelona. Open Tuesday to Sunday, 11:30 to 00:00.",
+    reservationsDescription: "Book a table at Azafrán Pérsico, Carrer de Girona 127, Barcelona. Open every day: Monday 18:00 to 00:00, Tuesday to Sunday 11:30 to 00:00.",
     contact: "Contact",
     contactDescription: "Azafrán Pérsico, Carrer de Girona 127, corner of Mallorca, 08037 Barcelona. Phone and WhatsApp 665 42 12 88.",
   },

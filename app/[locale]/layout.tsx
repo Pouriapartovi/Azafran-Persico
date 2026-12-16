@@ -42,8 +42,10 @@ const jsonLd = {
   priceRange: "€€",
   telephone: site.phone.tel,
   url: site.url,
+  image: `${site.url}/opengraph-image.jpg`,
+  hasMenu: `${site.url}/es/menu`,
   sameAs: [site.instagram.url],
-  address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: "Barcelona", postalCode: "08037", addressCountry: "ES" },
+  address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: "Barcelona", addressRegion: "Cataluña", postalCode: "08037", addressCountry: "ES" },
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "11:30", closes: "23:59" }, { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday"], opens: "18:00", closes: "23:59" }],
   acceptsReservations: "True",
 };

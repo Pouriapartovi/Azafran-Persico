@@ -9,7 +9,7 @@ export const fr: Dictionary = {
     story: "Notre histoire",
     storyDescription: "Une famille qui tenait des restaurants à Téhéran cuisine aujourd'hui dans l'Eixample : l'hospitalité persane avec des produits méditerranéens et du safran d'Iran.",
     reservations: "Réservations",
-    reservationsDescription: "Réservez une table chez Azafrán Pérsico, Carrer de Girona 127, Barcelone. Ouvert du mardi au dimanche, de 11h30 à minuit.",
+    reservationsDescription: "Réservez une table chez Azafrán Pérsico, Carrer de Girona 127, Barcelone. Ouvert tous les jours : lundi de 18h à minuit, du mardi au dimanche de 11h30 à minuit.",
     contact: "Contact",
     contactDescription: "Azafrán Pérsico, Carrer de Girona 127, à l'angle de Mallorca, 08037 Barcelone. Téléphone et WhatsApp 665 42 12 88.",
   },

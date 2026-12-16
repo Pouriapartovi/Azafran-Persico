@@ -194,7 +194,7 @@ export function Carta() {
                         <motion.li key={d.id} id={d.id} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.8, ease: EASE, delay: (di % 2) * 0.08 }} className={cn("grid scroll-mt-40 gap-5 border-b border-line py-6", photo ? "grid-cols-[8rem_1fr] sm:grid-cols-[11rem_1fr]" : "grid-cols-1")}>
                           {photo && (
                             <button type="button" onClick={() => setDetail(d)} className="group relative aspect-[4/3] self-start overflow-hidden bg-mist" aria-label={name}>
-                              <Image src={photo} alt="" fill sizes="(min-width:640px) 176px, 128px" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-110" />
+                              <Image src={photo} alt={name} fill sizes="(min-width:640px) 176px, 128px" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-110" />
                             </button>
                           )}
                           <div className="min-w-0">

@@ -104,7 +104,7 @@ export default function StoryPage({ params }: { params: { locale: string; slug: 
                 <li key={d.id}>
                   <Link href={`${localHref(locale, "/menu")}#${d.id}`} className="group block">
                     <div className="relative aspect-[4/3] overflow-hidden bg-mist">
-                      {d.photo && <Image src={dishPhoto(d.photo)!} alt="" fill sizes="(min-width:768px) 240px, 50vw" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105" />}
+                      {d.photo && <Image src={dishPhoto(d.photo)!} alt={tr(d.name, locale)} fill sizes="(min-width:768px) 240px, 50vw" className="object-cover transition-transform duration-700 ease-soft group-hover:scale-105" />}
                     </div>
                     <p className="mt-3 font-display leading-snug text-ink">{d.persian && <span className="me-1 text-xs text-ink">◆</span>}{tr(d.name, locale).split(" (")[0]}</p>
                     <p className="text-sm text-ink-soft">{price(d.price, locale)}</p>
