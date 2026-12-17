@@ -1,4 +1,4 @@
-// Texts for the groups and events page (/eventos). Only facts we know: no capacity, no private room, no set prices.
+// Texts for the groups and events page (/eventos). Only facts the owner gave us: 10% off for groups, dishes and desserts made on request. No capacity, no private room.
 import type { Locale } from "./config";
 
 type Pair = [string, string];
@@ -6,7 +6,7 @@ type Pair = [string, string];
 const e = {
   es: {
     metaTitle: "Cenas de empresa y grupos en el Eixample",
-    metaDescription: "Cenas de empresa, cumpleaños y comidas de grupo en Azafrán Pérsico, restaurante persa en Girona 127 (Eixample), entre Passeig de Gràcia y Sagrada Família. Kebabs a la brasa y paella para compartir.",
+    metaDescription: "Cenas de empresa, cumpleaños y comidas de grupo en Azafrán Pérsico, restaurante persa en Girona 127 (Eixample), entre Passeig de Gràcia y Sagrada Família. Kebabs a la brasa y paella para compartir. 10% de descuento para grupos.",
     nav: "Grupos y eventos",
     eyebrow: "Grupos y eventos",
     title: "Cenas de empresa y celebraciones en el Eixample.",
@@ -27,11 +27,13 @@ const e = {
     howTitle: "Cómo organizarlo",
     steps: [
       ["Escríbenos", "Por WhatsApp o por teléfono: cuántos sois, qué día y a qué hora."],
-      ["Lo preparamos contigo", "Te proponemos las mesas y los platos, y lo ajustamos a lo que necesitéis."],
+      ["Lo preparamos contigo", "Te proponemos las mesas y los platos. Si queréis algún plato o postre en concreto, lo preparamos."],
       ["Solo tenéis que venir", "Llegáis y la mesa está lista. Del resto nos encargamos nosotros."],
     ] as Pair[],
     faqTitle: "Preguntas frecuentes",
     faq: [
+      ["¿Hay descuento para grupos?", "Sí, los grupos y eventos tienen un 10% de descuento en la cuenta. Coméntalo cuando nos escribas."],
+      ["¿Podemos pedir platos o postres especiales?", "Sí. Dinos qué os gustaría, un plato concreto, un postre o algo que no está en la carta, y lo preparamos para vosotros."],
       ["¿Cómo reservo para un grupo?", "Escríbenos por WhatsApp al {wa} o llámanos al {phone}. Cuéntanos cuántos sois, el día y la hora."],
       ["¿Hasta qué hora abrís?", "De martes a domingo, de 11:30 a 00:00. Los lunes, de 18:00 a 00:00."],
       ["¿Puedo ver la carta antes?", "Sí, la carta completa está en la web, con fotos y precios."],
@@ -42,12 +44,15 @@ const e = {
     ctaText: "Escríbenos y te contestamos enseguida.",
     ctaWa: "Escribir por WhatsApp",
     ctaCall: "o llama al",
-    message: "Hola, me gustaría organizar una comida o cena de grupo en Azafrán Pérsico. Somos ... personas y sería el día ... a las ...",
+    message: "Hola, me gustaría organizar una comida o cena de grupo en Azafrán Pérsico. Somos ... personas y sería el día ... a las ... (10% de descuento para grupos)",
     homeMore: "Ver grupos y eventos",
+    offerBadge: "10% de descuento para grupos",
+    offerText: "Al organizar tu comida o cena de grupo con nosotros, tienes un *10% de descuento* en la cuenta.",
+    customText: "¿Queréis algún plato concreto, un postre especial o algo que no está en la carta? Dínoslo y lo preparamos para vosotros.",
   },
   en: {
     metaTitle: "Group dinners and company events in Barcelona",
-    metaDescription: "Company dinners, birthdays and group meals at Azafrán Pérsico, a Persian restaurant at Girona 127 in the Eixample, between Passeig de Gràcia and the Sagrada Família. Grilled kebabs and paella to share.",
+    metaDescription: "Company dinners, birthdays and group meals at Azafrán Pérsico, a Persian restaurant at Girona 127 in the Eixample, between Passeig de Gràcia and the Sagrada Família. Grilled kebabs and paella to share. 10% off for groups.",
     nav: "Groups and events",
     eyebrow: "Groups and events",
     title: "Company dinners and celebrations in the Eixample.",
@@ -68,11 +73,13 @@ const e = {
     howTitle: "How it works",
     steps: [
       ["Message us", "On WhatsApp or by phone: how many you are, which day and what time."],
-      ["We plan it with you", "We suggest the tables and the dishes and adjust them to what you need."],
+      ["We plan it with you", "We suggest the tables and the dishes. If you want a particular dish or dessert, we'll make it."],
       ["Just turn up", "You arrive and the table is ready. We take care of the rest."],
     ] as Pair[],
     faqTitle: "Questions",
     faq: [
+      ["Is there a discount for groups?", "Yes, groups and events get 10% off the bill. Just mention it when you message us."],
+      ["Can we ask for special dishes or desserts?", "Yes. Tell us what you'd like, a particular dish, a dessert or something that's not on the menu, and we'll make it for you."],
       ["How do I book for a group?", "Message us on WhatsApp at {wa} or call {phone}. Tell us how many you are, the day and the time."],
       ["What are your opening hours?", "Tuesday to Sunday, 11:30 to midnight. Mondays, 18:00 to midnight."],
       ["Can I see the menu first?", "Yes, the full menu is on the website, with photos and prices."],
@@ -83,12 +90,15 @@ const e = {
     ctaText: "Message us and we'll get back to you quickly.",
     ctaWa: "Message us on WhatsApp",
     ctaCall: "or call",
-    message: "Hi, I'd like to organise a group lunch or dinner at Azafrán Pérsico. We're ... people and it would be on ... at ...",
+    message: "Hi, I'd like to organise a group lunch or dinner at Azafrán Pérsico. We're ... people and it would be on ... at ... (10% off for groups)",
     homeMore: "See groups and events",
+    offerBadge: "10% off for groups",
+    offerText: "When you book your group lunch or dinner with us, you get *10% off* the bill.",
+    customText: "Want a particular dish, a special dessert or something that's not on the menu? Tell us and we'll make it for you.",
   },
   ca: {
     metaTitle: "Sopars d'empresa i grups a l'Eixample",
-    metaDescription: "Sopars d'empresa, aniversaris i àpats de grup a Azafrán Pérsico, restaurant persa a Girona 127 (Eixample), entre el Passeig de Gràcia i la Sagrada Família. Kebabs a la brasa i paella per compartir.",
+    metaDescription: "Sopars d'empresa, aniversaris i àpats de grup a Azafrán Pérsico, restaurant persa a Girona 127 (Eixample), entre el Passeig de Gràcia i la Sagrada Família. Kebabs a la brasa i paella per compartir. 10% de descompte per a grups.",
     nav: "Grups i esdeveniments",
     eyebrow: "Grups i esdeveniments",
     title: "Sopars d'empresa i celebracions a l'Eixample.",
@@ -109,11 +119,13 @@ const e = {
     howTitle: "Com organitzar-ho",
     steps: [
       ["Escriu-nos", "Per WhatsApp o per telèfon: quants sou, quin dia i a quina hora."],
-      ["Ho preparem amb tu", "Et proposem les taules i els plats, i ho ajustem al que necessiteu."],
+      ["Ho preparem amb tu", "Et proposem les taules i els plats. Si voleu algun plat o unes postres en concret, ho preparem."],
       ["Només cal venir", "Arribeu i la taula és a punt. De la resta ens n'encarreguem nosaltres."],
     ] as Pair[],
     faqTitle: "Preguntes freqüents",
     faq: [
+      ["Hi ha descompte per a grups?", "Sí, els grups i esdeveniments tenen un 10% de descompte al compte. Comenta-ho quan ens escriguis."],
+      ["Podem demanar plats o postres especials?", "Sí. Digueu-nos què us agradaria, un plat concret, unes postres o alguna cosa que no és a la carta, i ho preparem per a vosaltres."],
       ["Com reservo per a un grup?", "Escriu-nos per WhatsApp al {wa} o truca'ns al {phone}. Explica'ns quants sou, el dia i l'hora."],
       ["Fins a quina hora obriu?", "De dimarts a diumenge, d'11:30 a 00:00. Els dilluns, de 18:00 a 00:00."],
       ["Puc veure la carta abans?", "Sí, la carta completa és al web, amb fotos i preus."],
@@ -124,12 +136,15 @@ const e = {
     ctaText: "Escriu-nos i et contestem de seguida.",
     ctaWa: "Escriure per WhatsApp",
     ctaCall: "o truca al",
-    message: "Hola, m'agradaria organitzar un dinar o sopar de grup a Azafrán Pérsico. Som ... persones i seria el dia ... a les ...",
+    message: "Hola, m'agradaria organitzar un dinar o sopar de grup a Azafrán Pérsico. Som ... persones i seria el dia ... a les ... (10% de descompte per a grups)",
     homeMore: "Veure grups i esdeveniments",
+    offerBadge: "10% de descompte per a grups",
+    offerText: "Si organitzes el teu dinar o sopar de grup amb nosaltres, tens un *10% de descompte* al compte.",
+    customText: "Voleu algun plat concret, unes postres especials o alguna cosa que no és a la carta? Digueu-nos-ho i ho preparem per a vosaltres.",
   },
   fr: {
     metaTitle: "Dîners d'entreprise et repas de groupe à Barcelone",
-    metaDescription: "Dîners d'entreprise, anniversaires et repas de groupe chez Azafrán Pérsico, restaurant persan au 127 Girona (Eixample), entre le Passeig de Gràcia et la Sagrada Família. Kebabs grillés et paella à partager.",
+    metaDescription: "Dîners d'entreprise, anniversaires et repas de groupe chez Azafrán Pérsico, restaurant persan au 127 Girona (Eixample), entre le Passeig de Gràcia et la Sagrada Família. Kebabs grillés et paella à partager. 10 % de remise pour les groupes.",
     nav: "Groupes et événements",
     eyebrow: "Groupes et événements",
     title: "Dîners d'entreprise et fêtes dans l'Eixample.",
@@ -150,11 +165,13 @@ const e = {
     howTitle: "Comment ça marche",
     steps: [
       ["Écrivez-nous", "Sur WhatsApp ou par téléphone : combien vous êtes, quel jour et à quelle heure."],
-      ["On prépare avec vous", "On vous propose les tables et les plats, et on adapte selon vos besoins."],
+      ["On prépare avec vous", "On vous propose les tables et les plats. Si vous voulez un plat ou un dessert précis, on le prépare."],
       ["Il ne reste qu'à venir", "Vous arrivez, la table est prête. On s'occupe du reste."],
     ] as Pair[],
     faqTitle: "Questions fréquentes",
     faq: [
+      ["Y a-t-il une remise pour les groupes ?", "Oui, les groupes et événements ont 10 % de remise sur l'addition. Précisez-le quand vous nous écrivez."],
+      ["Peut-on demander des plats ou desserts spéciaux ?", "Oui. Dites-nous ce qui vous ferait plaisir, un plat précis, un dessert ou quelque chose qui n'est pas à la carte, et on le prépare pour vous."],
       ["Comment réserver pour un groupe ?", "Écrivez-nous sur WhatsApp au {wa} ou appelez le {phone}. Dites-nous combien vous êtes, le jour et l'heure."],
       ["Quels sont vos horaires ?", "Du mardi au dimanche, de 11h30 à minuit. Le lundi, de 18h à minuit."],
       ["Puis-je voir la carte avant ?", "Oui, toute la carte est sur le site, avec photos et prix."],
@@ -165,12 +182,15 @@ const e = {
     ctaText: "Écrivez-nous, on vous répond vite.",
     ctaWa: "Écrire sur WhatsApp",
     ctaCall: "ou appelez le",
-    message: "Bonjour, j'aimerais organiser un déjeuner ou un dîner de groupe chez Azafrán Pérsico. Nous serions ... personnes, le ... à ...",
+    message: "Bonjour, j'aimerais organiser un déjeuner ou un dîner de groupe chez Azafrán Pérsico. Nous serions ... personnes, le ... à ... (10 % de remise pour les groupes)",
     homeMore: "Voir groupes et événements",
+    offerBadge: "10 % de remise pour les groupes",
+    offerText: "Quand vous organisez votre repas de groupe chez nous, vous avez *10 % de remise* sur l'addition.",
+    customText: "Vous voulez un plat précis, un dessert spécial ou quelque chose qui n'est pas à la carte ? Dites-le-nous et on le prépare pour vous.",
   },
   fa: {
     metaTitle: "جشن تولد و مهمانی گروهی در رستوران ایرانی بارسلونا",
-    metaDescription: "جشن تولد، شام شرکتی و مهمانی‌های خانوادگی در Azafrán Pérsico، رستوران ایرانی در خیابان جیرونا ۱۲۷ در محله‌ی اشامپله‌ی بارسلونا، بین پاسئو د گراسیا و ساگرادا فامیلیا. کباب و پائلا برای دورهمی.",
+    metaDescription: "جشن تولد، شام شرکتی و مهمانی‌های خانوادگی در Azafrán Pérsico، رستوران ایرانی در خیابان جیرونا ۱۲۷ در محله‌ی اشامپله‌ی بارسلونا، بین پاسئو د گراسیا و ساگرادا فامیلیا. کباب و پائلا برای دورهمی. ۱۰٪ تخفیف برای گروه‌ها.",
     nav: "مهمانی و گروه",
     eyebrow: "مهمانی و گروه",
     title: "جشن، دورهمی و شام شرکتی در بارسلونا.",
@@ -191,11 +211,13 @@ const e = {
     howTitle: "چطور رزرو کنیم",
     steps: [
       ["به ما پیام بدهید", "در واتس‌اپ یا با تلفن: چند نفرید، چه روزی و چه ساعتی."],
-      ["با هم برنامه می‌ریزیم", "میزها و غذاها را پیشنهاد می‌دهیم و طبق نیاز شما تنظیم می‌کنیم."],
+      ["با هم برنامه می‌ریزیم", "میزها و غذاها را پیشنهاد می‌دهیم. اگر غذا یا دسر خاصی بخواهید، برایتان آماده می‌کنیم."],
       ["فقط تشریف بیاورید", "وقتی می‌رسید میز آماده است. بقیه‌اش با ما."],
     ] as Pair[],
     faqTitle: "سؤال‌های رایج",
     faq: [
+      ["برای گروه‌ها تخفیف دارید؟", "بله، گروه‌ها و مهمانی‌ها ۱۰٪ تخفیف روی صورت‌حساب دارند. موقع پیام دادن به ما بگویید."],
+      ["می‌توانیم غذا یا دسر خاصی سفارش بدهیم؟", "بله. بگویید چه می‌خواهید، یک غذای خاص، دسر یا چیزی که در منو نیست، تا برایتان آماده کنیم."],
       ["چطور برای یک گروه رزرو کنم؟", "در واتس‌اپ به شماره‌ی {wa} پیام بدهید یا با {phone} تماس بگیرید. بگویید چند نفرید، چه روزی و چه ساعتی."],
       ["ساعت کاری شما چیست؟", "سه‌شنبه تا یکشنبه از ۱۱:۳۰ تا ۰۰:۰۰. دوشنبه‌ها از ۱۸:۰۰ تا ۰۰:۰۰."],
       ["می‌توانم منو را از قبل ببینم؟", "بله، منوی کامل با عکس و قیمت در سایت هست."],
@@ -206,8 +228,11 @@ const e = {
     ctaText: "پیام بدهید، زود جواب می‌دهیم.",
     ctaWa: "پیام در واتس‌اپ",
     ctaCall: "یا تماس با",
-    message: "سلام، می‌خواهم یک ناهار یا شام گروهی در Azafrán Pérsico رزرو کنم. ... نفر هستیم، برای روز ... ساعت ...",
+    message: "سلام، می‌خواهم یک ناهار یا شام گروهی در Azafrán Pérsico رزرو کنم. ... نفر هستیم، برای روز ... ساعت ... (۱۰٪ تخفیف گروهی)",
     homeMore: "مهمانی و گروه",
+    offerBadge: "۱۰٪ تخفیف برای گروه‌ها",
+    offerText: "وقتی ناهار یا شام گروهی‌تان را با ما برگزار کنید، *۱۰٪ تخفیف* روی صورت‌حساب دارید.",
+    customText: "غذای خاصی می‌خواهید، دسر مخصوص یا چیزی که در منو نیست؟ به ما بگویید تا برایتان آماده کنیم.",
   },
 };
 

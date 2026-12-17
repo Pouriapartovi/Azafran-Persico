@@ -179,6 +179,7 @@ export function Events() {
               <p className="eyebrow mb-3">{x.eventsEyebrow}</p>
               <h2 className="font-display text-[clamp(2rem,1.3rem+2.4vw,3.6rem)] font-light leading-[1.05]"><Accent text={x.eventsTitle} /></h2>
               <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">{x.eventsText}</p>
+              <p className="mt-5 inline-flex items-center gap-2 bg-saffron px-4 py-2 text-[0.95rem] text-[#FFFDF9]">{eventsText(locale).offerBadge}</p>
               <ul className="mt-7 divide-y divide-line border-y border-line">
                 {x.eventsItems.map(([title, text]) => (
                   <li key={title} className="flex gap-4 py-4">
