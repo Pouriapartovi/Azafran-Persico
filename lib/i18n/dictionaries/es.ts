@@ -2,11 +2,11 @@ import type { Dictionary } from "./en";
 
 export const es: Dictionary = {
   meta: {
-    siteTitle: "Restaurante persa en el Eixample, Barcelona · Azafrán Pérsico",
-    description: "Restaurante persa en el Eixample, entre Passeig de Gràcia y la Sagrada Família. Kebabs a la brasa con arroz al azafrán, tapas y paella. Reserva por WhatsApp.",
-    menu: "Carta: kebabs persas, tapas y paella",
+    siteTitle: "Restaurante persa en Barcelona: kebab kubideh y azafrán · Azafrán Pérsico",
+    description: "Restaurante persa en el Eixample de Barcelona, entre Passeig de Gràcia y la Sagrada Família. Kebabs a la brasa con arroz al azafrán de Irán, pollo al azafrán, tapas y paella. Reserva por WhatsApp.",
+    menu: "Carta: kebabs persas, arroz al azafrán, tapas y paella",
     menuDescription: "Kebab kubideh, plato Soltani, pollo al azafrán, tapas, ensaladas healthy, carnes y paella de marisco. Toda la carta con fotos y precios con IVA.",
-    story: "Cocina iraní, de Teherán a Barcelona",
+    story: "Azafrán de Irán y cocina de Teherán, en Barcelona",
     storyDescription: "Una familia que tuvo restaurantes en Teherán y ahora cocina en el Eixample: hospitalidad persa con producto mediterráneo y azafrán de Irán.",
     reservations: "Reservar mesa: grupos y cenas de empresa",
     reservationsDescription: "Reserva mesa en Azafrán Pérsico (Girona 127, Eixample). Mesas para grupos, cumpleaños y cenas de empresa. Abierto todos los días; los lunes desde las 18:00.",

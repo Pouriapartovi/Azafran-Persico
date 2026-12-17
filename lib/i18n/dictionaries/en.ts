@@ -1,11 +1,11 @@
 // English. Every other language file must have exactly the same keys (TypeScript checks this).
 export const en = {
   meta: {
-    siteTitle: "Persian Restaurant in Eixample, Barcelona · Azafrán Pérsico",
-    description: "Persian restaurant in Barcelona's Eixample, between Passeig de Gràcia and the Sagrada Família. Charcoal kebabs with saffron rice, tapas and seafood paella.",
-    menu: "Menu & prices: Persian kebabs, tapas, paella",
+    siteTitle: "Persian Restaurant in Barcelona: Kubideh Kebab & Saffron · Azafrán Pérsico",
+    description: "Persian restaurant in Barcelona's Eixample, between Passeig de Gràcia and the Sagrada Família. Charcoal kebabs with Iranian saffron rice, saffron chicken, tapas and paella. Book on WhatsApp.",
+    menu: "Menu & prices: Persian kebabs, saffron rice, tapas, paella",
     menuDescription: "Kubideh kebab, the Soltani plate, saffron chicken, tapas, healthy salads, steaks and seafood paella. The full menu with photos and prices incl. VAT.",
-    story: "Iranian cooking, from Tehran to Barcelona",
+    story: "Iranian saffron and Tehran cooking, in Barcelona",
     storyDescription: "A family that ran restaurants in Tehran, now cooking in Barcelona's Eixample: Persian hospitality with Mediterranean ingredients and saffron from Iran.",
     reservations: "Book a table: groups & company dinners",
     reservationsDescription: "Book a table at Azafrán Pérsico (Girona 127, Eixample). Tables for groups, birthdays and company dinners. Open every day, Mondays from 18:00.",
