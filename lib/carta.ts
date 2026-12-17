@@ -146,7 +146,7 @@ export const DISHES: Dish[] = [
   // Seafood
   { id: "paella", section: "mariscos", photo: "paella", price: 16, badge: "pop",
     name: ["Paella de marisco", "Seafood paella", "Paella de marisc", "Paella aux fruits de mer", "پائلای غذاهای دریایی"],
-    desc: ["Para 1 persona (16 €) o para 2 (28,90 €).", "For 1 person (€16) or for 2 (€28.90).", "Per a 1 persona (16 €) o per a 2 (28,90 €).", "Pour 1 personne (16 €) ou pour 2 (28,90 €).", "برای ۱ نفر (۱۶ یورو) یا ۲ نفر (۲۸٫۹۰ یورو)."],
+    desc: ["Arroz con marisco y azafrán. Para 1 persona (16 €) o para 2 (28,90 €).", "Seafood rice made with saffron. For 1 person (€16) or for 2 (€28.90).", "Arròs amb marisc i safrà. Per a 1 persona (16 €) o per a 2 (28,90 €).", "Riz aux fruits de mer et au safran. Pour 1 personne (16 €) ou pour 2 (28,90 €).", "برنج با غذاهای دریایی و زعفران. برای ۱ نفر (۱۶ یورو) یا ۲ نفر (۲۸٫۹۰ یورو)."],
     options: { ask: "size", list: [
       { key: "1", label: ["1 persona", "1 person", "1 persona", "1 personne", "۱ نفر"], price: 16 },
       { key: "2", label: ["2 personas", "2 people", "2 persones", "2 personnes", "۲ نفر"], price: 28.9 },
