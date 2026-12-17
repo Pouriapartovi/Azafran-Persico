@@ -21,7 +21,7 @@ export default function ReservationsPage({ params }: { params: { locale: string 
   const b = extra(params.locale).book;
   return (
     <>
-      <PageHero eyebrow={r.eyebrow} title={r.title} image="/images/bg-kubideh.jpg" alt={r.heroAlt} position="50% 60%" />
+      <PageHero eyebrow={r.eyebrow} title={r.title} image="/images/bg-kubideh-2.jpg" alt={r.heroAlt} position="50% 70%" />
       <section className="container grid gap-16 py-20 md:grid-cols-12 md:py-32">
         <Reveal className="md:col-span-4">
           <p className="eyebrow mb-5">{r.goodToKnow}</p>

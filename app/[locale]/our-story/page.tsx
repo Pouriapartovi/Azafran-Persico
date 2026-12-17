@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
 
 // Photo for each chapter, in the same order as the chapters in the dictionaries.
 const chapterPhotos = [
-  { image: "/images/bg-kubideh.jpg", position: "45% 50%", shape: "aspect-[4/3]" },
+  { image: "/images/bg-kubideh-2.jpg", position: "50% 55%", shape: "aspect-[4/3]" },
   { image: "/images/kebab-mixto.jpg", position: "50% 70%", shape: "aspect-[4/5]" },
   { image: "/images/paella.jpg", position: "50% 50%", shape: "aspect-[4/3]" },
 ];
