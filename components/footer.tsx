@@ -14,6 +14,7 @@ export function Footer() {
     { href: "/menu", label: t.nav.menu },
     { href: "/journal", label: x.nav.journal },
     { href: "/our-story", label: t.nav.story },
+    { href: "/eventos", label: x.home.eventsEyebrow },
     { href: "/contact", label: t.nav.contact },
     { href: "/reservations", label: t.footer.reservations },
   ];

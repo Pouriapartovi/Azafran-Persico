@@ -9,6 +9,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { LocaleProvider } from "@/components/locale-provider";
 import { alternates, dirOf, getDictionary, isLocale, locales, ogLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 const display = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -67,6 +68,7 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
           <Footer />
         </LocaleProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <SiteAnalytics />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@vercel/analytics/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -47,6 +48,7 @@ export function ReservationForm() {
     const url = `${site.phone.whatsapp}?text=${encodeURIComponent(text)}`;
     setWaUrl(url);
     window.open(url, "_blank", "noopener");
+    track("Booking form sent", { people: String(r.people) });
     setStatus("sent");
     requestAnimationFrame(() => document.getElementById("booking-sent")?.scrollIntoView({ behavior: "smooth", block: "center" }));
     fetch("/api/reservations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(() => {});

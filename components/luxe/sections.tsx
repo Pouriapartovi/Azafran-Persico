@@ -10,6 +10,7 @@ import { Accent } from "../accent";
 import { SaffronScatter } from "./saffron-scatter";
 import { Lightbox, GALLERY } from "./gallery";
 import { extra } from "@/lib/i18n/extra";
+import { eventsText } from "@/lib/i18n/events";
 import { localHref } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
@@ -186,9 +187,14 @@ export function Events() {
                   </li>
                 ))}
               </ul>
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="ulink mt-7 text-[1.05rem]">
-                {x.eventsCta} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
-              </a>
+              <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="ulink text-[1.05rem]">
+                  {x.eventsCta} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                </a>
+                <Link href={localHref(locale, "/eventos")} className="ulink text-[1.05rem] text-ink-soft">
+                  {eventsText(locale).homeMore} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                </Link>
+              </div>
             </div>
           </Rise>
         </div>

@@ -26,7 +26,7 @@ export function Nav() {
     { href: "/", label: t.nav.home },
     { href: "/menu", label: t.nav.menu },
     { href: "/journal", label: x.nav.journal },
-    { href: "/#eventos", label: x.home.eventsEyebrow },
+    { href: "/eventos", label: x.home.eventsEyebrow },
     { href: "/our-story", label: t.nav.story },
     { href: "/reservations", label: t.nav.book },
     { href: "/contact", label: t.nav.contact },
