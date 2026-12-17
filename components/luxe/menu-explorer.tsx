@@ -32,6 +32,7 @@ export function MenuExplorer() {
         <div>
           <p className="eyebrow mb-3">{x.menuEyebrow}</p>
           <h2 id="carta-title" className="font-display text-[clamp(2.6rem,1.4rem+3.6vw,5rem)] font-light leading-[1]"><Accent text={x.menuTitle} /></h2>
+          <p className="mt-5 max-w-2xl text-[1.1rem] leading-relaxed text-ink-soft">{x.menuText}</p>
         </div>
 
         {/* Each tile opens the full menu at that section. */}

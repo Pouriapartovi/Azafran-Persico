@@ -2,7 +2,7 @@ import type { Dictionary } from "./en";
 
 export const fr: Dictionary = {
   meta: {
-    siteTitle: "Restaurant persan à Barcelone : kebab koubideh et safran · Azafrán Pérsico",
+    siteTitle: "Restaurant persan à Barcelone : kebabs persans et safran · Azafrán Pérsico",
     description: "Restaurant persan dans l'Eixample de Barcelone, entre le Passeig de Gràcia et la Sagrada Família. Kebabs grillés au riz safrané d'Iran, poulet au safran, tapas et paella. Réservation sur WhatsApp.",
     menu: "Carte : kebabs persans, riz au safran, tapas et paella",
     menuDescription: "Kebab koubideh, assiette Soltani, poulet au safran, tapas, salades healthy, viandes et paella aux fruits de mer. Toute la carte avec photos et prix TTC.",
