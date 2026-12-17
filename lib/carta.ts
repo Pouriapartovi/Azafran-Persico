@@ -49,7 +49,7 @@ const FILL_CROQ: Option[] = [
 
 export const DISHES: Dish[] = [
   // Kebabs
-  { id: "kubideh", section: "especiales", photo: "kubideh", persian: true, price: 23, badge: "top", note: "srv",
+  { id: "kubideh", section: "especiales", photo: "kubideh-2", persian: true, price: 23, badge: "top", note: "srv",
     name: ["Pincho de carne picada y arroz con azafrán (Kebab Kubideh)", "Kubideh kebab: minced beef skewer with saffron rice", "Pinxo de vedella picada amb arròs al safrà (Kebab Kubideh)", "Kebab koubideh : brochette de bœuf haché, riz au safran", "کباب کوبیده با چلو زعفرانی"],
     desc: ["250 g de ternera picada especiada, con arroz al azafrán y tomate asado.", "250 g of spiced minced beef with saffron rice and roasted tomato.", "250 g de vedella picada especiada, amb arròs al safrà i tomàquet rostit.", "250 g de bœuf haché épicé, riz au safran et tomate grillée.", "۲۵۰ گرم گوشت چرخ‌کرده‌ی گوساله با ادویه، چلو زعفرانی و گوجه‌ی کبابی."] },
   { id: "k-solom", section: "especiales", photo: "pincho-solomillo", persian: true, price: 21, note: "srv",
@@ -72,7 +72,7 @@ export const DISHES: Dish[] = [
   { id: "p-az", section: "pollo", photo: "pollo-azafran", persian: true, price: 18.9, badge: "top",
     name: ["Pollo al azafrán y arroz con azafrán", "Saffron chicken with saffron rice", "Pollastre al safrà amb arròs al safrà", "Poulet au safran, riz au safran", "مرغ زعفرانی با چلو زعفرانی"],
     desc: ["Pollo marinado en azafrán, con arroz al azafrán.", "Saffron-marinated chicken with saffron rice.", "Pollastre marinat al safrà, amb arròs al safrà.", "Poulet mariné au safran, avec riz au safran.", "مرغ خوابانده در زعفران، با چلو زعفرانی."] },
-  { id: "p-pin", section: "pollo", photo: "pincho-pollo", persian: true, price: 19, badge: "pop", note: "srv",
+  { id: "p-pin", section: "pollo", photo: "pincho-pollo-2", persian: true, price: 19, badge: "pop", note: "srv",
     name: ["Pincho de pollo al azafrán y arroz con azafrán", "Saffron chicken skewer with saffron rice", "Pinxo de pollastre al safrà amb arròs al safrà", "Brochette de poulet au safran, riz au safran", "جوجه‌کباب زعفرانی با چلو زعفرانی"],
     desc: ["250 g de pollo marinado en azafrán, con arroz al azafrán y tomate asado.", "250 g of saffron-marinated chicken with saffron rice and roasted tomato.", "250 g de pollastre marinat al safrà amb arròs al safrà i tomàquet rostit.", "250 g de poulet mariné au safran, riz au safran et tomate grillée.", "۲۵۰ گرم جوجه‌ی زعفرانی با چلو زعفرانی و گوجه‌ی کبابی."] },
   { id: "p-cat", section: "pollo", photo: "pollo-catalana-plato", price: 18.9,
