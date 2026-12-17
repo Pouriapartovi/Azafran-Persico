@@ -14,7 +14,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 // One real photo for each category, on its own wooden table.
 const COVER: Record<string, string | undefined> = {
-  tapas: "/img/dishes/bravas.jpg", entrantes: "/img/dishes/olivie.jpg", ensaladas: "/img/dishes/ens-pollo-mozz.jpg",
+  tapas: "/img/dishes/bravas.jpg", entrantes: "/img/dishes/olivie-cover.jpg", ensaladas: "/img/dishes/ens-pollo-mozz.jpg",
   pollo: "/img/dishes/pollo-azafran.jpg", carnes: "/img/place/chuleton-top.jpg", especiales: "/img/dishes/soltani.jpg",
   pescados: "/img/dishes/pescado-dia.jpg", mariscos: "/img/dishes/paella.jpg", postres: undefined,
 };
