@@ -1,7 +1,7 @@
 // English. Every other language file must have exactly the same keys (TypeScript checks this).
 export const en = {
   meta: {
-    siteTitle: "Persian Restaurant in Barcelona: Kebabs & Saffron Rice · Azafrán Pérsico",
+    siteTitle: "Persian Restaurant in Barcelona: Kebabs & Saffron · Azafrán Pérsico",
     description: "Persian restaurant in Barcelona's Eixample, between Passeig de Gràcia and the Sagrada Família. Charcoal kebabs with Iranian saffron rice, saffron chicken, tapas and paella. Book on WhatsApp.",
     menu: "Menu & prices: Persian kebabs, saffron rice, tapas, paella",
     menuDescription: "Kubideh kebab, the Soltani plate, saffron chicken, tapas, healthy salads, steaks and seafood paella. The full menu with photos and prices incl. VAT.",
