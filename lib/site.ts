@@ -24,8 +24,10 @@ export const site = {
   // TODO: add the restaurant's email address once confirmed.
   email: "",
   instagram: { handle: "@azafran_persico", url: "https://www.instagram.com/azafran_persico/" },
-  mapsLink: "https://maps.google.com/?q=Azafr%C3%A1n+P%C3%A9rsico,+Carrer+de+Girona+127,+08037+Barcelona",
-  mapsEmbed: "https://www.google.com/maps?q=Carrer+de+Girona+127,+08037+Barcelona&z=16&output=embed",
+  // The restaurant's own Google Business Profile link, so "Cómo llegar" opens our listing, not just the street address.
+  mapsLink: "https://share.google/m4vY4dTAqu8SILDt8",
+  // Searching by name + address makes the embedded map show the restaurant listing instead of a bare address pin.
+  mapsEmbed: "https://www.google.com/maps?q=Azafr%C3%A1n+P%C3%A9rsico,+Carrer+de+Girona+127,+08037+Barcelona&z=17&output=embed",
   rating: "4.8", // shown until live Google data is connected
 } as const;
 

@@ -14,7 +14,7 @@ export function SiteAnalytics() {
       const page = window.location.pathname;
       if (href.includes("wa.me/")) track("WhatsApp click", { page });
       else if (href.startsWith("tel:")) track("Phone click", { page });
-      else if (href.includes("google.com/maps") || href.includes("maps.app.goo.gl")) track("Directions click", { page });
+      else if (href.includes("google.com/maps") || href.includes("maps.app.goo.gl") || href.includes("share.google")) track("Directions click", { page });
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
