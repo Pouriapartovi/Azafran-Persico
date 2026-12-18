@@ -21,6 +21,14 @@ export type Dish = {
   note?: "sal" | "srv";
   badge?: Badge;
   options?: { ask: "filling" | "size"; list: Option[] };
+  // Optional sub-heading inside a section, e.g. sides and desserts share one section.
+  sub?: "sides" | "desserts";
+};
+
+// Sub-headings shown inside a section on the menu page (the home page keeps one tile per section).
+export const SUBS: Record<NonNullable<Dish["sub"]>, L> = {
+  sides: ["Acompañamientos persas", "Persian sides", "Acompanyaments perses", "Accompagnements persans", "مخلفات"],
+  desserts: ["Postres", "Desserts", "Postres", "Desserts", "دسر"],
 };
 
 export const SECTIONS: { id: string; name: L }[] = [
@@ -155,21 +163,21 @@ export const DISHES: Dish[] = [
     desc: ["Con salsa tártara.", "With tartare sauce.", "Amb salsa tàrtara.", "Avec sauce tartare.", "با سس تارتار."] },
   { id: "gambones", section: "mariscos", photo: "gambones", price: 26.9, name: ["Gambones a la plancha", "Grilled king prawns", "Gambes a la planxa", "Gambas à la plancha", "میگوی درشت کبابی"] },
   // Persian sides
-  { id: "mast", section: "postres", persian: true, price: 2.5, name: ["Yogur persa (mast)", "Persian yogurt (mast)", "Iogurt persa (mast)", "Yaourt persan (mast)", "ماست"] },
-  { id: "mast-khiar", section: "postres", persian: true, price: 3, name: ["Yogur con pepino (mast-o-khiar)", "Yogurt with cucumber (mast-o-khiar)", "Iogurt amb cogombre (mast-o-khiar)", "Yaourt au concombre (mast-o-khiar)", "ماست و خیار"] },
-  { id: "mast-bademjan", section: "postres", persian: true, price: 3, name: ["Yogur con berenjena (mast-o-bademjan)", "Yogurt with aubergine (mast-o-bademjan)", "Iogurt amb albergínia (mast-o-bademjan)", "Yaourt à l'aubergine (mast-o-bademjan)", "ماست بادمجان"] },
-  { id: "shirazi", section: "postres", persian: true, price: 3, name: ["Ensalada Shirazi", "Shirazi salad", "Amanida Shirazi", "Salade shirazi", "سالاد شیرازی"],
+  { id: "mast", section: "postres", sub: "sides", persian: true, price: 2.5, name: ["Yogur persa (mast)", "Persian yogurt (mast)", "Iogurt persa (mast)", "Yaourt persan (mast)", "ماست"] },
+  { id: "mast-khiar", section: "postres", sub: "sides", persian: true, price: 3, name: ["Yogur con pepino (mast-o-khiar)", "Yogurt with cucumber (mast-o-khiar)", "Iogurt amb cogombre (mast-o-khiar)", "Yaourt au concombre (mast-o-khiar)", "ماست و خیار"] },
+  { id: "mast-bademjan", section: "postres", sub: "sides", persian: true, price: 3, name: ["Yogur con berenjena (mast-o-bademjan)", "Yogurt with aubergine (mast-o-bademjan)", "Iogurt amb albergínia (mast-o-bademjan)", "Yaourt à l'aubergine (mast-o-bademjan)", "ماست بادمجان"] },
+  { id: "shirazi", section: "postres", sub: "sides", persian: true, price: 3, name: ["Ensalada Shirazi", "Shirazi salad", "Amanida Shirazi", "Salade shirazi", "سالاد شیرازی"],
     desc: ["Tomate, pepino y cebolla picados, con limón.", "Chopped tomato, cucumber and onion with lemon.", "Tomàquet, cogombre i ceba tallats, amb llimona.", "Tomate, concombre et oignon hachés, au citron.", "گوجه، خیار و پیاز خردشده با آب‌لیمو."] },
-  { id: "torshi-felfel", section: "postres", persian: true, price: 3, name: ["Pimientos encurtidos (torshi)", "Pickled peppers (torshi)", "Pebrots en vinagre (torshi)", "Piments marinés (torshi)", "ترشی فلفل"] },
-  { id: "sir-torshi", section: "postres", persian: true, price: 5, name: ["Ajo encurtido (sir torshi)", "Pickled garlic (sir torshi)", "All en vinagre (sir torshi)", "Ail mariné (sir torshi)", "سیرترشی"] },
+  { id: "torshi-felfel", section: "postres", sub: "sides", persian: true, price: 3, name: ["Pimientos encurtidos (torshi)", "Pickled peppers (torshi)", "Pebrots en vinagre (torshi)", "Piments marinés (torshi)", "ترشی فلفل"] },
+  { id: "sir-torshi", section: "postres", sub: "sides", persian: true, price: 5, name: ["Ajo encurtido (sir torshi)", "Pickled garlic (sir torshi)", "All en vinagre (sir torshi)", "Ail mariné (sir torshi)", "سیرترشی"] },
   // Desserts
-  { id: "mousse", section: "postres", price: 6.5, name: ["Mousse de chocolate", "Chocolate mousse", "Mousse de xocolata", "Mousse au chocolat", "موس شکلات"],
+  { id: "mousse", section: "postres", sub: "desserts", price: 6.5, name: ["Mousse de chocolate", "Chocolate mousse", "Mousse de xocolata", "Mousse au chocolat", "موس شکلات"],
     desc: ["Con frutos secos.", "With nuts.", "Amb fruits secs.", "Aux fruits secs.", "با مغزها."] },
-  { id: "tarta", section: "postres", price: 5.5, name: ["Tarta de queso", "Cheesecake", "Pastís de formatge", "Cheesecake", "چیزکیک"],
+  { id: "tarta", section: "postres", sub: "desserts", price: 5.5, name: ["Tarta de queso", "Cheesecake", "Pastís de formatge", "Cheesecake", "چیزکیک"],
     desc: ["Casera.", "Homemade.", "Casolà.", "Fait maison.", "خانگی."] },
-  { id: "crema", section: "postres", price: 5, name: ["Crema catalana", "Crema catalana", "Crema catalana", "Crème catalane", "کرم کاتالان"],
+  { id: "crema", section: "postres", sub: "desserts", price: 5, name: ["Crema catalana", "Crema catalana", "Crema catalana", "Crème catalane", "کرم کاتالان"],
     desc: ["Crema con azúcar caramelizado.", "Custard with caramelised sugar.", "Crema amb sucre cremat.", "Crème au sucre caramélisé.", "کرم با شکر کاراملی."] },
-  { id: "bizcocho", section: "postres", price: 4.5, name: ["Bizcocho", "Sponge cake", "Pa de pessic", "Gâteau moelleux", "کیک اسفنجی"],
+  { id: "bizcocho", section: "postres", sub: "desserts", price: 4.5, name: ["Bizcocho", "Sponge cake", "Pa de pessic", "Gâteau moelleux", "کیک اسفنجی"],
     desc: ["Con naranjas confitadas.", "With candied oranges.", "Amb taronges confitades.", "Aux oranges confites.", "با پرتقال شکرپوش."] },
 ];
 

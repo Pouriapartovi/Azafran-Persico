@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, Search, Star, X } from "lucide-react";
 import { useLocale } from "../locale-provider";
 import { extra } from "@/lib/i18n/extra";
-import { DISHES, DRINKS, DRINK_GROUPS, DRINK_SECTIONS, NOTES, SECTIONS, dishPhoto, price, tr, type Dish, type Drink, type Option } from "@/lib/carta";
+import { DISHES, DRINKS, DRINK_GROUPS, DRINK_SECTIONS, NOTES, SECTIONS, SUBS, dishPhoto, price, tr, type Dish, type Drink, type Option } from "@/lib/carta";
 import { cn } from "@/lib/utils";
 
 // Badges sit next to the dish name, each kind in its own colour.
@@ -180,14 +180,28 @@ export function Carta() {
           {mode === "food" ? (
             SECTIONS.map((s) => {
               const list = DISHES.filter((d) => d.section === s.id);
+              // Sections with sub-headings (sides / desserts) are split into labelled groups.
+              const groups = list.some((d) => d.sub)
+                ? (Object.keys(SUBS) as (keyof typeof SUBS)[]).map((k) => ({ key: k as string, label: tr(SUBS[k], locale), items: list.filter((d) => d.sub === k) })).filter((g) => g.items.length)
+                : [{ key: "all", label: "", items: list }];
               return (
                 <section key={s.id} id={s.id} className="scroll-mt-40 pt-16 md:pt-24" aria-labelledby={`h-${s.id}`}>
                   <div className="mb-6 flex items-end gap-5">
                     <motion.h2 id={`h-${s.id}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.8, ease: EASE }} className="font-display text-[clamp(2.2rem,1.4rem+2.4vw,3.6rem)] font-light leading-none text-ink">{tr(s.name, locale)}</motion.h2>
                     <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, ease: EASE, delay: 0.2 }} className="mb-2 h-px flex-1 origin-[0%] bg-line rtl:origin-[100%]" />
                   </div>
+                  {groups.map((g) => (
+                  <div key={g.key} className={g.label ? "mt-12 first:mt-6" : undefined}>
+                  {g.label && (
+                    <h3 className="mb-1 flex items-center gap-3 font-display text-[clamp(1.5rem,1.2rem+0.9vw,2rem)] font-light text-accent">
+                      <span className="h-2.5 w-2.5 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
+                      {g.label}
+                      <span className="text-[0.95rem] text-ink-soft">({g.items.length.toLocaleString(locale === "fa" ? "fa-IR" : "en")})</span>
+                      <span className="h-px flex-1 bg-accent/30" aria-hidden="true" />
+                    </h3>
+                  )}
                   <ul className="grid gap-x-12 md:grid-cols-2">
-                    {list.map((d, di) => {
+                    {g.items.map((d, di) => {
                       const name = tr(d.name, locale);
                       const photo = dishPhoto(d.photo);
                       return (
@@ -221,6 +235,8 @@ export function Carta() {
                       );
                     })}
                   </ul>
+                  </div>
+                  ))}
                 </section>
               );
             })
