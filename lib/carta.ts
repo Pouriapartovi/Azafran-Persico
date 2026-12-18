@@ -32,7 +32,7 @@ export const SECTIONS: { id: string; name: L }[] = [
   { id: "especiales", name: ["Platos especiales", "Special dishes", "Plats especials", "Plats signature", "غذاهای ویژه"] },
   { id: "pescados", name: ["Pescados", "Fish", "Peixos", "Poissons", "ماهی"] },
   { id: "mariscos", name: ["Mariscos", "Seafood", "Marisc", "Fruits de mer", "غذاهای دریایی"] },
-  { id: "postres", name: ["Postres", "Desserts", "Postres", "Desserts", "دسر"] },
+  { id: "postres", name: ["Acompañamientos y postres", "Sides and desserts", "Acompanyaments i postres", "Accompagnements et desserts", "مخلفات و دسر"] },
 ];
 
 export const NOTES: Record<"sal" | "srv", L> = {
@@ -154,6 +154,14 @@ export const DISHES: Dish[] = [
   { id: "fish", section: "pescados", photo: "fish-and-chips", price: 18.8, name: same("Fish & chips"),
     desc: ["Con salsa tártara.", "With tartare sauce.", "Amb salsa tàrtara.", "Avec sauce tartare.", "با سس تارتار."] },
   { id: "gambones", section: "mariscos", photo: "gambones", price: 26.9, name: ["Gambones a la plancha", "Grilled king prawns", "Gambes a la planxa", "Gambas à la plancha", "میگوی درشت کبابی"] },
+  // Persian sides
+  { id: "mast", section: "postres", persian: true, price: 2.5, name: ["Yogur persa (mast)", "Persian yogurt (mast)", "Iogurt persa (mast)", "Yaourt persan (mast)", "ماست"] },
+  { id: "mast-khiar", section: "postres", persian: true, price: 3, name: ["Yogur con pepino (mast-o-khiar)", "Yogurt with cucumber (mast-o-khiar)", "Iogurt amb cogombre (mast-o-khiar)", "Yaourt au concombre (mast-o-khiar)", "ماست و خیار"] },
+  { id: "mast-bademjan", section: "postres", persian: true, price: 3, name: ["Yogur con berenjena (mast-o-bademjan)", "Yogurt with aubergine (mast-o-bademjan)", "Iogurt amb albergínia (mast-o-bademjan)", "Yaourt à l'aubergine (mast-o-bademjan)", "ماست بادمجان"] },
+  { id: "shirazi", section: "postres", persian: true, price: 3, name: ["Ensalada Shirazi", "Shirazi salad", "Amanida Shirazi", "Salade shirazi", "سالاد شیرازی"],
+    desc: ["Tomate, pepino y cebolla picados, con limón.", "Chopped tomato, cucumber and onion with lemon.", "Tomàquet, cogombre i ceba tallats, amb llimona.", "Tomate, concombre et oignon hachés, au citron.", "گوجه، خیار و پیاز خردشده با آب‌لیمو."] },
+  { id: "torshi-felfel", section: "postres", persian: true, price: 3, name: ["Pimientos encurtidos (torshi)", "Pickled peppers (torshi)", "Pebrots en vinagre (torshi)", "Piments marinés (torshi)", "ترشی فلفل"] },
+  { id: "sir-torshi", section: "postres", persian: true, price: 5, name: ["Ajo encurtido (sir torshi)", "Pickled garlic (sir torshi)", "All en vinagre (sir torshi)", "Ail mariné (sir torshi)", "سیرترشی"] },
   // Desserts
   { id: "mousse", section: "postres", price: 6.5, name: ["Mousse de chocolate", "Chocolate mousse", "Mousse de xocolata", "Mousse au chocolat", "موس شکلات"],
     desc: ["Con frutos secos.", "With nuts.", "Amb fruits secs.", "Aux fruits secs.", "با مغزها."] },
