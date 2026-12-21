@@ -94,7 +94,7 @@ const x = {
       heroKicker: "Persian restaurant · Eixample, Barcelona",
       announce: "Tuesday to Sunday, 11:30 to 00:00 · Mondays from 18:00",
       announceCta: "Book on WhatsApp",
-      heroTitle: "Azafrán means saffron. We take it seriously.",
+      heroTitle: "Azafrán means saffron. So we cook with it.",
       heroSub: "Persian kebabs from the grill, with Iranian saffron in the chicken, the lamb and the rice. On the corner of Girona and Mallorca.",
       rating: "{r} on Google",
       heroCta: "See the menu",
