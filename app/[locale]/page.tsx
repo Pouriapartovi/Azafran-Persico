@@ -67,7 +67,7 @@ export default async function Home({ params }: { params: { locale: string } }) {
       <Reviews data={reviews} t={t} />
 
       {/* Visit */}
-      <section className="py-12 md:py-16" aria-labelledby="visit-title">
+      <section className="pb-12 pt-6 md:pb-16 md:pt-8" aria-labelledby="visit-title">
         <div className="container grid gap-12 lg:grid-cols-12 lg:items-center">
           <Rise className="relative border border-rose-tint/70 bg-[#FFFDF9]/75 p-7 backdrop-blur-[2px] sm:p-10 lg:col-span-5">
             <span className="absolute start-0 top-0 h-px w-24 bg-accent" aria-hidden="true" />
@@ -83,6 +83,8 @@ export default async function Home({ params }: { params: { locale: string } }) {
               <Link href={localHref(locale, "/reservations")} className="cta cta-main text-[1.15rem]">{x.home.book}</Link>
               <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="cta text-[1.05rem]">{x.home.whatsapp}</a>
               <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="cta text-[1.05rem]">{x.home.directions}</a>
+              <a href={`tel:${site.phone.tel}`} dir="ltr" className="cta text-[1.05rem]">{site.phone.display}</a>
+              <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="cta text-[1.05rem]">{site.instagram.handle}</a>
             </div>
           </Rise>
           <Rise delay={0.1} className="relative aspect-[4/3] overflow-hidden bg-mist lg:col-span-7">

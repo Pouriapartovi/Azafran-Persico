@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { useLocale } from "./locale-provider";
 import { localHref } from "@/lib/i18n/config";
@@ -12,6 +13,7 @@ import { legal } from "@/lib/i18n/legal";
 export function Footer() {
   const { locale, t } = useLocale();
   const x = extra(locale);
+  const onHome = usePathname() === `/${locale}`;
   const links = [
     { href: "/menu", label: t.nav.menu },
     { href: "/journal", label: x.nav.journal },
@@ -28,6 +30,7 @@ export function Footer() {
           <Logo title={site.name} className="h-auto w-[min(380px,78vw)] text-ink" />
           <p className="mt-10 max-w-2xl font-display text-[clamp(1.6rem,1rem+2vw,2.6rem)] font-light leading-tight">{x.home.tagline}</p>
         </div>
+        {onHome ? <div className="pb-16" /> : (<>
         <div className="hairline mt-16" />
         <div className="grid gap-12 py-16 text-center sm:grid-cols-3 sm:text-start">
           <div>
@@ -59,6 +62,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        </>)}
       </div>
       <div className="border-t border-line">
         <div className="container flex flex-col items-center gap-4 py-8 text-sm text-ink-soft md:flex-row md:justify-between">

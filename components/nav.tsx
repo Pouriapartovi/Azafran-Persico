@@ -22,13 +22,14 @@ export function Nav() {
   const pathname = usePathname();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  // No "Home": the logo does that. Carta and Reservar mesa are already in the header on larger screens,
+  // so the menu only lists them where the header hides them.
   const links = [
-    { href: "/", label: t.nav.home },
-    { href: "/menu", label: t.nav.menu },
-    { href: "/journal", label: x.nav.journal },
+    { href: "/menu", label: t.nav.menu, only: "md:hidden" },
+    { href: "/reservations", label: t.nav.book, only: "sm:hidden" },
     { href: "/eventos", label: x.home.eventsEyebrow },
     { href: "/our-story", label: t.nav.story },
-    { href: "/reservations", label: t.nav.book },
+    { href: "/journal", label: x.nav.journal },
     { href: "/contact", label: t.nav.contact },
   ];
 
@@ -112,8 +113,8 @@ export function Nav() {
               <nav aria-label="Main" className="md:col-span-8">
                 <ul>
                   {links.map((item, i) => (
-                    <motion.li key={item.href} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.05, duration: 0.7, ease: EASE }} className="border-b border-line">
-                      <Link href={localHref(locale, item.href).replace("/#", "#")} className="group flex items-center justify-between py-4 transition-colors hover:text-accent font-display text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] font-light leading-none">
+                    <motion.li key={item.href} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.05, duration: 0.7, ease: EASE }} className={cn("border-b border-line", item.only)}>
+                      <Link href={localHref(locale, item.href).replace("/#", "#")} aria-current={pathname?.startsWith(localHref(locale, item.href)) ? "page" : undefined} className="group flex items-center justify-between py-4 transition-colors hover:text-accent aria-[current=page]:text-accent font-display text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] font-light leading-none">
                         {item.label}
                         <span className="text-2xl opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100 rtl:rotate-180">→</span>
                       </Link>

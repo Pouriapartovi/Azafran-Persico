@@ -22,9 +22,9 @@ export function Reviews({ data, t }: { data: GoogleReviews | null; t: Dictionary
   const reviewsUrl = data?.mapsUrl || site.mapsLink;
 
   return (
-    <section className="py-12 md:py-16" aria-labelledby="reviews-title">
+    <section className={cn(data?.reviews.length ? "py-12 md:py-16" : "py-6 md:py-8")} aria-labelledby="reviews-title">
       <div className="container">
-        <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <Reveal className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", data?.reviews.length ? "mb-12" : "")}>
           <div>
             <p className="eyebrow mb-5">{t.reviews.eyebrow}</p>
             <h2 id="reviews-title" className="font-display text-[clamp(2.2rem,1.3rem+2.8vw,4.2rem)] font-light leading-[1.03] text-ink">
@@ -38,6 +38,9 @@ export function Reviews({ data, t }: { data: GoogleReviews | null; t: Dictionary
               <p className="mt-1 text-sm text-ink-soft">
                 {data?.count ? fill(t.reviews.basedOn, { rating, count: data.count }) : fill(t.reviews.fallback, { rating })}
               </p>
+              {!data?.reviews.length && (
+                <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="cta mt-1 text-[1rem]">{t.reviews.readAll}</a>
+              )}
             </div>
           </div>
         </Reveal>
@@ -71,12 +74,12 @@ export function Reviews({ data, t }: { data: GoogleReviews | null; t: Dictionary
           </ul>
         )}
 
-        <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+        {data && data.reviews.length > 0 && <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
           <a href={reviewsUrl} target="_blank" rel="noopener noreferrer" className="ulink text-[1.05rem]">
             {t.reviews.readAll}
           </a>
-          {data && <p className="text-xs text-ink-soft">Google</p>}
-        </Reveal>
+          <p className="text-xs text-ink-soft">Google</p>
+        </Reveal>}
       </div>
     </section>
   );
