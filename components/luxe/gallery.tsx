@@ -86,7 +86,7 @@ export function Lightbox({ open, start, onClose, labels }: { open: boolean; star
         >
           <div className="flex items-center justify-between px-4 py-3 md:px-8 md:py-5">
             <p className="eyebrow text-[#FFFDF9]/70">{labels.title} <span dir="ltr" className="ms-2 tabular-nums">{i + 1} / {n}</span></p>
-            <button onClick={onClose} aria-label={labels.close} className="grid h-11 w-11 place-items-center border border-white/25 transition hover:bg-white/10">
+            <button onClick={onClose} aria-label={labels.close} className="grid h-11 w-11 place-items-center transition hover:text-[#F2C14E]">
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -126,10 +126,10 @@ export function Lightbox({ open, start, onClose, labels }: { open: boolean; star
                 )}
               </motion.div>
             </AnimatePresence>
-            <button onClick={() => go(-1)} aria-label={labels.prev} className="absolute start-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center border border-white/25 bg-black/30 transition hover:bg-white/10 md:grid md:start-6">
+            <button onClick={() => go(-1)} aria-label={labels.prev} className="absolute start-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition hover:text-[#F2C14E] md:grid md:start-6">
               <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" />
             </button>
-            <button onClick={() => go(1)} aria-label={labels.next} className="absolute end-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center border border-white/25 bg-black/30 transition hover:bg-white/10 md:grid md:end-6">
+            <button onClick={() => go(1)} aria-label={labels.next} className="absolute end-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition hover:text-[#F2C14E] md:grid md:end-6">
               <ChevronRight className="h-5 w-5 rtl:-scale-x-100" />
             </button>
           </div>

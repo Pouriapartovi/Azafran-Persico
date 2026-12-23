@@ -52,7 +52,7 @@ export function CookieConsent() {
       <h2 id="cookie-title" className="sr-only sm:not-sr-only"><span className="eyebrow mb-2 block">{c.title}</span></h2>
       <p className="text-[0.875rem] leading-snug text-ink-soft sm:text-[0.9rem]">
         {c.text}{" "}
-        <Link href={localHref(locale, "/cookies")} className="underline underline-offset-2 hover:text-ink">{c.policy}</Link>{c.after}
+        <Link href={localHref(locale, "/cookies")} className="underline underline-offset-2 transition-colors hover:text-accent">{c.policy}</Link>{c.after}
       </p>
       <div className="mt-1 flex gap-8 sm:mt-2">
         <button type="button" className={btn} onClick={() => choose("granted")}>{c.accept}</button>
@@ -63,9 +63,9 @@ export function CookieConsent() {
 }
 
 // Footer button that reopens the choice.
-export function CookieSettingsButton({ label }: { label: string }) {
+export function CookieSettingsButton({ label, className = "transition-colors hover:text-accent" }: { label: string; className?: string }) {
   return (
-    <button type="button" className="hover:text-ink" onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}>
+    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}>
       {label}
     </button>
   );

@@ -82,13 +82,13 @@ export default function EventsPage({ params }: { params: { locale: string } }) {
       {/* Group offer: 10% off, and dishes or desserts made on request */}
       <section className="container pb-20 md:pb-28">
         <Rise>
-          <div className="grid items-center gap-8 bg-saffron p-8 text-[#FFFDF9] md:grid-cols-12 md:p-12">
-            <p className="font-display text-[clamp(4.5rem,3rem+6vw,8rem)] font-light leading-none md:col-span-4" dir="ltr">{locale === "fa" ? "۱۰٪" : locale === "fr" ? "10 %" : "10%"}</p>
+          <div className="grid items-center gap-8 border-t border-accent pt-10 md:grid-cols-12 md:pt-14">
+            <p className="font-display text-[clamp(4.5rem,3rem+6vw,8rem)] font-light leading-none text-accent md:col-span-4" dir="ltr">{locale === "fa" ? "۱۰٪" : locale === "fr" ? "10 %" : "10%"}</p>
             <div className="md:col-span-8">
-              <p className="eyebrow mb-3 !text-[#FFFDF9]/80">{e.offerBadge}</p>
-              <p className="font-display text-[clamp(1.5rem,1.1rem+1.2vw,2.2rem)] font-light leading-snug">{e.offerText.replace(/\*/g, "")}</p>
-              <p className="mt-4 text-[1.05rem] leading-relaxed text-[#FFFDF9]/85">{e.customText}</p>
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-3 border border-[#FFFDF9]/70 px-5 py-3 text-[1rem] hover:bg-[#FFFDF9]/10">
+              <p className="eyebrow mb-3 !text-accent">{e.offerBadge}</p>
+              <p className="font-display text-[clamp(1.5rem,1.1rem+1.2vw,2.2rem)] font-light leading-snug text-ink">{e.offerText.replace(/\*/g, "")}</p>
+              <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">{e.customText}</p>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="cta cta-main mt-4 text-[1.1rem]">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 {e.ctaWa}
               </a>

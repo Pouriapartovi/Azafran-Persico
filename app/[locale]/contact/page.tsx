@@ -38,8 +38,8 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
           </div>
           <div>
             <h2 className="eyebrow mb-3">{c.phone}</h2>
-            <a href={`tel:${site.phone.tel}`} dir="ltr" className="font-display text-3xl text-ink hover:text-ink-soft">{site.phone.display}</a>
-            <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2 block text-lg text-ink-soft hover:text-ink">WhatsApp <span dir="ltr">{site.phone.whatsappDisplay}</span></a>
+            <a href={`tel:${site.phone.tel}`} dir="ltr" className="font-display text-3xl text-ink transition-colors hover:text-accent-soft">{site.phone.display}</a>
+            <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2 block text-lg text-ink-soft transition-colors hover:text-accent">WhatsApp <span dir="ltr">{site.phone.whatsappDisplay}</span></a>
           </div>
           {site.email && (
             <div>
@@ -49,7 +49,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
           )}
           <div>
             <h2 className="eyebrow mb-3">{c.instagram}</h2>
-            <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-lg text-ink underline decoration-line underline-offset-4 hover:decoration-saffron">{site.instagram.handle}</a>
+            <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-lg text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">{site.instagram.handle}</a>
           </div>
           <div className="flex flex-wrap gap-x-8 gap-y-2">
             <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="cta cta-main text-[1.1rem]">{c.directions}</a>

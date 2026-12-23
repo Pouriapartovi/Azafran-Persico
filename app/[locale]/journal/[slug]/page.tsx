@@ -75,7 +75,7 @@ export default function StoryPage({ params }: { params: { locale: string; slug: 
         <Image src={s.cover} alt={s.coverAlt[locale]} fill priority sizes="100vw" className="animate-kenburns object-cover opacity-75" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.5)_0%,rgba(0,0,0,0.15)_40%,rgba(0,0,0,0.85)_100%)]" />
         <div className="container relative flex min-h-[88svh] max-w-4xl flex-col justify-end pb-16 pt-40">
-          <Link href={localHref(locale, "/journal")} className="mb-10 text-[0.72rem] uppercase tracking-[0.28em] text-white/70 hover:text-white">← {j.back}</Link>
+          <Link href={localHref(locale, "/journal")} className="mb-10 text-[0.72rem] uppercase tracking-[0.28em] text-white/70 transition-colors hover:text-[#F2C14E]">← {j.back}</Link>
           <p className="eyebrow mb-5 !text-white/70">{s.tag[locale]}</p>
           <h1 className="font-display font-light text-[clamp(2.4rem,1.2rem+4.4vw,5.4rem)] leading-[1.02]">{t.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{t.excerpt}</p>
@@ -122,7 +122,7 @@ export default function StoryPage({ params }: { params: { locale: string; slug: 
         <Image src={next.cover} alt="" fill sizes="100vw" className="object-cover opacity-30 transition-transform duration-[1.6s] ease-soft group-hover:scale-105" />
         <Rise className="container relative py-28 text-center md:py-36">
           <p className="eyebrow mb-5 !text-white/70">{j.next}</p>
-          <p className="mx-auto max-w-3xl font-display font-light text-[clamp(2rem,1.2rem+3vw,4rem)] leading-[1.05] transition-colors group-hover:text-ink-light">{next.text[locale].title}</p>
+          <p className="mx-auto max-w-3xl font-display font-light text-[clamp(2rem,1.2rem+3vw,4rem)] leading-[1.05] transition-colors group-transition-colors hover:text-accent-light">{next.text[locale].title}</p>
         </Rise>
       </Link>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

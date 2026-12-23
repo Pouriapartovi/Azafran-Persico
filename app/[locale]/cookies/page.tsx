@@ -51,7 +51,7 @@ export default function CookiesPage({ params }: { params: { locale: string } }) 
       ))}
       <section>
         <p>{c.change}</p>
-        <p className="mt-5 inline-block border border-ink px-5 py-3 text-ink"><CookieSettingsButton label={l.banner.title} /></p>
+        <p className="mt-4"><CookieSettingsButton label={l.banner.title} className="cta cta-main text-[1.1rem]" /></p>
       </section>
     </LegalPage>
   );

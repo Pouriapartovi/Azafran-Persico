@@ -26,6 +26,10 @@
      .cta-main (saffron red) for the main action, plain ink for the rest. Tap area stays 44px high. */
   .cta { @apply inline-flex min-h-[44px] items-center gap-2 font-medium underline decoration-1 underline-offset-[7px] transition-[text-decoration-color,opacity] duration-300; }
   .cta:hover { text-decoration-color: transparent; }
+  /* Every text link turns saffron red on hover; over dark photos the gold override wins. */
+  .ulink, .cta { transition: color .3s, background-size .5s cubic-bezier(.22,1,.36,1), text-decoration-color .3s; }
+  .ulink:hover, .cta:hover { color: #B8261A; }
+  .cta-main:hover { color: #121212; }
   .cta-main { color: #B8261A; }
   /* Organic plate shape for the menu circles. */
   .blob { border-radius: 58% 42% 52% 48% / 52% 46% 54% 48%; animation: blob 12s ease-in-out infinite; }

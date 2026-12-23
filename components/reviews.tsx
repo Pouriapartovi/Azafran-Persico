@@ -58,7 +58,7 @@ export function Reviews({ data, t }: { data: GoogleReviews | null; t: Dictionary
                     )}
                     <div className="min-w-0 text-sm">
                       {r.authorUrl ? (
-                        <a href={r.authorUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-ink-soft">{r.author}</a>
+                        <a href={r.authorUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink transition-colors hover:text-accent-soft">{r.author}</a>
                       ) : (
                         <p className="font-semibold text-ink">{r.author}</p>
                       )}

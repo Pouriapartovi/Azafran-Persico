@@ -35,7 +35,7 @@ export default function JournalPage({ params }: { params: { locale: string } }) 
             </div>
             <div className="lg:col-span-5">
               <p className="text-[0.7rem] uppercase tracking-[0.28em] text-ink-soft">{lead.tag[locale]} · {fill(j.minutes, { n: lead.minutes })}</p>
-              <h2 className="mt-4 font-display font-light text-[clamp(2rem,1.2rem+2.4vw,3.4rem)] leading-[1.05] transition-colors group-hover:text-ink-soft">{lead.text[locale].title}</h2>
+              <h2 className="mt-4 font-display font-light text-[clamp(2rem,1.2rem+2.4vw,3.4rem)] leading-[1.05] transition-colors group-transition-colors hover:text-accent-soft">{lead.text[locale].title}</h2>
               <p className="mt-6 text-lg leading-relaxed text-ink-soft">{lead.text[locale].excerpt}</p>
               <p className="mt-8 text-[0.78rem] font-medium uppercase tracking-[0.24em] text-ink-soft">{j.read} →</p>
             </div>
@@ -53,7 +53,7 @@ export default function JournalPage({ params }: { params: { locale: string } }) 
                     <Image src={s.cover} alt={s.coverAlt[locale]} fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-soft group-hover:scale-[1.05]" />
                   </div>
                   <p className="mt-6 text-[0.7rem] uppercase tracking-[0.28em] text-ink-soft">{s.tag[locale]} · <time dateTime={s.date}>{dateFmt.format(new Date(s.date))}</time></p>
-                  <h3 className="mt-3 font-display font-light text-2xl leading-snug transition-colors group-hover:text-ink-soft">{s.text[locale].title}</h3>
+                  <h3 className="mt-3 font-display font-light text-2xl leading-snug transition-colors group-transition-colors hover:text-accent-soft">{s.text[locale].title}</h3>
                   <p className="mt-3 line-clamp-3 text-ink-soft">{s.text[locale].excerpt}</p>
                 </Link>
               </Rise>

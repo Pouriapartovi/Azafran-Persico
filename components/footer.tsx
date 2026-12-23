@@ -53,9 +53,9 @@ export function Footer() {
           <div>
             <h3 className="eyebrow">{t.footer.talk}</h3>
             <ul className="mt-5 space-y-2 text-ink">
-              <li><a href={`tel:${site.phone.tel}`} dir="ltr" className="font-display text-xl">{site.phone.display}</a></li>
-              <li><a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:opacity-60">WhatsApp</a></li>
-              <li><a href={site.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="hover:opacity-60">{site.instagram.handle}</a></li>
+              <li><a href={`tel:${site.phone.tel}`} dir="ltr" className="font-display text-xl transition-colors hover:text-accent">{site.phone.display}</a></li>
+              <li><a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">WhatsApp</a></li>
+              <li><a href={site.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="transition-colors hover:text-accent">{site.instagram.handle}</a></li>
             </ul>
           </div>
         </div>
@@ -63,11 +63,11 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="container flex flex-col items-center gap-4 py-8 text-sm text-ink-soft md:flex-row md:justify-between">
           <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-            {links.map((n) => <Link key={n.href} href={localHref(locale, n.href)} className="hover:text-ink">{n.label}</Link>)}
+            {links.map((n) => <Link key={n.href} href={localHref(locale, n.href)} className="transition-colors hover:text-accent">{n.label}</Link>)}
           </nav>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link href={localHref(locale, "/privacy")} className="hover:text-ink">{legal[locale].footer.privacy}</Link>
-            <Link href={localHref(locale, "/cookies")} className="hover:text-ink">{legal[locale].footer.cookies}</Link>
+            <Link href={localHref(locale, "/privacy")} className="transition-colors hover:text-accent">{legal[locale].footer.privacy}</Link>
+            <Link href={localHref(locale, "/cookies")} className="transition-colors hover:text-accent">{legal[locale].footer.cookies}</Link>
             <CookieSettingsButton label={legal[locale].footer.settings} />
             <p>© {new Date().getFullYear()} {site.name} · Barcelona</p>
           </div>

@@ -20,7 +20,7 @@ export const legal: Record<Locale, Legal> = {
   es: {
     banner: {
       title: "Cookies",
-      text: "Utilizamos cookies propias y de terceros para el correcto funcionamiento de la web y, con tu consentimiento, para medir y mejorar el rendimiento de nuestra publicidad. Puedes aceptarlas o rechazarlas. Más información en nuestra",
+      text: "Usamos cookies propias y de terceros para que la web funcione y, si aceptas, para medir nuestra publicidad. Más información en la",
       accept: "Aceptar",
       reject: "Rechazar",
       policy: "Política de cookies",
@@ -64,7 +64,7 @@ export const legal: Record<Locale, Legal> = {
   en: {
     banner: {
       title: "Cookies",
-      text: "We use our own and third-party cookies to make this website work properly and, with your consent, to measure and improve the performance of our advertising. You can accept or reject them. Learn more in our",
+      text: "We use our own and third-party cookies to run this site and, if you accept, to measure our advertising. More in our",
       accept: "Accept",
       reject: "Reject",
       policy: "Cookie Policy",
@@ -108,7 +108,7 @@ export const legal: Record<Locale, Legal> = {
   ca: {
     banner: {
       title: "Galetes",
-      text: "Utilitzem galetes pròpies i de tercers perquè el web funcioni correctament i, amb el teu consentiment, per mesurar i millorar el rendiment de la nostra publicitat. Pots acceptar-les o rebutjar-les. Trobaràs més informació a la nostra",
+      text: "Fem servir galetes pròpies i de tercers perquè el web funcioni i, si acceptes, per mesurar la nostra publicitat. Més informació a la",
       accept: "Acceptar",
       reject: "Rebutjar",
       policy: "Política de galetes",
@@ -152,7 +152,7 @@ export const legal: Record<Locale, Legal> = {
   fr: {
     banner: {
       title: "Cookies",
-      text: "Nous utilisons des cookies propres et tiers pour assurer le bon fonctionnement du site et, avec votre consentement, pour mesurer et améliorer l'efficacité de nos publicités. Vous pouvez les accepter ou les refuser. Pour en savoir plus, consultez notre",
+      text: "Nous utilisons des cookies propres et tiers pour faire fonctionner le site et, si vous acceptez, mesurer nos publicités. En savoir plus dans notre",
       accept: "Accepter",
       reject: "Refuser",
       policy: "Politique de cookies",
@@ -196,7 +196,7 @@ export const legal: Record<Locale, Legal> = {
   fa: {
     banner: {
       title: "کوکی‌ها",
-      text: "ما از کوکی‌های خودمان و کوکی‌های سرویس‌های دیگر استفاده می‌کنیم تا سایت درست کار کند و، اگر اجازه بدهید، بتوانیم نتیجه‌ی تبلیغاتمان را بسنجیم و بهترش کنیم. می‌توانید آن‌ها را بپذیرید یا نپذیرید. توضیحات بیشتر در",
+      text: "از کوکی‌های خودمان و سرویس‌های دیگر استفاده می‌کنیم تا سایت درست کار کند و، با اجازه‌ی شما، نتیجه‌ی تبلیغاتمان را بسنجیم. توضیحات بیشتر در",
       accept: "می‌پذیرم",
       reject: "نمی‌پذیرم",
       policy: "سیاست کوکی‌ها",

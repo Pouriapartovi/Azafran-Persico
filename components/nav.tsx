@@ -54,7 +54,7 @@ export function Nav() {
         <div className={cn("overflow-hidden bg-ink text-white transition-[height] duration-500 ease-soft", solid ? "h-0" : "h-10")}>
           <p className="container flex h-10 items-center justify-center gap-4 text-[0.82rem] tracking-[-0.005em]">
             <span className="truncate">{x.home.announce}</span>
-            <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="hidden shrink-0 underline underline-offset-4 sm:inline">{x.home.announceCta}</a>
+            <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="hidden shrink-0 underline underline-offset-4 transition-colors hover:text-[#F2C14E] sm:inline">{x.home.announceCta}</a>
           </p>
         </div>
         <div className={cn("transition-[background-color,color,box-shadow] duration-500", dark ? "bg-paper/95 text-ink shadow-[0_1px_0_#E6D9C4] backdrop-blur-xl" : "text-white")}>
@@ -63,8 +63,20 @@ export function Nav() {
               <Logo className={cn("w-auto transition-[height] duration-500 ease-soft", solid ? "h-10" : "h-14")} />
             </Link>
             <div className="flex items-center gap-5 sm:gap-8">
-              <Link href={localHref(locale, "/menu")} className="ulink hidden text-[1.05rem] md:inline-flex">{t.nav.menu}</Link>
-              <Link href={localHref(locale, "/reservations")} className="ulink hidden text-[1.05rem] sm:inline-flex">{t.nav.book}</Link>
+              {/* Accent: saffron red on the light header, gold over the photo. The page you're on keeps the accent. */}
+              {[
+                { href: "/menu", label: t.nav.menu, main: false, show: "md:inline-flex" },
+                { href: "/reservations", label: t.nav.book, main: true, show: "sm:inline-flex" },
+              ].map((l) => {
+                const here = pathname?.startsWith(localHref(locale, l.href));
+                const accent = dark ? "text-accent" : "text-[#F2C14E]";
+                return (
+                  <Link key={l.href} href={localHref(locale, l.href)} aria-current={here ? "page" : undefined}
+                    className={cn("ulink hidden text-[1.05rem] transition-colors duration-300", l.show, l.main || here ? accent : "", l.main || here ? (dark ? "hover:text-ink" : "hover:text-white") : dark ? "hover:text-accent" : "hover:text-[#F2C14E]")}>
+                    {l.label}
+                  </Link>
+                );
+              })}
               <LanguageSwitcher onDark={!dark} />
               <button
                 type="button"
@@ -101,7 +113,7 @@ export function Nav() {
                 <ul>
                   {links.map((item, i) => (
                     <motion.li key={item.href} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.05, duration: 0.7, ease: EASE }} className="border-b border-line">
-                      <Link href={localHref(locale, item.href).replace("/#", "#")} className="group flex items-center justify-between py-4 font-display text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] font-light leading-none">
+                      <Link href={localHref(locale, item.href).replace("/#", "#")} className="group flex items-center justify-between py-4 transition-colors hover:text-accent font-display text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] font-light leading-none">
                         {item.label}
                         <span className="text-2xl opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100 rtl:rotate-180">→</span>
                       </Link>

@@ -78,8 +78,8 @@ export function LuxeHero({ rating }: { rating: string }) {
           transition={{ duration: 0.9, ease: EASE, delay: 1.5 }}
           className="mt-6 max-md:[[data-cookie-banner=open]_&]:mt-3 flex flex-wrap items-center justify-center gap-x-8 md:hidden"
         >
-          <Link href={localHref(locale, "/reservations")} className="cta text-[1.1rem] text-[#F2C14E]">{x.book}</Link>
-          <Link href={localHref(locale, "/menu")} className="cta text-[1.1rem] text-white">{x.seeMenu}</Link>
+          <Link href={localHref(locale, "/reservations")} className="cta text-[1.1rem] text-[#F2C14E] hover:text-white">{x.book}</Link>
+          <Link href={localHref(locale, "/menu")} className="cta text-[1.1rem] text-white hover:text-[#F2C14E]">{x.seeMenu}</Link>
         </motion.div>
       </motion.div>
     </section>

@@ -135,8 +135,8 @@ export function House() {
                   ) : (
                     <Image src={f.src} alt="" fill sizes="(min-width:768px) 31vw, 72vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" style={{ objectPosition: f.pos }} />
                   )}
-                  <span className="absolute bottom-3 end-3 grid h-10 w-10 place-items-center bg-[#FFFDF9]/90 text-ink opacity-90 transition group-hover:bg-saffron group-hover:text-[#FFFDF9]" aria-hidden="true">
-                    <Expand className="h-4 w-4" />
+                  <span className="absolute bottom-3 end-3 text-white opacity-90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition group-hover:text-[#F2C14E]" aria-hidden="true">
+                    <Expand className="h-5 w-5" />
                   </span>
                 </button>
                 <figcaption className="mt-4 text-[0.95rem] text-ink-soft">{f.label}</figcaption>
@@ -179,7 +179,7 @@ export function Events() {
               <p className="eyebrow mb-3">{x.eventsEyebrow}</p>
               <h2 className="font-display text-[clamp(2rem,1.3rem+2.4vw,3.6rem)] font-light leading-[1.05]"><Accent text={x.eventsTitle} /></h2>
               <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">{x.eventsText}</p>
-              <p className="mt-5 inline-flex items-center gap-2 bg-saffron px-4 py-2 text-[0.95rem] text-[#FFFDF9]">{eventsText(locale).offerBadge}</p>
+              <p className="mt-5 text-[1.05rem] font-medium text-accent">{eventsText(locale).offerBadge}</p>
               <ul className="mt-7 divide-y divide-line border-y border-line">
                 {x.eventsItems.map(([title, text]) => (
                   <li key={title} className="flex gap-4 py-4">
