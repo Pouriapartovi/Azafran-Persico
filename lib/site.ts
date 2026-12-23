@@ -24,7 +24,7 @@ export const site = {
   // TODO: add the restaurant's email address once confirmed.
   email: "",
   // Legal owner for the privacy policy. Not known yet: ask the owner. The policy shows "PENDIENTE" until filled.
-  legal: { owner: "Azafran Persico SL", nif: "B24740342", email: "" },
+  legal: { owner: "Azafran Persico SL", nif: "B24740342", email: "azafranpersico@gmail.com" },
   instagram: { handle: "@azafran_persico", url: "https://www.instagram.com/azafran_persico/" },
   // The restaurant's own Google Business Profile link, so "Cómo llegar" opens our listing, not just the street address.
   mapsLink: "https://share.google/m4vY4dTAqu8SILDt8",
