@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { Button } from "@/components/ui/button";
 import { alternates, getDictionary, isLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -52,9 +51,9 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
             <h2 className="eyebrow mb-3">{c.instagram}</h2>
             <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="text-lg text-ink underline decoration-line underline-offset-4 hover:decoration-saffron">{site.instagram.handle}</a>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild><a href={site.mapsLink} target="_blank" rel="noopener noreferrer">{c.directions}</a></Button>
-            <Button asChild variant="outline"><a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer">{c.whatsapp}</a></Button>
+          <div className="flex flex-wrap gap-x-8 gap-y-2">
+            <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="cta cta-main text-[1.1rem]">{c.directions}</a>
+            <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="cta text-[1.1rem]">{c.whatsapp}</a>
           </div>
         </Reveal>
         <Reveal className="md:col-span-7" delay={0.1}>

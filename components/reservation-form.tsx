@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { track } from "@vercel/analytics/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
@@ -114,7 +113,7 @@ export function ReservationForm() {
             <input id="website" name="website" tabIndex={-1} autoComplete="off" />
           </div>
           <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-            <Button type="submit" size="lg">{b.submit}</Button>
+            <button type="submit" className="cta cta-main self-start text-[1.2rem]">{b.submit}</button>
             <p className={cn("text-sm", status === "failed" ? "text-pomegranate" : "text-ink-soft")} role={status === "failed" ? "alert" : undefined}>
               {status === "failed" ? fill(f.failed, { phone: site.phone.display }) : b.formNote}
             </p>

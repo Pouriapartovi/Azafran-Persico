@@ -22,6 +22,11 @@
   /* Underlined text link, the way the header books a table. */
   .ulink { @apply relative inline-flex items-center gap-2 pb-1 font-medium; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .5s cubic-bezier(.22,1,.36,1); }
   .ulink:hover { background-size: 0% 1px; background-position: 100% 100%; }
+  /* Calls to action as underlined text, never filled boxes. Colour says which one matters most:
+     .cta-main (saffron red) for the main action, plain ink for the rest. Tap area stays 44px high. */
+  .cta { @apply inline-flex min-h-[44px] items-center gap-2 font-medium underline decoration-1 underline-offset-[7px] transition-[text-decoration-color,opacity] duration-300; }
+  .cta:hover { text-decoration-color: transparent; }
+  .cta-main { color: #B8261A; }
   /* Organic plate shape for the menu circles. */
   .blob { border-radius: 58% 42% 52% 48% / 52% 46% 54% 48%; animation: blob 12s ease-in-out infinite; }
   .prose-journal p { @apply mb-6 text-[1.125rem] leading-[1.8] text-ink/85; }

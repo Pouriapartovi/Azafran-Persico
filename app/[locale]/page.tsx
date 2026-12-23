@@ -80,9 +80,9 @@ export default async function Home({ params }: { params: { locale: string } }) {
             </address>
             <p className="mt-6 text-[1.15rem]">{x.home.announce}</p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href={localHref(locale, "/reservations")} className="inline-flex h-14 items-center bg-saffron px-10 text-[1.05rem] text-white">{x.home.book}</Link>
-              <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="ulink text-[1.05rem]">{x.home.whatsapp}</a>
-              <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="ulink text-[1.05rem]">{x.home.directions}</a>
+              <Link href={localHref(locale, "/reservations")} className="cta cta-main text-[1.15rem]">{x.home.book}</Link>
+              <a href={site.phone.whatsapp} target="_blank" rel="noopener noreferrer" className="cta text-[1.05rem]">{x.home.whatsapp}</a>
+              <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="cta text-[1.05rem]">{x.home.directions}</a>
             </div>
           </Rise>
           <Rise delay={0.1} className="relative aspect-[4/3] overflow-hidden bg-mist lg:col-span-7">

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReadingProgress } from "@/components/luxe/reading-progress";
 import { Rise } from "@/components/luxe/sections";
-import { Button } from "@/components/ui/button";
 import { alternates, fill, isLocale, localHref, ogLocale } from "@/lib/i18n";
 import { extra } from "@/lib/i18n/extra";
 import { STORIES, storyBySlug } from "@/lib/journal";
@@ -113,7 +112,7 @@ export default function StoryPage({ params }: { params: { locale: string; slug: 
               ))}
             </ul>
             <div className="mt-14 flex justify-center">
-              <Button asChild variant="dark"><Link href={localHref(locale, "/reservations")}>{j.bookCta}</Link></Button>
+              <Link href={localHref(locale, "/reservations")} className="cta cta-main text-[1.15rem]">{j.bookCta}</Link>
             </div>
           </div>
         )}

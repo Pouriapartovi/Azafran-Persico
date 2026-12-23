@@ -166,7 +166,7 @@ export default function EventsPage({ params }: { params: { locale: string } }) {
             <h2 className="font-display text-[clamp(2.2rem,1.4rem+3vw,4rem)] font-light leading-[1.05]"><Accent text={e.ctaTitle} /></h2>
             <p className="mt-4 text-lg text-ink-soft">{e.ctaText}</p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-saffron px-6 py-4 text-[1rem] text-[#FFFDF9]">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="cta cta-main text-[1.1rem]">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 {e.ctaWa} <span dir="ltr" className="opacity-80">{site.phone.whatsappDisplay}</span>
               </a>

@@ -37,24 +37,24 @@ export function CookieConsent() {
 
   if (!open) return null;
   const choose = (v: "granted" | "denied") => { saveChoice(v); setOpen(false); };
-  // Both buttons share one style: same size, same weight, side by side.
-  const btn = "h-11 flex-1 border border-ink bg-ink px-5 text-sm text-white transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-deep";
+  // Both choices share one style: same size, same colour, same weight, side by side.
+  const btn = "cta text-[0.95rem] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
   return (
     <section
       ref={box}
       role="region"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-2 bottom-2 z-[75] mx-auto max-w-[34rem] border border-line bg-paper px-3 py-3 text-ink shadow-[0_10px_40px_rgba(0,0,0,0.18)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:p-5"
+      className="fixed inset-x-2 bottom-2 z-[75] mx-auto max-w-[34rem] border border-line bg-paper px-3 pb-1.5 pt-2.5 text-ink shadow-[0_10px_40px_rgba(0,0,0,0.18)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:p-5"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       {/* Label hidden on phones to save space; screen readers still announce it. */}
       <h2 id="cookie-title" className="sr-only sm:not-sr-only"><span className="eyebrow mb-2 block">{c.title}</span></h2>
       <p className="text-[0.875rem] leading-snug text-ink-soft sm:text-[0.9rem]">
         {c.text}{" "}
-        <Link href={localHref(locale, "/cookies")} className="underline underline-offset-2 hover:text-ink">{c.policy}</Link>
+        <Link href={localHref(locale, "/cookies")} className="underline underline-offset-2 hover:text-ink">{c.policy}</Link>{c.after}
       </p>
-      <div className="mt-2.5 flex gap-2.5 sm:mt-3 sm:gap-3">
+      <div className="mt-1 flex gap-8 sm:mt-2">
         <button type="button" className={btn} onClick={() => choose("granted")}>{c.accept}</button>
         <button type="button" className={btn} onClick={() => choose("denied")}>{c.reject}</button>
       </div>

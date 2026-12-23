@@ -5,7 +5,6 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { ParallaxImage } from "@/components/parallax-image";
 import { Display } from "@/components/display";
-import { Button } from "@/components/ui/button";
 import { alternates, getDictionary, isLocale, localHref } from "@/lib/i18n";
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
@@ -57,9 +56,9 @@ export default function OurStoryPage({ params }: { params: { locale: string } })
       <section className="container py-24 text-center md:py-36">
         <Reveal className="mx-auto max-w-2xl">
           <Display as="h2" text={s.ctaTitle} className="text-display-lg text-ink" />
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button asChild><Link href={localHref(locale, "/reservations")}>{t.nav.book}</Link></Button>
-            <Button asChild variant="outline"><Link href={localHref(locale, "/menu")}>{s.seeMenu}</Link></Button>
+          <div className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-2">
+            <Link href={localHref(locale, "/reservations")} className="cta cta-main text-[1.15rem]">{t.nav.book}</Link>
+            <Link href={localHref(locale, "/menu")} className="cta text-[1.15rem]">{s.seeMenu}</Link>
           </div>
         </Reveal>
       </section>

@@ -43,7 +43,7 @@ export default function ReservationsPage({ params }: { params: { locale: string 
               href={`${site.phone.whatsapp}?text=${encodeURIComponent(b.waHello)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-3 bg-saffron px-6 py-4 text-[1rem] text-[#FFFDF9]"
+              className="cta cta-main mt-4 text-[1.1rem]"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               {b.waCta} <span dir="ltr" className="opacity-80">{site.phone.whatsappDisplay}</span>

@@ -38,12 +38,12 @@ export function LuxeHero({ rating }: { rating: string }) {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.2)_30%,rgba(0,0,0,0.3)_60%,rgba(0,0,0,0.7)_100%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_52%,rgba(0,0,0,0.35),transparent_75%)]" />
 
-      <motion.div style={reduce ? undefined : { opacity: fade }} className="container relative flex h-full flex-col items-center justify-center pt-24 text-center max-md:[[data-cookie-banner=open]_&]:justify-end max-md:[[data-cookie-banner=open]_&]:pb-[calc(var(--cookie-h,0px)+20px)]">
+      <motion.div style={reduce ? undefined : { opacity: fade }} className="container relative flex h-full flex-col items-center justify-center pt-24 text-center max-md:[[data-cookie-banner=open]_&]:justify-end max-md:[[data-cookie-banner=open]_&]:pb-[calc(var(--cookie-h,0px)+14px)]">
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.5 }}
-          className="mb-6 flex items-center gap-2 text-[1.05rem] text-white/90 max-md:[[data-cookie-banner=open]_&]:mb-3"
+          className="mb-6 flex items-center gap-2 text-[1.05rem] text-white/90 max-md:[[data-cookie-banner=open]_&]:mb-2"
         >
           <Star className="h-5 w-5 fill-[#F2C14E] text-[#F2C14E]" aria-hidden="true" />
           {fill(x.rating, { r: rating })}
@@ -76,10 +76,10 @@ export function LuxeHero({ rating }: { rating: string }) {
           initial={reduce ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 1.5 }}
-          className="mt-7 max-md:[[data-cookie-banner=open]_&]:mt-4 flex w-full max-w-sm gap-3 md:hidden"
+          className="mt-6 max-md:[[data-cookie-banner=open]_&]:mt-3 flex flex-wrap items-center justify-center gap-x-8 md:hidden"
         >
-          <Link href={localHref(locale, "/reservations")} className="inline-flex h-12 flex-1 items-center justify-center bg-saffron px-4 text-[1rem] text-white">{x.book}</Link>
-          <Link href={localHref(locale, "/menu")} className="inline-flex h-12 flex-1 items-center justify-center border border-white/80 px-4 text-[1rem] text-white">{x.seeMenu}</Link>
+          <Link href={localHref(locale, "/reservations")} className="cta text-[1.1rem] text-[#F2C14E]">{x.book}</Link>
+          <Link href={localHref(locale, "/menu")} className="cta text-[1.1rem] text-white">{x.seeMenu}</Link>
         </motion.div>
       </motion.div>
     </section>
