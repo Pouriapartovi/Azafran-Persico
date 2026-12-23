@@ -26,7 +26,7 @@ export default async function Home({ params }: { params: { locale: string } }) {
 
   return (
     <>
-      <LuxeHero rating={locale === "en" ? rating : rating.replace(".", ",")} />
+      <LuxeHero rating={locale === "en" ? rating : locale === "fa" ? rating.replace(".", "٫").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]) : rating.replace(".", ",")} />
       <MenuExplorer />
       <Manifesto />
       <House />

@@ -141,7 +141,7 @@ export const legal: Record<Locale, Legal> = {
         { h: "Per a què i amb quina base", p: ["Gestionar la teva reserva o consulta: ho necessitem per atendre el que ens demanes (art. 6.1.b RGPD).", "Mesurar els nostres anuncis: només amb el teu consentiment (art. 6.1.a RGPD), que pots retirar quan vulguis."] },
         { h: "Quant de temps", p: ["Les dades d'una reserva, el temps necessari per gestionar-la i atendre qualsevol consulta posterior. Les galetes de Google Ads, 90 dies com a màxim."] },
         { h: "Qui més les veu", p: ["WhatsApp (Meta), quan tu ens envies el missatge. Vercel, que allotja el web. Google, si acceptes les seves galetes. Alguns d'aquests serveis poden tractar dades fora de la UE, amb les garanties que exigeix el RGPD (com el Marc de Privacitat de Dades UE-EUA). No venem les teves dades."] },
-        { h: "Els teus drets", p: ["Pots demanar accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a {email}. Si creus que no hem tractat bé les teves dades, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es) o l'Autoritat Catalana de Protecció de Dades (apdcat.cat)."] },
+        { h: "Els teus drets", p: ["Pots demanar accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a {email}. Si creus que no hem tractat bé les teves dades, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es)."] },
       ],
     },
     pending: "PENDENT",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "./locale-provider";
 import { localHref } from "@/lib/i18n/config";
@@ -13,6 +13,18 @@ export function CookieConsent() {
   const { locale } = useLocale();
   const c = legal[locale].banner;
   const [open, setOpen] = useState(false);
+  const box = useRef<HTMLElement>(null);
+
+  // While open, tell the page how tall the banner is, so the home hero can sit above it on phones.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!open || !box.current) { delete root.dataset.cookieBanner; root.style.removeProperty("--cookie-h"); return; }
+    root.dataset.cookieBanner = "open";
+    const el = box.current;
+    const ro = new ResizeObserver(() => root.style.setProperty("--cookie-h", `${Math.ceil(el.getBoundingClientRect().height)}px`));
+    ro.observe(el);
+    return () => { ro.disconnect(); delete root.dataset.cookieBanner; root.style.removeProperty("--cookie-h"); };
+  }, [open]);
 
   useEffect(() => {
     const saved = readChoice();
@@ -30,6 +42,7 @@ export function CookieConsent() {
 
   return (
     <section
+      ref={box}
       role="region"
       aria-labelledby="cookie-title"
       className="fixed inset-x-2 bottom-2 z-[75] mx-auto max-w-[34rem] border border-line bg-paper px-3 py-3 text-ink shadow-[0_10px_40px_rgba(0,0,0,0.18)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:p-5"
