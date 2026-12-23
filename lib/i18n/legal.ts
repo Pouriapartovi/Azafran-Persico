@@ -20,7 +20,7 @@ export const legal: Record<Locale, Legal> = {
   es: {
     banner: {
       title: "Cookies",
-      text: "Queremos usar cookies de Google Ads solo para saber si nuestros anuncios traen gente que nos escribe, nos llama o reserva. Sin remarketing y sin Google Analytics. ¿Te parece bien?",
+      text: "Usamos cookies necesarias para que la web funcione y, si aceptas, cookies de Google Ads para saber si nuestros anuncios funcionan.",
       accept: "Aceptar",
       reject: "Rechazar",
       policy: "Política de cookies",
@@ -30,7 +30,7 @@ export const legal: Record<Locale, Legal> = {
       title: "Política de cookies",
       description: "Qué cookies y qué almacenamiento usa la web de Azafrán Pérsico y cómo cambiar tu elección.",
       updated: updated.es,
-      intro: "Esta web usa muy pocas cookies. Las de Google Ads solo se activan si pulsas «Aceptar» en el aviso. Si pulsas «Rechazar», no se carga nada de Google Ads.",
+      intro: "Esta web usa muy pocas cookies. Las de Google Ads solo se activan si pulsas «Aceptar» en el aviso. Si pulsas «Rechazar», no se carga nada de Google Ads. No hacemos remarketing ni usamos Google Analytics.",
       tableHead: ["Nombre", "De quién", "Para qué", "Duración", "Tipo"],
       rows: [
         ["NEXT_LOCALE", "Azafrán Pérsico", "Recordar el idioma que eliges.", "12 meses", "Necesaria (cookie)"],
@@ -63,7 +63,7 @@ export const legal: Record<Locale, Legal> = {
   en: {
     banner: {
       title: "Cookies",
-      text: "We'd like to use Google Ads cookies only to see whether our ads bring people who message us, call or book. No remarketing and no Google Analytics. Is that OK?",
+      text: "We use necessary cookies so the site works and, if you accept, Google Ads cookies to see whether our ads are working.",
       accept: "Accept",
       reject: "Reject",
       policy: "Cookie policy",
@@ -73,7 +73,7 @@ export const legal: Record<Locale, Legal> = {
       title: "Cookie policy",
       description: "Which cookies and browser storage the Azafrán Pérsico website uses, and how to change your choice.",
       updated: updated.en,
-      intro: "This website uses very few cookies. The Google Ads ones only switch on if you press \"Accept\" in the notice. If you press \"Reject\", nothing from Google Ads is loaded.",
+      intro: "This website uses very few cookies. The Google Ads ones only switch on if you press \"Accept\" in the notice. If you press \"Reject\", nothing from Google Ads is loaded. We don't do remarketing and we don't use Google Analytics.",
       tableHead: ["Name", "Set by", "What for", "Lasts", "Type"],
       rows: [
         ["NEXT_LOCALE", "Azafrán Pérsico", "Remembers the language you pick.", "12 months", "Necessary (cookie)"],
@@ -106,7 +106,7 @@ export const legal: Record<Locale, Legal> = {
   ca: {
     banner: {
       title: "Galetes",
-      text: "Volem fer servir galetes de Google Ads només per saber si els nostres anuncis porten gent que ens escriu, ens truca o reserva. Sense remàrqueting i sense Google Analytics. Et sembla bé?",
+      text: "Fem servir galetes necessàries perquè el web funcioni i, si acceptes, galetes de Google Ads per saber si els nostres anuncis funcionen.",
       accept: "Acceptar",
       reject: "Rebutjar",
       policy: "Política de galetes",
@@ -116,7 +116,7 @@ export const legal: Record<Locale, Legal> = {
       title: "Política de galetes",
       description: "Quines galetes i quin emmagatzematge fa servir el web d'Azafrán Pérsico i com canviar la teva elecció.",
       updated: updated.ca,
-      intro: "Aquest web fa servir molt poques galetes. Les de Google Ads només s'activen si prems «Acceptar» a l'avís. Si prems «Rebutjar», no es carrega res de Google Ads.",
+      intro: "Aquest web fa servir molt poques galetes. Les de Google Ads només s'activen si prems «Acceptar» a l'avís. Si prems «Rebutjar», no es carrega res de Google Ads. No fem remàrqueting ni fem servir Google Analytics.",
       tableHead: ["Nom", "De qui", "Per a què", "Durada", "Tipus"],
       rows: [
         ["NEXT_LOCALE", "Azafrán Pérsico", "Recordar l'idioma que tries.", "12 mesos", "Necessària (galeta)"],
@@ -149,7 +149,7 @@ export const legal: Record<Locale, Legal> = {
   fr: {
     banner: {
       title: "Cookies",
-      text: "Nous aimerions utiliser des cookies Google Ads uniquement pour savoir si nos annonces amènent des personnes qui nous écrivent, nous appellent ou réservent. Pas de remarketing, pas de Google Analytics. Ça vous va ?",
+      text: "Nous utilisons des cookies nécessaires au fonctionnement du site et, si vous acceptez, des cookies Google Ads pour savoir si nos annonces fonctionnent.",
       accept: "Accepter",
       reject: "Refuser",
       policy: "Politique de cookies",
@@ -159,7 +159,7 @@ export const legal: Record<Locale, Legal> = {
       title: "Politique de cookies",
       description: "Les cookies et le stockage du navigateur utilisés par le site d'Azafrán Pérsico, et comment modifier votre choix.",
       updated: updated.fr,
-      intro: "Ce site utilise très peu de cookies. Ceux de Google Ads ne s'activent que si vous cliquez sur « Accepter » dans le bandeau. Si vous cliquez sur « Refuser », rien de Google Ads n'est chargé.",
+      intro: "Ce site utilise très peu de cookies. Ceux de Google Ads ne s'activent que si vous cliquez sur « Accepter » dans le bandeau. Si vous cliquez sur « Refuser », rien de Google Ads n'est chargé. Nous ne faisons pas de remarketing et n'utilisons pas Google Analytics.",
       tableHead: ["Nom", "Déposé par", "À quoi il sert", "Durée", "Type"],
       rows: [
         ["NEXT_LOCALE", "Azafrán Pérsico", "Mémoriser la langue choisie.", "12 mois", "Nécessaire (cookie)"],
@@ -192,7 +192,7 @@ export const legal: Record<Locale, Legal> = {
   fa: {
     banner: {
       title: "کوکی‌ها",
-      text: "می‌خواهیم از کوکی‌های گوگل ادز فقط برای این استفاده کنیم که بفهمیم تبلیغ‌هایمان کسی را می‌آورد که پیام بدهد، زنگ بزند یا میز رزرو کند. نه ریمارکتینگ داریم، نه گوگل آنالیتیکس. موافقید؟",
+      text: "کوکی‌های ضروری را برای کار کردن سایت استفاده می‌کنیم و اگر قبول کنید، کوکی‌های گوگل ادز را هم، تا بفهمیم تبلیغ‌هایمان نتیجه می‌دهد یا نه.",
       accept: "قبول می‌کنم",
       reject: "قبول نمی‌کنم",
       policy: "سیاست کوکی‌ها",
@@ -202,7 +202,7 @@ export const legal: Record<Locale, Legal> = {
       title: "سیاست کوکی‌ها",
       description: "سایت Azafrán Pérsico از چه کوکی‌هایی استفاده می‌کند و چطور می‌توانید انتخابتان را عوض کنید.",
       updated: updated.fa,
-      intro: "این سایت خیلی کم کوکی دارد. کوکی‌های گوگل ادز فقط وقتی فعال می‌شوند که در پیام کوکی «قبول می‌کنم» را بزنید. اگر «قبول نمی‌کنم» را بزنید، هیچ چیزی از گوگل ادز بارگذاری نمی‌شود.",
+      intro: "این سایت خیلی کم کوکی دارد. کوکی‌های گوگل ادز فقط وقتی فعال می‌شوند که در پیام کوکی «قبول می‌کنم» را بزنید. اگر «قبول نمی‌کنم» را بزنید، هیچ چیزی از گوگل ادز بارگذاری نمی‌شود. ریمارکتینگ نداریم و از گوگل آنالیتیکس هم استفاده نمی‌کنیم.",
       tableHead: ["نام", "از طرف", "برای چه", "مدت", "نوع"],
       rows: [
         ["NEXT_LOCALE", "Azafrán Pérsico", "یادش می‌ماند چه زبانی انتخاب کرده‌اید.", "۱۲ ماه", "ضروری (کوکی)"],

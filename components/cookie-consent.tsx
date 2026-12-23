@@ -32,15 +32,16 @@ export function CookieConsent() {
     <section
       role="region"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-3 bottom-3 z-[75] mx-auto max-w-[34rem] border border-line bg-paper p-4 text-ink shadow-[0_10px_40px_rgba(0,0,0,0.18)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:p-5"
+      className="fixed inset-x-2 bottom-2 z-[75] mx-auto max-w-[34rem] border border-line bg-paper px-3 py-3 text-ink shadow-[0_10px_40px_rgba(0,0,0,0.18)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:p-5"
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
-      <h2 id="cookie-title" className="eyebrow mb-2">{c.title}</h2>
-      <p className="text-[0.9rem] leading-snug text-ink-soft">
+      {/* Label hidden on phones to save space; screen readers still announce it. */}
+      <h2 id="cookie-title" className="sr-only sm:not-sr-only"><span className="eyebrow mb-2 block">{c.title}</span></h2>
+      <p className="text-[0.875rem] leading-snug text-ink-soft sm:text-[0.9rem]">
         {c.text}{" "}
         <Link href={localHref(locale, "/cookies")} className="underline underline-offset-2 hover:text-ink">{c.policy}</Link>
       </p>
-      <div className="mt-3 flex gap-3">
+      <div className="mt-2.5 flex gap-2.5 sm:mt-3 sm:gap-3">
         <button type="button" className={btn} onClick={() => choose("granted")}>{c.accept}</button>
         <button type="button" className={btn} onClick={() => choose("denied")}>{c.reject}</button>
       </div>
