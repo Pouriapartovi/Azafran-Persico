@@ -19,10 +19,12 @@ export const site = {
     city: "08037 Barcelona",
     area: "Eixample",
   },
-  // Calls go to the restaurant phone (same as Google Maps); bookings by WhatsApp go to the mobile.
+  // Calls and WhatsApp both go to the same number.
   phone: { display: "627 99 85 68", tel: "+34627998568", whatsapp: "https://wa.me/34627998568", whatsappDisplay: "627 99 85 68" },
   // TODO: add the restaurant's email address once confirmed.
   email: "",
+  // Legal owner for the privacy policy. Not known yet: ask the owner. The policy shows "PENDIENTE" until filled.
+  legal: { owner: "", nif: "", email: "" },
   instagram: { handle: "@azafran_persico", url: "https://www.instagram.com/azafran_persico/" },
   // The restaurant's own Google Business Profile link, so "Cómo llegar" opens our listing, not just the street address.
   mapsLink: "https://share.google/m4vY4dTAqu8SILDt8",

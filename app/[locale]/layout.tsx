@@ -10,6 +10,7 @@ import { LocaleProvider } from "@/components/locale-provider";
 import { alternates, dirOf, getDictionary, isLocale, locales, ogLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { CookieConsent } from "@/components/cookie-consent";
 
 const display = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -62,6 +63,7 @@ export default function LocaleLayout({ children, params }: { children: React.Rea
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-3 focus:text-noir">
             {t.nav.skip}
           </a>
+          <CookieConsent />
           <SmoothScroll />
           <Nav />
           <main id="main" className="relative z-[1]">{children}</main>

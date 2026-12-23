@@ -6,6 +6,8 @@ import { useLocale } from "./locale-provider";
 import { localHref } from "@/lib/i18n/config";
 import { extra } from "@/lib/i18n/extra";
 import { Logo } from "./logo";
+import { CookieSettingsButton } from "./cookie-consent";
+import { legal } from "@/lib/i18n/legal";
 
 export function Footer() {
   const { locale, t } = useLocale();
@@ -63,7 +65,12 @@ export function Footer() {
           <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-8 gap-y-2">
             {links.map((n) => <Link key={n.href} href={localHref(locale, n.href)} className="hover:text-ink">{n.label}</Link>)}
           </nav>
-          <p>© {new Date().getFullYear()} {site.name} · Barcelona</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href={localHref(locale, "/privacy")} className="hover:text-ink">{legal[locale].footer.privacy}</Link>
+            <Link href={localHref(locale, "/cookies")} className="hover:text-ink">{legal[locale].footer.cookies}</Link>
+            <CookieSettingsButton label={legal[locale].footer.settings} />
+            <p>© {new Date().getFullYear()} {site.name} · Barcelona</p>
+          </div>
         </div>
       </div>
     </footer>

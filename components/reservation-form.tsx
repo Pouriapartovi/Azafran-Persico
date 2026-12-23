@@ -12,6 +12,7 @@ import { bookingTimes, reservationSchema, type ErrorCode } from "@/lib/reservati
 import { fill } from "@/lib/i18n/config";
 import { extra } from "@/lib/i18n/extra";
 import { site } from "@/lib/site";
+import { sendConversion } from "@/lib/ads";
 import { cn } from "@/lib/utils";
 
 type Errors = Partial<Record<string, string[]>>;
@@ -49,6 +50,7 @@ export function ReservationForm() {
     setWaUrl(url);
     window.open(url, "_blank", "noopener");
     track("Booking form sent", { people: String(r.people) });
+    sendConversion("booking"); // only the label, never the guest's details
     setStatus("sent");
     requestAnimationFrame(() => document.getElementById("booking-sent")?.scrollIntoView({ behavior: "smooth", block: "center" }));
     fetch("/api/reservations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(() => {});
@@ -68,7 +70,7 @@ export function ReservationForm() {
           <p className="eyebrow mb-4">{b.sentEyebrow}</p>
           <p className="font-display text-display-md text-ink">{b.sentTitle}</p>
           <p className="mt-4 max-w-md text-lg text-ink-soft">{fill(b.sentText, { phone: site.phone.display })}</p>
-          <a href={waUrl} target="_blank" rel="noopener noreferrer" className="ulink mt-6 text-[1.05rem]">{b.retry}</a>
+          <a href={waUrl} data-conversion="off" target="_blank" rel="noopener noreferrer" className="ulink mt-6 text-[1.05rem]">{b.retry}</a>
         </motion.div>
       ) : (
         <motion.form key="form" onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-8 sm:grid-cols-2" exit={{ opacity: 0, y: -10 }}>

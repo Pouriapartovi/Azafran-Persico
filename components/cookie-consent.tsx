@@ -1,0 +1,58 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useLocale } from "./locale-provider";
+import { localHref } from "@/lib/i18n/config";
+import { legal } from "@/lib/i18n/legal";
+import { applyChoice, OPEN_SETTINGS_EVENT, readChoice, saveChoice } from "@/lib/ads";
+
+// Cookie notice. Shown until the visitor accepts or rejects; the footer "Cookies" button brings it back.
+// Not a modal: the page stays usable, and closing is not possible without choosing.
+export function CookieConsent() {
+  const { locale } = useLocale();
+  const c = legal[locale].banner;
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const saved = readChoice();
+    if (saved) applyChoice(saved);
+    else setOpen(true);
+    const reopen = () => setOpen(true);
+    window.addEventListener(OPEN_SETTINGS_EVENT, reopen);
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, reopen);
+  }, []);
+
+  if (!open) return null;
+  const choose = (v: "granted" | "denied") => { saveChoice(v); setOpen(false); };
+  // Both buttons share one style: same size, same weight, side by side.
+  const btn = "h-11 flex-1 border border-ink bg-ink px-5 text-sm text-white transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-deep";
+
+  return (
+    <section
+      role="region"
+      aria-labelledby="cookie-title"
+      className="fixed inset-x-3 bottom-3 z-[75] mx-auto max-w-[34rem] border border-line bg-paper p-4 text-ink shadow-[0_10px_40px_rgba(0,0,0,0.18)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:p-5"
+      style={{ marginBottom: "env(safe-area-inset-bottom)" }}
+    >
+      <h2 id="cookie-title" className="eyebrow mb-2">{c.title}</h2>
+      <p className="text-[0.9rem] leading-snug text-ink-soft">
+        {c.text}{" "}
+        <Link href={localHref(locale, "/cookies")} className="underline underline-offset-2 hover:text-ink">{c.policy}</Link>
+      </p>
+      <div className="mt-3 flex gap-3">
+        <button type="button" className={btn} onClick={() => choose("granted")}>{c.accept}</button>
+        <button type="button" className={btn} onClick={() => choose("denied")}>{c.reject}</button>
+      </div>
+    </section>
+  );
+}
+
+// Footer button that reopens the choice.
+export function CookieSettingsButton({ label }: { label: string }) {
+  return (
+    <button type="button" className="hover:text-ink" onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}>
+      {label}
+    </button>
+  );
+}
