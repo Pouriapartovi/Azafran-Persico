@@ -18,7 +18,18 @@ export default function CookiesPage({ params }: { params: { locale: string } }) 
   return (
     <LegalPage title={c.title} updated={c.updated}>
       <p>{c.intro}</p>
-      <div className="overflow-x-auto">
+      {/* Phones: one card per cookie. Larger screens: a table. */}
+      <ul className="space-y-4 sm:hidden">
+        {c.rows.map((r) => (
+          <li key={r[0]} className="border border-line p-4">
+            <p className="font-mono text-[0.8rem] text-ink" dir="ltr">{r[0]}</p>
+            <dl className="mt-2 space-y-1 text-sm">
+              {r.slice(1).map((cell, i) => <div key={i}><dt className="inline text-ink">{c.tableHead[i + 1]}: </dt><dd className="inline">{cell}</dd></div>)}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[36rem] border-collapse text-start text-sm">
           <thead>
             <tr className="border-b border-ink/30 text-ink">{c.tableHead.map((h) => <th key={h} scope="col" className="py-3 pe-4 text-start font-medium">{h}</th>)}</tr>
