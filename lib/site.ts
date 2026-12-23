@@ -20,7 +20,7 @@ export const site = {
     area: "Eixample",
   },
   // Calls go to the restaurant phone (same as Google Maps); bookings by WhatsApp go to the mobile.
-  phone: { display: "627 99 85 68", tel: "+34627998568", whatsapp: "https://wa.me/34665421288", whatsappDisplay: "665 42 12 88" },
+  phone: { display: "627 99 85 68", tel: "+34627998568", whatsapp: "https://wa.me/34627998568", whatsappDisplay: "627 99 85 68" },
   // TODO: add the restaurant's email address once confirmed.
   email: "",
   instagram: { handle: "@azafran_persico", url: "https://www.instagram.com/azafran_persico/" },

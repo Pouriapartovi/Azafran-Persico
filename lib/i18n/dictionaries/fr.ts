@@ -11,7 +11,7 @@ export const fr: Dictionary = {
     reservations: "Réserver : groupes et dîners d'entreprise",
     reservationsDescription: "Réservez chez Azafrán Pérsico (Girona 127, Eixample). Tables pour groupes, anniversaires et dîners d'entreprise. Ouvert tous les jours, le lundi dès 18h.",
     contact: "Accès : Girona 127, Eixample",
-    contactDescription: "Carrer de Girona 127, à l'angle de Mallorca, 08037 Barcelone. Entre le Passeig de Gràcia et la Sagrada Família. Téléphone 627 99 85 68, WhatsApp 665 42 12 88.",
+    contactDescription: "Carrer de Girona 127, à l'angle de Mallorca, 08037 Barcelone. Entre le Passeig de Gràcia et la Sagrada Família. Téléphone 627 99 85 68, aussi sur WhatsApp.",
   },
   nav: {
     home: "Accueil",
