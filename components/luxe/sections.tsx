@@ -109,11 +109,11 @@ export function House() {
   const [open, setOpen] = useState(false);
   const [start, setStart] = useState(0);
   const show = (k: number) => { setStart(k); setOpen(true); };
-  // each frame opens the gallery at its own picture
+  // three videos; each frame opens the gallery at its own clip
   const frames = [
-    { kind: "video" as const, src: "/video/interior.mp4", poster: "/video/interior-poster.jpg", label: x.houseLabels[0], y: a, at: 0 },
-    { kind: "video" as const, src: "/video/bar.mp4", poster: "/video/bar-poster.jpg", label: x.houseLabels[1], y: b, at: 1 },
-    { kind: "img" as const, src: "/img/place/terrace-4.jpg", pos: "50% 60%", label: x.houseLabels[2], y: a, at: 2 },
+    { src: "/video/interior.mp4", poster: "/video/interior-poster.jpg", label: x.houseLabels[0], y: a, at: 0 },
+    { src: "/video/bar.mp4", poster: "/video/bar-poster.jpg", label: x.houseLabels[1], y: b, at: 1 },
+    { src: "/video/celebraciones.mp4", poster: "/video/celebraciones-poster.jpg", label: x.houseLabels[2], y: a, at: 2 },
   ];
   return (
     <section className="py-12 md:py-16">
@@ -130,11 +130,7 @@ export function House() {
             <motion.figure key={i} style={reduce ? undefined : { y: f.y }} className="w-[72vw] shrink-0 snap-start md:w-auto">
               <Rise delay={i * 0.12}>
                 <button type="button" onClick={() => show(f.at)} aria-label={`${x.gallery.title}: ${f.label}`} className="group relative block aspect-[3/4] w-full overflow-hidden bg-mist">
-                  {f.kind === "video" ? (
-                    <video className="absolute inset-0 h-full w-full object-cover" src={f.src} poster={f.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
-                  ) : (
-                    <Image src={f.src} alt="" fill sizes="(min-width:768px) 31vw, 72vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" style={{ objectPosition: f.pos }} />
-                  )}
+                  <video className="absolute inset-0 h-full w-full object-cover" src={f.src} poster={f.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
                   <span className="absolute bottom-3 end-3 text-white opacity-90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] transition group-hover:text-[#F2C14E]" aria-hidden="true">
                     <Expand className="h-5 w-5" />
                   </span>

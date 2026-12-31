@@ -15,7 +15,7 @@ export type GalleryItem =
 export const GALLERY: GalleryItem[] = [
   { kind: "video", src: "/video/interior.mp4", poster: "/video/interior-poster.jpg" },
   { kind: "video", src: "/video/bar.mp4", poster: "/video/bar-poster.jpg" },
-  { kind: "img", src: "/img/place/terrace-4.jpg" },
+  { kind: "video", src: "/video/celebraciones.mp4", poster: "/video/celebraciones-poster.jpg" },
   { kind: "video", src: "/video/comedor.mp4", poster: "/video/comedor-poster.jpg" },
   { kind: "img", src: "/img/place/bar.jpg" },
   { kind: "img", src: "/img/place/interior-1.jpg" },
@@ -27,6 +27,7 @@ export const GALLERY: GalleryItem[] = [
   { kind: "img", src: "/img/place/terrace-1.jpg" },
   { kind: "img", src: "/img/place/terrace-2.jpg" },
   { kind: "img", src: "/img/place/terrace-3.jpg" },
+  { kind: "img", src: "/img/place/terrace-4.jpg" },
   { kind: "img", src: "/img/place/exterior.jpg" },
 ];
 
