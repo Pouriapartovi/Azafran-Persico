@@ -39,6 +39,9 @@ The positioning and SEO/GEO plan lives in `docs/positioning-seo-brief.md`.
 - `lib/site.ts`: phone, WhatsApp, address, mapsLink, mapsEmbed. All links read from here.
 - `lib/carta.ts`: SECTIONS, DISHES (names `L` = [es,en,ca,fr,fa]), photos in `public/img/dishes/{photo}.jpg`, optional `sub: "sides" | "desserts"`.
 - SEO pieces: title template `%s · Azafrán Pérsico`; `alternates()` gives canonical + hreflang; sitemap; JSON-LD (Restaurant, FAQPage + Breadcrumb on eventos).
+  - The home title starts with the restaurant's name in every language. Keep it that way: we compete with the old .online site for our own name.
+  - Say "persa e iraní" (Persian and Iranian) in the home title, description and first text block.
+  - When page texts change, update `UPDATED` in `app/sitemap.ts`, or the story's `date` in `lib/journal.ts`.
 - Analytics: `components/site-analytics.tsx` tracks WhatsApp/Phone/Directions clicks and "Booking form sent".
 
 ## Deploy loop
