@@ -50,7 +50,7 @@ npm run build && npm start   # production build
 | --- | --- |
 | `RESEND_API_KEY` | Your Resend API key |
 | `RESERVATIONS_TO` | The inbox that receives bookings |
-| `RESERVATIONS_FROM` | Optional. A sender on a domain verified in Resend, e.g. `Azafrán Pérsico <reservas@azafranpersico.online>` |
+| `RESERVATIONS_FROM` | Optional. A sender on a domain verified in Resend, e.g. `Azafrán Pérsico <reservas@azafranpersico.com>` |
 
 ## Google reviews
 
@@ -68,4 +68,4 @@ The reviews section updates itself from Google every 6 hours. Until a key is set
 
 ## Deploy
 
-Import the repository in Vercel, choose this branch, keep the defaults (framework: Next.js), add the variables above and deploy. Point `azafranpersico.online` at the Vercel project under Settings → Domains.
+Import the repository in Vercel, choose this branch, keep the defaults (framework: Next.js), add the variables above and deploy. Point `azafranpersico.com` at the Vercel project under Settings → Domains.

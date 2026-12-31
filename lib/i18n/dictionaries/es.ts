@@ -2,8 +2,8 @@ import type { Dictionary } from "./en";
 
 export const es: Dictionary = {
   meta: {
-    siteTitle: "Restaurante persa en Barcelona: kebabs persas y azafrán · Azafrán Pérsico",
-    description: "Restaurante persa en el Eixample de Barcelona, entre Passeig de Gràcia y la Sagrada Família. Kebabs a la brasa con arroz al azafrán de Irán, pollo al azafrán, tapas y paella. Reserva por WhatsApp.",
+    siteTitle: "Azafrán Pérsico · Restaurante persa e iraní en Barcelona",
+    description: "Azafrán Pérsico, restaurante persa e iraní en el Eixample de Barcelona. Kebabs a la brasa, arroz con azafrán de Irán, tapas y paella. Girona 127.",
     menu: "Carta: kebabs persas, arroz al azafrán, tapas y paella",
     menuDescription: "Kebab kubideh, plato Soltani, pollo al azafrán, tapas, ensaladas healthy, carnes y paella de marisco. Toda la carta con fotos y precios con IVA.",
     story: "Azafrán de Irán y cocina de Teherán, en Barcelona",

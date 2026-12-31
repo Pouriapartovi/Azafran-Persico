@@ -36,20 +36,38 @@ export async function generateMetadata({ params }: { params: { locale: string } 
 
 export const viewport: Viewport = { themeColor: "#121212" };
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const restaurant = {
   "@type": "Restaurant",
+  "@id": `${site.url}/#restaurant`,
   name: site.name,
+  alternateName: ["Azafran Persico", "Restaurante Azafrán Pérsico"],
   servesCuisine: ["Persian", "Mediterranean", "Spanish"],
   priceRange: "€€",
   telephone: site.phone.tel,
   url: site.url,
   image: `${site.url}/opengraph-image.jpg`,
   hasMenu: `${site.url}/es/menu`,
+  hasMap: site.mapsLink,
   sameAs: [site.instagram.url],
   address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: "Barcelona", addressRegion: "Cataluña", postalCode: "08037", addressCountry: "ES" },
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "11:30", closes: "23:59" }, { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday"], opens: "18:00", closes: "23:59" }],
   acceptsReservations: "True",
+};
+
+// Tells Google that this domain is the restaurant's own website, and which name to show for it.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    restaurant,
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      alternateName: ["Azafran Persico", "azafranpersico.com"],
+      publisher: { "@id": `${site.url}/#restaurant` },
+    },
+  ],
 };
 
 export default function LocaleLayout({ children, params }: { children: React.ReactNode; params: { locale: string } }) {

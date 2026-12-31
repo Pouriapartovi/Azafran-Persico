@@ -142,15 +142,16 @@ export const STORIES: Story[] = [
       fr: "Assiette Soltani avec kebab de filet et koubideh, riz au safran et tomate grillée",
       fa: "چلوکباب سلطانی با برگ و کوبیده، چلو زعفرانی و گوجه‌ی کبابی",
     },
-    date: "2026-12-15",
+    date: "2026-12-31",
     minutes: 4,
     tag: { es: "Brasa persa", en: "Persian grill", ca: "Brasa persa", fr: "Braise persane", fa: "کباب ایرانی" },
     dishes: ["kubideh", "soltani", "k-solom", "k-mix"],
     text: {
       es: {
-        title: "Kubideh y Soltani: así es la brasa persa",
-        excerpt: "No es un döner. El kebab persa es carne a la brasa en brochetas anchas, servida con arroz al azafrán. Te contamos qué es cada uno y cuál pedir.",
+        title: "Qué es el kebab kubideh y qué es el Soltani",
+        excerpt: "El kubideh es un kebab persa de carne picada hecho a la brasa. El Soltani lo junta con una brocheta de solomillo. Cómo se come cada uno y cuál pedir.",
         body: [
+          "El kubideh es un kebab persa de carne picada con cebolla y especias, moldeado a mano en una brocheta plana y hecho a la brasa. El Soltani junta en un mismo plato una brocheta de kubideh y otra de solomillo.",
           "Cuando en Barcelona alguien oye «kebab», piensa en el döner de la noche. El kebab persa es otra cosa: carne hecha a la brasa en brochetas anchas de metal, servida en plato con arroz al azafrán y tomate asado. En Irán, el chelo kebab, arroz con kebab, es casi el plato nacional.",
           "## Kubideh, la carne picada hecha a mano",
           "Kubideh viene del verbo persa «kubidan», que quiere decir machacar. Es carne picada con cebolla y especias, trabajada a mano hasta que liga, y luego apretada con los dedos alrededor de una brocheta plana. Se hace rápido, a fuego fuerte, para que quede tostada por fuera y jugosa por dentro. Si es tu primera vez con la cocina persa, empieza por aquí.",
@@ -164,15 +165,16 @@ export const STORIES: Story[] = [
         ],
       },
       en: {
-        title: "Kubideh and Soltani: the Persian grill explained",
-        excerpt: "It isn't a döner. Persian kebab is grilled meat on wide skewers, served with saffron rice. Here's what each one is and which to order.",
+        title: "What is Soltani kebab? Soltani and kubideh explained",
+        excerpt: "Soltani is a Persian plate with two kebabs: one sirloin, one kubideh (minced meat). What each one is, how to eat it and which to order first.",
         body: [
+          "Soltani is a Persian dish that puts two kebabs on one plate: a sirloin skewer and a kubideh, with saffron rice and roasted tomato. Kubideh, also spelled koobideh or koubideh, is minced meat with onion and spices, shaped by hand around a flat skewer and grilled over charcoal.",
           "When people in Barcelona hear \"kebab\", they think of the late-night döner. Persian kebab is something else: meat grilled over coals on wide metal skewers, served on a plate with saffron rice and roasted tomato. In Iran, chelo kebab, rice with kebab, is close to being the national dish.",
           "## Kubideh, minced meat shaped by hand",
           "Kubideh comes from the Persian verb \"kubidan\", to pound. It's minced meat with onion and spices, worked by hand until it binds, then pressed with the fingers around a flat skewer. It cooks fast over high heat, so it's charred outside and juicy inside. If it's your first time with Persian food, start here.",
           "## Barg and chenjeh, the sirloin",
           "When the meat is cut into thin strips of fillet it's called barg; in cubes, chenjeh. It's marinated before it goes on the grill. On our menu it's the sirloin skewer.",
-          "## Soltani, the sultan's plate",
+          "## What does Soltani mean?",
           "Soltani means \"of the sultan\", and it's what you order when you don't want to choose: a sirloin skewer and a kubideh on the same plate. Ours has 250 g of sirloin and 125 g of minced beef, with saffron rice and roasted tomato. There's a reason we call it the king of kebabs.",
           "> Kubideh to start. Soltani once you know you love it.",
           "## How to eat it",
@@ -180,9 +182,10 @@ export const STORIES: Story[] = [
         ],
       },
       ca: {
-        title: "Kubideh i Soltani: així és la brasa persa",
-        excerpt: "No és un döner. El kebab persa és carn a la brasa en broquetes amples, servida amb arròs al safrà. T'expliquem què és cadascun i quin demanar.",
+        title: "Què és el kebab kubideh i què és el Soltani",
+        excerpt: "El kubideh és un kebab persa de carn picada fet a la brasa. El Soltani l'ajunta amb una broqueta de filet. Com es menja cadascun i quin demanar.",
         body: [
+          "El kubideh és un kebab persa de carn picada amb ceba i espècies, modelat a mà en una broqueta plana i fet a la brasa. El Soltani ajunta en un mateix plat una broqueta de kubideh i una de filet.",
           "Quan a Barcelona algú sent «kebab», pensa en el döner de la nit. El kebab persa és una altra cosa: carn feta a la brasa en broquetes amples de metall, servida en plat amb arròs al safrà i tomàquet rostit. A l'Iran, el chelo kebab, arròs amb kebab, és gairebé el plat nacional.",
           "## Kubideh, la carn picada feta a mà",
           "Kubideh ve del verb persa «kubidan», que vol dir picar o aixafar. És carn picada amb ceba i espècies, treballada a mà fins que lliga, i després premuda amb els dits al voltant d'una broqueta plana. Es fa ràpid, a foc fort, perquè quedi torrada per fora i sucosa per dins. Si és la primera vegada que tastes la cuina persa, comença per aquí.",
@@ -196,9 +199,10 @@ export const STORIES: Story[] = [
         ],
       },
       fr: {
-        title: "Koubideh et Soltani : la braise persane expliquée",
-        excerpt: "Ce n'est pas un döner. Le kebab persan, c'est de la viande grillée sur de larges brochettes, servie avec du riz au safran. Voici ce qu'est chacun et lequel choisir.",
+        title: "Kebab soltani et koubideh : qu'est-ce que c'est ?",
+        excerpt: "Le soltani réunit deux kebabs persans : une brochette de filet et une koubideh (viande hachée). Ce qu'est chacun, comment le manger et lequel choisir.",
         body: [
+          "Le koubideh est un kebab persan de viande hachée avec de l'oignon et des épices, façonné à la main sur une brochette plate et grillé sur la braise. Le Soltani réunit dans la même assiette une brochette de koubideh et une de filet.",
           "À Barcelone, quand on entend « kebab », on pense au döner de fin de soirée. Le kebab persan, c'est autre chose : de la viande grillée sur la braise, sur de larges brochettes en métal, servie à l'assiette avec du riz au safran et une tomate grillée. En Iran, le chelo kebab, riz et kebab, est presque le plat national.",
           "## Koubideh, la viande hachée façonnée à la main",
           "Koubideh vient du verbe persan « koubidan », piler. C'est de la viande hachée avec de l'oignon et des épices, travaillée à la main jusqu'à ce qu'elle se tienne, puis pressée avec les doigts autour d'une brochette plate. Elle cuit vite, à feu vif, pour être grillée dehors et juteuse dedans. Si c'est votre première fois avec la cuisine persane, commencez par là.",
@@ -215,6 +219,7 @@ export const STORIES: Story[] = [
         title: "کوبیده و سلطانی: کباب ایرانی همین است",
         excerpt: "دونر نیست. کباب ایرانی گوشتی است که روی سیخ‌های پهن کباب می‌شود و با چلو زعفرانی سرو می‌شود. اینجا می‌گوییم هر کدام چیست و کدام را سفارش دهید.",
         body: [
+          "کباب کوبیده گوشت چرخ‌کرده با پیاز و ادویه است که با دست دور سیخ پهن شکل می‌گیرد و روی زغال کباب می‌شود. در سلطانی، یک سیخ کوبیده و یک سیخ فیله کنار هم در یک بشقاب می‌آید.",
           "در بارسلونا وقتی کسی «کباب» می‌شنود، یاد دونرِ آخر شب می‌افتد. کباب ایرانی چیز دیگری است: گوشتی که روی سیخ‌های پهن فلزی و روی زغال کباب می‌شود و در بشقاب با چلو زعفرانی و گوجه‌ی کبابی می‌آید. در ایران چلوکباب تقریباً غذای ملی است.",
           "## کوبیده، گوشت چرخ‌کرده‌ای که با دست شکل می‌گیرد",
           "کوبیده از فعل «کوبیدن» می‌آید. گوشت چرخ‌کرده با پیاز و ادویه است که با دست ورز داده می‌شود تا به هم بچسبد و بعد با انگشت دور سیخ پهن فشرده می‌شود. روی آتش تند و سریع پخته می‌شود تا بیرونش برشته و داخلش آبدار بماند. اگر اولین بار است که غذای ایرانی می‌خورید، از همین شروع کنید.",
